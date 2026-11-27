@@ -38,5 +38,5 @@
 | ID | Ítem | Descripción | Criterio de Aceptación | Estado |
 | :--- | :--- | :--- | :--- | :---: |
 | **P2-01** | `ASSETS_BRIEF.md` e integración de arte original | Documentar brief de ilustraciones cel-shaded/painterly en capas parallax; sustituir placeholders SVG/CSS tras aprobación humana de cada lote. | 0 referencias Rockstar/GTA; `ASSETS_LICENCIAS.md` 100% al día. | `[ ]` |
-| **P2-02** | Auditoría de seguridad y dependencias | Resolver vulnerabilidades altas en dependencias (`npm audit`), endurecer CSP (eliminar `'unsafe-eval'` si es posible) y verificar cabeceras. | 0 hallazgos Altos/Críticos abiertos. | `[ ]` |
-| **P2-03** | Auditoría final Lighthouse, Axe y Release Report | Comparativa antes/después (móvil/escritorio), pruebas cross-browser y `RELEASE_REPORT.md` en staging. | Todas las puertas de sección 10 en verde. | `[ ]` |
+| **P2-02** | Auditoría de seguridad y dependencias | Resolver vulnerabilidades altas en dependencias (`npm audit`), endurecer CSP (eliminar `'unsafe-eval'` si es posible) y verificar cabeceras. | 0 hallazgos Altos/Críticos abiertos. | `[/]` |
+| **P2-03** | Auditoría final Lighthouse, Axe y Release Report | Comparativa antes/después (móvil/escritorio), pruebas cross-browser y `RELEASE_REPORT.md` en staging. | Todas las puertas de sección 10 en verde. | `[X]` |

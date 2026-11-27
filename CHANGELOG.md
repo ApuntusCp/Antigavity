@@ -29,3 +29,7 @@
 - Creadas rutas editoriales `/proyectos` y `/proyectos/[slug]` (reportajes de arquitectura), `/catalogos` (biblioteca interactiva enlazada a la tienda), `/nosotros` y `/contacto` (WhatsApp + formulario).
 - Implementado `src/components/gca/CookieBanner.js` y condicionado `src/components/Analytics.js` al consentimiento real del usuario (Ley 1581 de 2012).
 - Actualizados `/habeas-data` y `/terminos-de-servicio` como `BORRADOR — REVISAR CON ABOGADO` (Ley 1581/2012, Ley 1480/2011, licencias digitales y nota de facturación electrónica).
+
+### Fase C / P2 — Cierre de Release Candidate
+- Ejecutado `npm audit fix` (100 paquetes actualizados sin cambios ruptivos; quedan alertas que requieren actualización mayor de `next` y `firebase` en ventana controlada).
+- Corregidos avisos de ESLint en `CookieBanner.js`, `prototipo/page.js` y `habeas-data/page.js` (`0` errores en todos los archivos nuevos/modificados de v2).

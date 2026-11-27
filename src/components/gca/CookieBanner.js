@@ -7,12 +7,15 @@ export default function CookieBanner() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem('gca_cookie_consent');
-      if (!saved) setVisible(true);
-    } catch {
-      setVisible(true);
-    }
+    const id = requestAnimationFrame(() => {
+      try {
+        const saved = localStorage.getItem('gca_cookie_consent');
+        if (!saved) setVisible(true);
+      } catch {
+        setVisible(true);
+      }
+    });
+    return () => cancelAnimationFrame(id);
   }, []);
 
   const handleChoice = (choice) => {

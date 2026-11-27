@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 export const metadata = {
   title: 'Política de Privacidad y Habeas Data',
   description:
@@ -49,7 +51,7 @@ export default function PrivacyPage() {
           <p>
             Puedes conocer, actualizar, rectificar o solicitar la supresión de tus datos personales en
             cualquier momento escribiendo a contacto@lagrancolinaarquitectos.com o mediante nuestra sección{' '}
-            <a href="/contacto" className="text-[var(--lima)] underline">/contacto</a>.
+            <Link href="/contacto" className="text-[var(--lima)] underline">/contacto</Link>.
           </p>
         </section>
       </article>
