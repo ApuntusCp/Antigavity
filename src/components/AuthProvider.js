@@ -31,6 +31,11 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!auth) {
+      const id = requestAnimationFrame(() => setLoading(false));
+      return () => cancelAnimationFrame(id);
+    }
+
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
       // Si el usuario es anónimo (de la versión anterior), cerramos su sesión para forzar el registro/login
       if (currentUser && currentUser.isAnonymous) {
@@ -42,21 +47,23 @@ export function AuthProvider({ children }) {
         // ── try-catch-finally garantiza que setLoading(false) siempre se ejecute
         // Antes: si Firestore fallaba, la app quedaba congelada en loading para siempre
         try {
-          const userDocRef = doc(db, 'clients', currentUser.uid);
-          const userDocSnap = await getDoc(userDocRef);
-
           let customData = {};
-          if (userDocSnap.exists()) {
-            customData = userDocSnap.data();
-          } else {
-            // Si no existe, inicializar con rangos básicos de Gamificación
-            customData = {
-              email: currentUser.email,
-              ecoPoints: 0,
-              vipLevel: 'Bronce',
-              createdAt: new Date().toISOString()
-            };
-            await setDoc(userDocRef, customData);
+          if (db) {
+            const userDocRef = doc(db, 'clients', currentUser.uid);
+            const userDocSnap = await getDoc(userDocRef);
+
+            if (userDocSnap.exists()) {
+              customData = userDocSnap.data();
+            } else {
+              // Si no existe, inicializar con rangos básicos de Gamificación
+              customData = {
+                email: currentUser.email,
+                ecoPoints: 0,
+                vipLevel: 'Bronce',
+                createdAt: new Date().toISOString()
+              };
+              await setDoc(userDocRef, customData);
+            }
           }
 
           // Attach custom data to currentUser object for the app to consume
@@ -93,10 +100,12 @@ export function AuthProvider({ children }) {
   }, []);
 
   const login = async (email, password) => {
+    if (!auth) throw new Error('Firebase Auth no configurado en este entorno.');
     return signInWithEmailAndPassword(auth, email, password);
   };
 
   const register = async (email, password) => {
+    if (!auth) throw new Error('Firebase Auth no configurado en este entorno.');
     return createUserWithEmailAndPassword(auth, email, password);
   };
 

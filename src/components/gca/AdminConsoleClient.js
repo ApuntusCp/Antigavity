@@ -132,13 +132,13 @@ export default function AdminConsoleClient({ initialProducts = [], initialModule
               <span>Ver tienda en vivo</span>
               <ExternalLink className="h-3.5 w-3.5" />
             </Link>
-            <a
+            <Link
               href="/GCA-Admin"
               className="gca-font-editorial inline-flex items-center gap-2 rounded-full bg-[var(--oro)] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[var(--tinta)]"
             >
               <span>Abrir GCA Admin Clásico</span>
               <ExternalLink className="h-3.5 w-3.5" />
-            </a>
+            </Link>
           </div>
         </header>
 
