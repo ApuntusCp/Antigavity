@@ -1,11 +1,10 @@
 import { NextResponse } from 'next/server';
 
-// ── Proyecto Firestore ────────────────────────────────────────────────────────
-// Leemos el doc maintenance_config via REST API para no depender del Firebase SDK
-// (que no está disponible en Edge/Proxy runtime).
-const FIRESTORE_PROJECT = 'aponte-sas';
-const MAINTENANCE_DOC_URL =
-  `https://firestore.googleapis.com/v1/projects/${FIRESTORE_PROJECT}/databases/(default)/documents/settings/maintenance_config`;
+// ── Proyecto Firestore (La Gran Colina Arquitectos) ───────────────────────────
+const FIRESTORE_PROJECT = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || process.env.FIREBASE_PROJECT_ID || '';
+const MAINTENANCE_DOC_URL = FIRESTORE_PROJECT
+  ? `https://firestore.googleapis.com/v1/projects/${FIRESTORE_PROJECT}/databases/(default)/documents/settings/maintenance_config`
+  : '';
 
 // ── Rutas que protege este proxy ──────────────────────────────────────────────
 // Cualquier ruta del menú de grancolinos.com que el admin puede poner en mantenimiento.
@@ -41,6 +40,7 @@ function getFieldValue(fieldObj) {
 // Devuelve un objeto plano: { '/informacion': { enabled: true, title: '...' }, ... }
 // Si hay cualquier error, devuelve null (fail-safe: no bloquear producción).
 async function fetchMaintenanceConfig() {
+  if (!MAINTENANCE_DOC_URL) return null;
   try {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 3000); // 3s timeout

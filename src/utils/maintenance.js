@@ -2,23 +2,27 @@ import { getFirestore, doc, getDoc } from 'firebase/firestore';
 import { initializeApp, getApps, getApp } from 'firebase/app';
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAH980UahKAMSzLpnSeSYojJgeeMhE40yU",
-  authDomain: "aponte-sas.firebaseapp.com",
-  projectId: "aponte-sas",
-  storageBucket: "aponte-sas.firebasestorage.app",
-  messagingSenderId: "1010400930261",
-  appId: "1:1010400930261:web:aa68fa2eb9515d265d355c"
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "",
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || "",
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "",
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || "",
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || "",
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || "",
 };
 
-const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-const db = getFirestore(app);
+const app = firebaseConfig.apiKey && firebaseConfig.projectId
+  ? (getApps().length ? getApp() : initializeApp(firebaseConfig))
+  : null;
+const db = app ? getFirestore(app) : null;
 
 export async function isMaintenanceModeActive() {
   try {
+    const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || process.env.FIREBASE_PROJECT_ID;
+    if (!projectId) return false;
     // Usar la API REST de Firestore con 'no-store' para forzar que siempre lea en tiempo real
     // y evitar el caché del servidor de Next.js
     const response = await fetch(
-      'https://firestore.googleapis.com/v1/projects/aponte-sas/databases/(default)/documents/config/site',
+      `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/config/site`,
       { cache: 'no-store' }
     );
     

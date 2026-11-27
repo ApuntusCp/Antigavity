@@ -11,11 +11,10 @@ if (!getApps().length) {
         credential: cert(serviceAccount)
       });
     } else {
-      // Fallback: funciona si gcloud local está autenticado
-      // o si está desplegado en Vercel/GCP con GOOGLE_APPLICATION_CREDENTIALS
-      initializeApp({
-        projectId: process.env.FIREBASE_PROJECT_ID || "aponte-sas",
-      });
+      const projectId = process.env.FIREBASE_PROJECT_ID || process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
+      if (projectId) {
+        initializeApp({ projectId });
+      }
     }
   } catch (error) {
     console.error('[firebase-admin] Error de inicialización:', error.stack);

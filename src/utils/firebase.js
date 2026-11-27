@@ -5,19 +5,21 @@ import { getStorage } from 'firebase/storage';
 import { cache } from 'react';
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAH980UahKAMSzLpnSeSYojJgeeMhE40yU",
-  authDomain: "aponte-sas.firebaseapp.com",
-  projectId: "aponte-sas",
-  storageBucket: "aponte-sas.firebasestorage.app",
-  messagingSenderId: "1010400930261",
-  appId: "1:1010400930261:web:aa68fa2eb9515d265d355c"
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "",
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || "",
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "",
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || "",
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || "",
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || "",
 };
 
-// Initialize Firebase (prevent double-initialization in Next.js HMR)
-const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-export const db = getFirestore(app);
-export const auth = getAuth(app);
-export const storage = getStorage(app);
+const isFirebaseConfigured = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
+
+// Initialize Firebase only when La Gran Colina Arquitectos env vars are present
+const app = isFirebaseConfigured ? (getApps().length ? getApp() : initializeApp(firebaseConfig)) : null;
+export const db = app ? getFirestore(app) : null;
+export const auth = app ? getAuth(app) : null;
+export const storage = app ? getStorage(app) : null;
 
 // Catálogo Oficial La Gran Colina Arquitectos — GCA Phygital (Fallback de alta disponibilidad)
 export const FALLBACK_PRODUCTS = [

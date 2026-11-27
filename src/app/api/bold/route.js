@@ -20,11 +20,12 @@ export const runtime = 'nodejs';
 export const maxDuration = 30;
 
 const BOLD_BASE = 'https://integrations.api.bold.co';
-const FIREBASE_PROJECT = 'gc-aponte-sas';
+const FIREBASE_PROJECT = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || process.env.FIREBASE_PROJECT_ID || '';
 const ALLOWED_ORIGINS = new Set([
+  'https://lagrancolinaarquitectos.com',
+  'https://www.lagrancolinaarquitectos.com',
   'https://grancolinos.com',
   'https://www.grancolinos.com',
-  'https://gca-admin.grancolinos.com',
   'http://localhost:3000'
 ]);
 
