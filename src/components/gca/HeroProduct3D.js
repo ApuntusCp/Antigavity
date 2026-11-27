@@ -3,14 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import * as THREE from 'three';
-import { ArrowUpRight, Rotate3d, Sparkles } from 'lucide-react';
-
-const formatCOP = (val) =>
-  new Intl.NumberFormat('es-CO', {
-    style: 'currency',
-    currency: 'COP',
-    maximumFractionDigits: 0,
-  }).format(val || 0);
 
 export default function HeroProduct3D({ products = [], initialHeroSku = 'placa-nfc-teca' }) {
   const mountRef = useRef(null);
@@ -203,44 +195,16 @@ export default function HeroProduct3D({ products = [], initialHeroSku = 'placa-n
   };
 
   return (
-    <div
+    <Link
+      href={`/product/${encodeURIComponent(activeProduct.sku)}`}
       onPointerMove={handlePointerMove}
-      className="relative flex flex-col items-center justify-between rounded-3xl border border-[var(--lima)]/30 bg-black/45 p-5 backdrop-blur-xl shadow-[0_0_60px_rgba(200,255,46,0.12)]"
+      aria-label={`Ver ${activeProduct.name || activeProduct.title}`}
+      className="group relative block w-full cursor-pointer bg-transparent"
     >
-      <div className="flex w-full items-center justify-between text-[11px] font-bold uppercase tracking-widest">
-        <span className="inline-flex items-center gap-1.5 text-[var(--lima)]">
-          <Sparkles className="h-3.5 w-3.5" />
-          <span>Pieza 3D Destacada</span>
-        </span>
-        <span className="inline-flex items-center gap-1 text-[var(--muted)]">
-          <Rotate3d className="h-3.5 w-3.5 text-[var(--oro)]" />
-          <span>Interactivo</span>
-        </span>
-      </div>
-
       <div
         ref={mountRef}
-        aria-label={`Modelo 3D interactivo de ${activeProduct.name || activeProduct.title}`}
-        className="h-[260px] w-full sm:h-[320px] cursor-grab active:cursor-grabbing"
+        className="h-[320px] w-full sm:h-[400px] transition-transform duration-300 group-hover:scale-[1.03]"
       />
-
-      <div className="w-full flex items-center justify-between gap-3 border-t border-white/10 pt-4">
-        <div className="min-w-0">
-          <p className="truncate text-sm font-bold text-[var(--blanco)]">
-            {activeProduct.name || activeProduct.title}
-          </p>
-          <p className="gca-font-editorial text-xs font-bold text-[var(--lima)]">
-            {formatCOP(activeProduct.discountPrice || activeProduct.price)} COP
-          </p>
-        </div>
-        <Link
-          href={`/product/${encodeURIComponent(activeProduct.sku)}`}
-          className="gca-font-editorial shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[var(--lima)] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[var(--tinta)] hover:bg-[var(--oro)]"
-        >
-          <span>Ver</span>
-          <ArrowUpRight className="h-3.5 w-3.5" />
-        </Link>
-      </div>
-    </div>
+    </Link>
   );
 }
