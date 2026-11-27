@@ -20,3 +20,7 @@
 ### Fase C — Iteración 3 (`P0-07`)
 - Rediseñado `src/components/CartDrawer.js` con paleta Trópico Neón Editorial, badges de tipo (`Físico`/`Digital`/`Pack`) y botón de pedido directo por WhatsApp.
 - Actualizado `src/app/checkout/page.js` para eximir costo de envío (`$0 COP`) en carritos 100% digitales preservando el flujo Bold SHA-256 + webhook HMAC.
+
+### Fase C — Iteración 4 (`P1-01`, `P1-02`, `P1-03`)
+- Rediseñados `src/app/page.js` (Home editorial parallax), `src/app/shop/page.js` (Tienda Bento con selector `Todo · Físico · Digital · Pack` y View Transitions API) y `src/app/product/[sku]/page.js` (ficha tipo póster + simulador NFC/QR + entrega transparente).
+- Actualizados `src/components/Header.js` y `src/components/Footer.js` para identidad exclusiva `lagrancolinaarquitectos.com`.
