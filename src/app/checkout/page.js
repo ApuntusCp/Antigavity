@@ -206,6 +206,7 @@ export default function CheckoutPage() {
           name: item.name || item.title,
           price: item.price,
           quantity: item.quantity,
+          productType: item.productType || 'physical',
           image: item.images?.[0] || ''
         })),
         subtotal: cartTotal,
@@ -309,7 +310,14 @@ export default function CheckoutPage() {
 
     } catch (error) {
       console.error("Error procesando checkout:", error);
-      alert(`Error procesando pedido: ${error.message || "Por favor intenta de nuevo"}. Si el error persiste, contáctanos.`);
+      const waMsg = encodeURIComponent(
+        `Hola La Gran Colina Arquitectos, quiero finalizar mi pedido:\n` +
+        cart.map(i => `• ${i.quantity}x ${i.name || i.title} ($${(i.discountPrice || i.price || 0).toLocaleString('es-CO')} COP)`).join('\n') +
+        `\nTotal: $${grandTotal.toLocaleString('es-CO')} COP\nCliente: ${formData.firstName} ${formData.lastName}\nCiudad: ${formData.city || 'N/A'}\nCorreo: ${formData.email}`
+      );
+      if (window.confirm(`No pudimos conectar con el registro en línea en este momento (${error.message || 'conexión'}). ¿Deseas enviar tu pedido directamente por WhatsApp para recibir tu enlace de pago Bold al instante?`)) {
+        window.open(`https://wa.me/573027697935?text=${waMsg}`, '_blank', 'noopener,noreferrer');
+      }
     } finally {
       setLoading(false);
     }
