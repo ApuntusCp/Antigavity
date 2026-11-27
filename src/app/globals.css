@@ -1,195 +1,218 @@
 @import "tailwindcss";
 
-/* ── FUENTES TIPOGRÁFICAS EXCLUSIVAS GRANCOLINOS ──────────────────────────── */
-/* 1. Títulos Principales: Bolton */
-@font-face {
-  font-family: 'Bolton';
-  src: url('/fonts/BOLTON.ttf') format('truetype');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
+/* ── PALETA OFICIAL: TRÓPICO NEÓN EDITORIAL (GCA PHYGITAL v2) ─────────────── */
+:root {
+  --bg: #070907;
+  --bg-2: #0E140B;
+  --lima: #C8FF2E;
+  --lima-glow: rgba(200, 255, 46, 0.35);
+  --oro: #E8B931;
+  --blanco: #FFFFFF;
+  --tinta: #0A0F06;
+  --muted: #B6C2B2;
 
-/* 2. Títulos Secundarios: Tussilago (Light / Light Italic) */
-@font-face {
-  font-family: 'Tussilago';
-  src: url('/fonts/Tussilago-Lt.otf') format('opentype');
-  font-weight: 300 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Tussilago';
-  src: url('/fonts/Tussilago-Lt-It.otf') format('opentype');
-  font-weight: 300 400;
-  font-style: italic;
-  font-display: swap;
-}
-
-/* 3. Todos los Textos: Picsue Sans */
-@font-face {
-  font-family: 'Picsue Sans';
-  src: url('/fonts/PicsueSans-Trial.otf') format('opentype');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
+  /* Compatibilidad con tokens previos */
+  --background: #070907;
+  --foreground: #FFFFFF;
+  --gold-brand-constant: #E8B931;
 }
 
 @theme {
-  --color-brand-green: #2D5016;
-  --color-brand-gold: #D4AF37;
-  --font-sans: var(--font-picsue), 'Picsue Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: var(--font-bolton), 'Bolton', serif;
-  --font-playfair: var(--font-bolton), 'Bolton', serif;
-  --font-bolton: var(--font-bolton), 'Bolton', serif;
-  --font-tussilago: var(--font-tussilago), 'Tussilago', sans-serif;
-  --font-picsue: var(--font-picsue), 'Picsue Sans', sans-serif;
+  --color-brand-green: #0E140B;
+  --color-brand-gold: #E8B931;
+  --color-brand-lima: #C8FF2E;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-anton), Impact, sans-serif;
+  --font-editorial: var(--font-space), system-ui, sans-serif;
 }
 
-/* Jerarquía tipográfica global de GranColinos */
-h1, .font-heading-main {
-  font-family: var(--font-bolton), 'Bolton', serif;
+@property --gca-glow-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
 }
 
-h2, h3, .font-heading-secondary {
-  font-family: var(--font-tussilago), 'Tussilago', sans-serif;
-}
-
-:root {
-  --background: #040903;
-  --foreground: #F9F9F9;
-  
-  /* Section Color Tokens */
-  --accent-tienda: #D4AF37;
-  --accent-noticias: #E2E8F0;
-  --accent-periodismo: #FF6B35;
-  --accent-libros: #F3E5AB;
-  --accent-datos: #00F0FF;
-  --accent-movimiento: #FF4D4D;
-  --gold-brand-constant: #D4AF37;
-}
-
-/* Ocultar Barras de Scroll Nativas de Navegadores */
-* {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-*::-webkit-scrollbar {
-  display: none;
-  width: 0px;
-  height: 0px;
-  background: transparent;
+html {
+  background-color: var(--bg);
+  color: var(--blanco);
+  scroll-behavior: smooth;
 }
 
 body {
-  background-color: #020502;
-  background-image: 
-    radial-gradient(ellipse at 50% 15%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
-    radial-gradient(circle at 50% 85%, rgba(15, 30, 10, 0.25) 0%, transparent 60%),
-    linear-gradient(rgba(2, 5, 2, 0.75), rgba(2, 5, 2, 0.75)),
-    url('/images/bg_leather.webp');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  color: #F9F9F9;
-  font-family: var(--font-sans), sans-serif;
+  background-color: var(--bg);
+  color: var(--blanco);
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* TEXTURA DE CUERO AZUL NOCTURNO REAL EMBOSADA EN EL CANVAS CENTRAL (ALTA GAMA / LUXURY EDITORIAL) */
-.leather-canvas-blue {
-  background-color: #03070D;
-  background-image: 
-    radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.12) 0%, transparent 65%),
-    radial-gradient(ellipse at 50% 100%, rgba(6, 12, 24, 0.95) 0%, transparent 75%),
-    linear-gradient(rgba(3, 7, 13, 0.65), rgba(3, 7, 13, 0.65)),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='leatherGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.35' intercept='0.05'/%3E%3CfeFuncG type='linear' slope='0.4' intercept='0.08'/%3E%3CfeFuncB type='linear' slope='0.55' intercept='0.15'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23leatherGrain)' opacity='0.2'/%3E%3C/svg%3E"),
-    url('/images/bg_leather.webp');
-  background-size: auto, auto, auto, 220px 220px, cover;
-  background-position: center;
-  border: 1px solid rgba(212, 175, 55, 0.5);
-  box-shadow: 
-    inset 0 0 80px rgba(0, 0, 0, 0.98),
-    inset 0 0 25px rgba(212, 175, 55, 0.2),
-    0 25px 70px rgba(0, 0, 0, 0.98);
+.gca-font-display {
+  font-family: var(--font-anton), Impact, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
 }
 
-.leather-card-dark {
-  background-color: rgba(4, 9, 16, 0.94);
-  background-image: 
-    radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.05) 0%, transparent 70%),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='cardLeather'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23cardLeather)' opacity='0.2'/%3E%3C/svg%3E");
-  background-size: auto, 150px 150px;
-  border: 1px solid rgba(212, 175, 55, 0.28);
-  box-shadow: 
-    inset 0 1px 1px rgba(255, 255, 255, 0.15),
-    inset 0 0 20px rgba(0, 0, 0, 0.8),
-    0 12px 35px rgba(0, 0, 0, 0.7);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+.gca-font-editorial {
+  font-family: var(--font-space), system-ui, sans-serif;
 }
 
-.leather-card-dark:hover {
-  border-color: rgba(212, 175, 55, 0.85);
-  box-shadow: 
-    inset 0 1px 1px rgba(255, 255, 255, 0.25),
-    inset 0 0 25px rgba(0, 0, 0, 0.9),
-    0 15px 45px rgba(212, 175, 55, 0.22);
+/* Foco visible accesible */
+:is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--lima);
+  outline-offset: 3px;
 }
 
-/* FONDO COMPLETO DE LA PÁGINA NOTICIAS (OUTER VIEWPORT) CON TEXTURA BOTÁNICA OSCURA DE CUERO VERDE ESMERALDA Y DORADO GRANCOLINOS */
-.theme-noticias {
-  background-color: #020502;
-  background-image: 
-    radial-gradient(ellipse at 50% 15%, rgba(212, 175, 55, 0.10) 0%, transparent 60%),
-    radial-gradient(circle at 50% 85%, rgba(12, 28, 9, 0.30) 0%, transparent 70%),
-    linear-gradient(rgba(2, 5, 2, 0.75), rgba(2, 5, 2, 0.75)),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='leatherGreenNoticias'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.35' intercept='0.05'/%3E%3CfeFuncG type='linear' slope='0.5' intercept='0.1'/%3E%3CfeFuncB type='linear' slope='0.35' intercept='0.05'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23leatherGreenNoticias)' opacity='0.2'/%3E%3C/svg%3E"),
-    url('/images/bg_leather.webp');
-  background-attachment: fixed;
-  background-size: auto, auto, auto, 220px 220px, cover;
-  background-position: center;
+/* Cortes diagonales editoriales */
+.gca-cut-diagonal-top {
+  clip-path: polygon(0 4vw, 100% 0, 100% 100%, 0 100%);
 }
 
-/* FONDO COMPLETO DE LA TIENDA CON TEXTURA BOTÁNICA OSCURA DE CUERO VERDE ESMERALDA Y DORADO */
-.theme-tienda {
-  background-color: #020502;
-  background-image: 
-    radial-gradient(ellipse at 50% 15%, rgba(212, 175, 55, 0.10) 0%, transparent 60%),
-    radial-gradient(circle at 50% 85%, rgba(12, 28, 9, 0.30) 0%, transparent 70%),
-    linear-gradient(rgba(2, 5, 2, 0.75), rgba(2, 5, 2, 0.75)),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='leatherGreen'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.35' intercept='0.05'/%3E%3CfeFuncG type='linear' slope='0.5' intercept='0.1'/%3E%3CfeFuncB type='linear' slope='0.35' intercept='0.05'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23leatherGreen)' opacity='0.2'/%3E%3C/svg%3E"),
-    url('/images/bg_leather.webp');
-  background-attachment: fixed;
-  background-size: auto, auto, auto, 220px 220px, cover;
-  background-position: center;
+/* Barra de progreso y parallax CSS-first */
+.gca-scroll-progress {
+  transform-origin: left center;
+  transform: scaleX(0);
 }
 
-/* Gold Gradient Text */
+@supports (animation-timeline: scroll()) {
+  .gca-scroll-progress {
+    animation: gcaProgress linear both;
+    animation-timeline: scroll(root block);
+  }
+
+  .gca-parallax-bg {
+    animation: gcaParallaxBg linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0vh 100vh;
+  }
+
+  .gca-parallax-mid {
+    animation: gcaParallaxMid linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0vh 100vh;
+  }
+
+  .gca-parallax-fg {
+    animation: gcaParallaxFg linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0vh 100vh;
+  }
+
+  .gca-reveal-view {
+    animation: gcaRevealUp linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 32%;
+  }
+}
+
+@keyframes gcaProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes gcaParallaxBg {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(0, 14vh, 0) scale(1.06); }
+}
+
+@keyframes gcaParallaxMid {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, 7vh, 0); }
+}
+
+@keyframes gcaParallaxFg {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -6vh, 0); }
+}
+
+@keyframes gcaRevealUp {
+  from { opacity: 0; transform: translate3d(0, 24px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes gcaMarqueeTrack {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.gca-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: gcaMarqueeTrack 26s linear infinite;
+}
+
+.gca-marquee-wrapper:hover .gca-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes gcaSpinAngle {
+  to { --gca-glow-angle: 360deg; }
+}
+
+.gca-neon-ring {
+  background: conic-gradient(from var(--gca-glow-angle), var(--lima), var(--oro), var(--bg-2), var(--lima));
+  animation: gcaSpinAngle 7s linear infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gca-card-tilt {
+    transform-style: preserve-3d;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .gca-magnetic-btn {
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+  }
+
+  .gca-magnetic-btn:hover {
+    box-shadow: 0 0 32px var(--lima-glow);
+  }
+}
+
+@keyframes gcaNfcPulse {
+  0% { transform: scale(0.85); opacity: 0.9; }
+  70% { transform: scale(1.45); opacity: 0; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+.gca-nfc-wave {
+  animation: gcaNfcPulse 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Utilidades heredadas para compatibilidad de subpáginas existentes */
 .text-gold-gradient {
-  background: linear-gradient(135deg, #FFF5C0 0%, #D4AF37 55%, #A8810A 100%);
+  background: linear-gradient(135deg, #F4D36E 0%, #E8B931 55%, #C8FF2E 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Bottom Floating Pill Navigation */
-.nav-pill-bottom-floating {
-  background: rgba(8, 15, 7, 0.94);
-  backdrop-filter: blur(24px);
-  border: 1px solid rgba(212, 175, 55, 0.4);
-  box-shadow: 0 -10px 45px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-  border-radius: 9999px;
+.leather-card-dark {
+  background-color: var(--bg-2);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.fade-in {
-  animation: fadeIn 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-  opacity: 0;
-}
-
-@keyframes fadeIn {
-  0% { opacity: 0; transform: translateY(16px); }
-  100% { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .gca-parallax-bg,
+  .gca-parallax-mid,
+  .gca-parallax-fg,
+  .gca-reveal-view,
+  .gca-marquee-track,
+  .gca-neon-ring,
+  .gca-nfc-wave {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .gca-card-tilt,
+  .gca-magnetic-btn {
+    transition: none !important;
+    transform: none !important;
+  }
 }

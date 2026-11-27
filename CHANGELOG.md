@@ -1,0 +1,14 @@
+# CHANGELOG.md — Rediseño `lagrancolinaarquitectos.com` (GCA Phygital v2)
+
+## [v2.0.0-alpha] - 2026-11-27 (Rama `redesign/v2`)
+
+### Fase A & Fase B
+- Auditoría inicial documentada en `AUDIT_SITIO.md`, `INVENTARIO_CATALOGO.md` y `BACKLOG_SITIO.md`.
+- Respaldo creado en tag Git `backup/pre-redesign-v2` y rama aislada `redesign/v2`.
+- Sistema de diseño "Trópico Neón Editorial" definido en `DESIGN_SYSTEM.md`, `ASSETS_BRIEF.md` y `ASSETS_LICENCIAS.md`.
+- Prototipo interactivo validado en `/prototipo` y `/prototipo/producto`.
+
+### Fase C — Iteración 1 (`P0-01`, `P0-02`, `P0-04`)
+- Configurado dominio exclusivo `https://lagrancolinaarquitectos.com` en `robots.js`, `sitemap.js` y `next.config.mjs` (CSP `connect-src`), preservando rewrites de administración.
+- Implementado sistema de diseño global en `src/app/globals.css` con paleta `:root`, CSS-first parallax (`animation-timeline`), `@property`, `clip-path`, y soporte obligatorio `prefers-reduced-motion`.
+- Migrada tipografía global en `src/app/layout.js` a fuentes libres autoalojadas (`Anton`, `Space Grotesk`, `Plus Jakarta Sans` vía `next/font/google`, `display: 'swap'`) y metadata/JSON-LD de **La Gran Colina Arquitectos — GCA Phygital**.

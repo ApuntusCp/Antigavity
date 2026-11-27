@@ -4,11 +4,10 @@ export default function robots() {
       {
         userAgent: '*',
         allow: '/',
-        // Bloquear rutas internas: APIs privadas, checkout, páginas de auth
-        disallow: ['/api/', '/checkout', '/login', '/registro'],
+        disallow: ['/api/', '/checkout', '/login', '/registro', '/admin', '/prototipo'],
       },
     ],
-    sitemap: 'https://grancolinos.com/sitemap.xml',
-    host: 'https://grancolinos.com',
+    sitemap: 'https://lagrancolinaarquitectos.com/sitemap.xml',
+    host: 'https://lagrancolinaarquitectos.com',
   };
 }
