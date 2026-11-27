@@ -231,6 +231,12 @@ export const fetchProducts = cache(async () => {
     return memoryCache.products;
   }
 
+  if (!db) {
+    memoryCache.products = FALLBACK_PRODUCTS;
+    memoryCache.productsExpiry = now + 300000;
+    return FALLBACK_PRODUCTS;
+  }
+
   try {
     const snapshot = await withTimeout(getDocs(collection(db, 'products')), 400);
     
@@ -304,6 +310,12 @@ export const fetchBlogPosts = cache(async (category = null) => {
     return cached.data;
   }
 
+  if (!db) {
+    memoryCache.products = FALLBACK_PRODUCTS;
+    memoryCache.productsExpiry = now + 300000;
+    return FALLBACK_PRODUCTS;
+  }
+
   try {
     const constraints = [orderBy('createdAt', 'desc')];
     if (category) {
@@ -343,6 +355,12 @@ export const fetchClientTestimonials = cache(async () => {
     return memoryCache.testimonials;
   }
 
+  if (!db) {
+    memoryCache.products = FALLBACK_PRODUCTS;
+    memoryCache.productsExpiry = now + 300000;
+    return FALLBACK_PRODUCTS;
+  }
+
   try {
     const q = query(collection(db, 'community_messages'), where('isPublished', '==', true));
     const snapshot = await withTimeout(getDocs(q), 400);
@@ -377,6 +395,12 @@ export const fetchCMSPage = cache(async (pageId = 'home') => {
   const now = Date.now();
   if (memoryCache.cmsPages[pageId] && (memoryCache.cmsPagesExpiry[pageId] || 0) > now) {
     return memoryCache.cmsPages[pageId];
+  }
+
+  if (!db) {
+    memoryCache.products = FALLBACK_PRODUCTS;
+    memoryCache.productsExpiry = now + 300000;
+    return FALLBACK_PRODUCTS;
   }
 
   try {

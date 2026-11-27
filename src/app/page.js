@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Sparkles, ShoppingBag, Compass, ArrowUpRight, BookOpen } from 'lucide-react';
 import { fetchProducts } from '../utils/firebase';
 import ShopBentoClient from '../components/gca/ShopBentoClient';
+import HeroProduct3D from '../components/gca/HeroProduct3D';
 
 export const revalidate = 60;
 
@@ -42,24 +43,24 @@ export default async function HomePage() {
           className="gca-parallax-fg pointer-events-none absolute -bottom-12 left-0 right-0 h-44 bg-gradient-to-t from-[var(--bg)] via-[#070907]/85 to-transparent"
         />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--lima)]/40 bg-black/60 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[var(--lima)] backdrop-blur-md">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>La Gran Colina Arquitectos · GCA Phygital</span>
-          </div>
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-end gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--lima)]/40 bg-black/60 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[var(--lima)] backdrop-blur-md">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>La Gran Colina Arquitectos · GCA Phygital</span>
+            </div>
 
-          <h1 className="gca-font-display mt-5 text-[clamp(3.2rem,12.5vw,10.5rem)] text-[var(--blanco)]">
-            ESPACIOS QUE <br />
-            <span className="text-[var(--lima)]">SE CONECTAN</span>
-          </h1>
+            <h1 className="gca-font-display mt-5 text-[clamp(3.2rem,10vw,8.5rem)] text-[var(--blanco)]">
+              ESPACIOS QUE <br />
+              <span className="text-[var(--lima)]">SE CONECTAN</span>
+            </h1>
 
-          <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <p className="max-w-xl text-base sm:text-lg text-[var(--muted)]">
+            <p className="mt-6 max-w-xl text-base sm:text-lg text-[var(--muted)]">
               Portafolio arquitectónico contemporáneo y tienda phygital en Colombia: placas inteligentes
               NFC/QR en madera y acrílico, menús digitales, planos, plantillas y software.
             </p>
 
-            <div className="flex flex-wrap gap-4">
+            <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 href="/shop"
                 className="gca-magnetic-btn gca-font-editorial inline-flex items-center gap-2 rounded-full bg-[var(--lima)] px-7 py-4 text-sm font-bold uppercase tracking-wider text-[var(--tinta)]"
@@ -75,6 +76,10 @@ export default async function HomePage() {
                 <span>Ver proyectos</span>
               </Link>
             </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <HeroProduct3D products={products} initialHeroSku={products[0]?.sku || 'placa-nfc-teca'} />
           </div>
         </div>
       </section>
