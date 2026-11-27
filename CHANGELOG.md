@@ -12,3 +12,7 @@
 - Configurado dominio exclusivo `https://lagrancolinaarquitectos.com` en `robots.js`, `sitemap.js` y `next.config.mjs` (CSP `connect-src`), preservando rewrites de administración.
 - Implementado sistema de diseño global en `src/app/globals.css` con paleta `:root`, CSS-first parallax (`animation-timeline`), `@property`, `clip-path`, y soporte obligatorio `prefers-reduced-motion`.
 - Migrada tipografía global en `src/app/layout.js` a fuentes libres autoalojadas (`Anton`, `Space Grotesk`, `Plus Jakarta Sans` vía `next/font/google`, `display: 'swap'`) y metadata/JSON-LD de **La Gran Colina Arquitectos — GCA Phygital**.
+
+### Fase C — Iteración 2 (`P0-05`, `P0-06`)
+- Extendido `src/utils/firebase.js` y `/api/products` para soportar productos `physical`, `digital` y `pack`, variantes, entrega y catálogo GCA Phygital compatible con Firestore `/admin?module=gca_web`.
+- Implementada entrega digital protegida con enlaces firmados HMAC-SHA256 de 15 minutos (`/api/digital/token` + `/api/digital/download` + `src/utils/digital-token.js`) e integrada en `/checkout/success`.

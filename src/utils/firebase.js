@@ -19,45 +19,185 @@ export const db = getFirestore(app);
 export const auth = getAuth(app);
 export const storage = getStorage(app);
 
-// Catálogo Oficial GranColinos (Fallback de alta disponibilidad sin costo de base de datos)
+// Catálogo Oficial La Gran Colina Arquitectos — GCA Phygital (Fallback de alta disponibilidad)
 export const FALLBACK_PRODUCTS = [
   {
-    id: 'apitoxina',
-    sku: 'apitoxina',
-    name: 'Apitoxina Relajante Muscular',
-    title: 'Apitoxina Relajante Muscular',
-    price: 36700,
+    id: 'placa-nfc-teca',
+    sku: 'placa-nfc-teca',
+    name: 'Placa Inteligente NFC + QR Madera Teca',
+    title: 'Placa Inteligente NFC + QR Madera Teca',
+    price: 89000,
     discountPrice: null,
-    category: 'COSMÉTICOS',
-    categoryGroup: 'RELAJANTES MUSCULARES',
-    stock: 100,
-    images: ['/images/products/apitoxina-3d.webp'],
-    imageUrl: '/images/products/apitoxina-3d.webp',
-    description: 'Fórmula botánica con apitoxina natural para masaje corporal con efecto frío-calor antiestrés. Brinda alivio en zonas de tensión en espalda, cuello, lumbago y articulaciones.',
-    benefits: 'Efecto frío-calor de rápida acción\nAlivio de tensiones musculares y cuello rígido\nApiterapia tradicional con extractos botánicos puros\nFórmula no grasa de rápida absorción',
+    productType: 'physical',
+    universe: 'Físico',
+    category: 'HARDWARE PHYGITAL',
+    categoryGroup: 'PLACAS NFC & QR',
+    stock: 45,
+    images: [],
+    imageUrl: '',
+    nfcDemo: true,
+    catalogRef: 'catalogo-phygital-2026',
+    variants: [
+      { id: 'teca-natural', name: 'Madera Teca + Grabado Láser', price: 89000, stock: 25 },
+      { id: 'acrilico-negro', name: 'Acrílico Negro Mate + Oro', price: 98000, stock: 20 },
+    ],
+    delivery: {
+      mode: 'shipping',
+      eta: '1–4 días hábiles en Colombia',
+      cities: 'Bogotá, Medellín, Cali, Barranquilla y envíos nacionales',
+    },
+    description: 'Placa de mesa en madera teca inmunizada o acrílico negro mate con chip NFC NTAG215 programado y código QR grabado en láser de alta precisión.',
+    benefits: 'Lectura NFC instantánea sin apps\nQR de respaldo grabado en láser permanente\nPersonalización de logo y enlace desde GCA Admin\nGarantía de 1 año en chip y acabado',
     isAvailable: true,
-    invimaRegistro: null,
-    registroInvima: null,
-    createdAt: 1720000001
+    createdAt: 1720000006
   },
   {
-    id: 'nanocbd',
-    sku: 'nanocbd',
-    name: 'Gotas Nano CBD 60mL',
-    title: 'Gotas Nano CBD 60mL',
-    price: 197500,
+    id: 'menu-digital-pro',
+    sku: 'menu-digital-pro',
+    name: 'Menú Digital Interactivo GCA',
+    title: 'Menú Digital Interactivo GCA',
+    price: 240000,
     discountPrice: null,
-    category: 'BIENESTAR',
-    categoryGroup: 'EXTRACTOS BOTÁNICOS',
-    stock: 100,
-    images: ['/images/products/gotas-cbd-3d.webp'],
-    imageUrl: '/images/products/gotas-cbd-3d.webp',
-    description: 'Extracto botánico puro con nanotecnología de alta biodisponibilidad. Formulado con los más altos estándares de calidad para el bienestar integral.',
-    benefits: 'Nanotecnología con 100% de biodisponibilidad celular\nCertificación y registro INVIMA garantizado\nPromueve el descanso reparador y balance nervioso\nPureza botánica de grado premium',
+    productType: 'digital',
+    universe: 'Digital',
+    category: 'SOFTWARE WEB',
+    categoryGroup: 'MENÚS DIGITALES',
+    stock: 999,
+    images: [],
+    imageUrl: '',
+    nfcDemo: false,
+    catalogRef: 'catalogo-software-2026',
+    variants: [
+      { id: 'menu-estandar', name: 'Licencia 1 Sede (Autoadministrable)', price: 240000, stock: 999 },
+      { id: 'menu-multisede', name: 'Licencia Multi-Sede + Analítica', price: 420000, stock: 999 },
+    ],
+    delivery: {
+      mode: 'instant_download',
+      format: 'Paquete Web + Certificado de Licencia PDF + Acceso Panel',
+      license: 'Uso comercial para 1 establecimiento o marca',
+    },
+    description: 'Carta digital ultrarrápida optimizada para lectura desde placas NFC/QR. Actualiza precios, platos agotados y fotografías en segundos.',
+    benefits: 'Carga menor a 1 segundo en datos móviles\nPanel autoadministrable en tiempo real\nCompatible con NFC, QR y WhatsApp Pedidos\nEntrega digital inmediata tras pago aprobado',
     isAvailable: true,
-    invimaRegistro: 'RSA-0020388-2024',
-    registroInvima: 'RSA-0020388-2024',
+    createdAt: 1720000005
+  },
+  {
+    id: 'kit-restaurante-phygital',
+    sku: 'kit-restaurante-phygital',
+    name: 'Kit Restaurante Phygital (10 Placas + Menú + Web)',
+    title: 'Kit Restaurante Phygital (10 Placas + Menú + Web)',
+    price: 590000,
+    discountPrice: 520000,
+    productType: 'pack',
+    universe: 'Pack',
+    category: 'COLECCIONES',
+    categoryGroup: 'PACKS PHYGITAL',
+    stock: 18,
+    images: [],
+    imageUrl: '',
+    nfcDemo: true,
+    catalogRef: 'catalogo-phygital-2026',
+    variants: [
+      { id: 'kit-10-teca', name: '10 Placas Teca + Menú Digital + Landing', price: 520000, stock: 10 },
+      { id: 'kit-10-acrilico', name: '10 Placas Acrílico Oro + Menú + Landing', price: 590000, stock: 8 },
+    ],
+    delivery: {
+      mode: 'hybrid',
+      eta: 'Acceso digital inmediato + envío placas en 2–4 días hábiles',
+      format: 'Hardware NFC/QR + Licencia Web',
+    },
+    description: 'Solución integral para restaurantes, cafés y hoteles: 10 placas inteligentes de mesa personalizadas, menú digital interactivo y landing page.',
+    benefits: 'Ahorro frente a compra individual\nActivación digital el mismo día\n10 placas físicas NFC + QR listas para mesa\nSoporte de implementación GCA',
+    isAvailable: true,
+    createdAt: 1720000004
+  },
+  {
+    id: 'planos-pabellon-tropical',
+    sku: 'planos-pabellon-tropical',
+    name: 'Planos Arquitectónicos Pabellón Tropical',
+    title: 'Planos Arquitectónicos Pabellón Tropical',
+    price: 420000,
+    discountPrice: null,
+    productType: 'digital',
+    universe: 'Digital',
+    category: 'ARQUITECTURA DIGITAL',
+    categoryGroup: 'PLANOS & BIM',
+    stock: 999,
+    images: [],
+    imageUrl: '',
+    nfcDemo: false,
+    catalogRef: 'catalogo-arquitectura-2026',
+    variants: [
+      { id: 'planos-cad-pdf', name: 'Paquete DWG + PDF Estructural', price: 420000, stock: 999 },
+      { id: 'planos-bim-rvt', name: 'Paquete BIM Completo (RVT + DWG + Renders)', price: 680000, stock: 999 },
+    ],
+    delivery: {
+      mode: 'instant_download',
+      format: 'DWG, PDF Escala 1:50 / 1:100 y Certificado de Licencia',
+      license: 'Licencia de construcción para 1 lote',
+    },
+    description: 'Documentación arquitectónica completa de pabellón contemporáneo de 180 m² adaptado a clima tropical colombiano.',
+    benefits: 'Plantas, cortes, fachadas y detalles constructivos\nEspecificaciones de materiales locales (teca, concreto)\nDescarga protegida inmediata\nCompatible con AutoCAD y Revit',
+    isAvailable: true,
+    createdAt: 1720000003
+  },
+  {
+    id: 'placa-acrilico-oro',
+    sku: 'placa-acrilico-oro',
+    name: 'Placa Escritorio Acrílico Negro + Oro NFC',
+    title: 'Placa Escritorio Acrílico Negro + Oro NFC',
+    price: 98000,
+    discountPrice: null,
+    productType: 'physical',
+    universe: 'Físico',
+    category: 'HARDWARE PHYGITAL',
+    categoryGroup: 'PLACAS NFC & QR',
+    stock: 30,
+    images: [],
+    imageUrl: '',
+    nfcDemo: true,
+    catalogRef: 'catalogo-phygital-2026',
+    variants: [
+      { id: 'acrilico-mate', name: 'Acrílico Negro Mate 8mm + Dorado', price: 98000, stock: 30 },
+    ],
+    delivery: {
+      mode: 'shipping',
+      eta: '1–4 días hábiles en Colombia',
+      cities: 'Cobertura nacional asegurada',
+    },
+    description: 'Pieza de recepción y escritorio en acrílico negro mate de 8mm con incrustación metálica dorada, chip NFC y QR de alto contraste.',
+    benefits: 'Ideal para recepciones, estudios y showrooms\nReprogramable con enlace dinámico\nBase antideslizante de alta densidad',
+    isAvailable: true,
     createdAt: 1720000002
+  },
+  {
+    id: 'plantilla-web-estudio',
+    sku: 'plantilla-web-estudio',
+    name: 'Plantilla Web Editorial Portafolio + Tienda',
+    title: 'Plantilla Web Editorial Portafolio + Tienda',
+    price: 310000,
+    discountPrice: null,
+    productType: 'digital',
+    universe: 'Digital',
+    category: 'PLANTILLAS & SOFTWARE',
+    categoryGroup: 'PÁGINAS WEB',
+    stock: 999,
+    images: [],
+    imageUrl: '',
+    nfcDemo: false,
+    catalogRef: 'catalogo-software-2026',
+    variants: [
+      { id: 'web-nextjs', name: 'Código Fuente Next.js + Tailwind', price: 310000, stock: 999 },
+    ],
+    delivery: {
+      mode: 'instant_download',
+      format: 'ZIP Código Fuente + Guía de Despliegue + Licencia',
+      license: 'Uso comercial para 1 proyecto web',
+    },
+    description: 'Arquitectura web editorial de alto impacto lista para estudios creativos, restaurantes y marcas phygital en Colombia.',
+    benefits: 'Optimizada para Core Web Vitals y SEO\nModo accesible prefers-reduced-motion\nDescarga inmediata verificada',
+    isAvailable: true,
+    createdAt: 1720000001
   }
 ];
 
@@ -100,22 +240,42 @@ export const fetchProducts = cache(async () => {
 
     const products = snapshot.docs.map(doc => {
       const data = doc.data();
+      const rawType = (data.productType || data.type || '').toLowerCase();
+      const categoryUpper = (data.category || '').toUpperCase();
+      const inferredType =
+        rawType === 'digital' || rawType === 'physical' || rawType === 'pack'
+          ? rawType
+          : categoryUpper.includes('DIGITAL') || categoryUpper.includes('SOFTWARE') || categoryUpper.includes('PLANOS')
+          ? 'digital'
+          : categoryUpper.includes('PACK') || categoryUpper.includes('KIT')
+          ? 'pack'
+          : 'physical';
+      const universe =
+        inferredType === 'digital' ? 'Digital' : inferredType === 'pack' ? 'Pack' : 'Físico';
+
       return {
         id: doc.id,
         sku: data.sku || doc.id,
-        name: data.name || data.title || 'Producto GranColinos',
-        title: data.name || data.title || 'Producto GranColinos',
+        name: data.name || data.title || 'Pieza GCA Phygital',
+        title: data.name || data.title || 'Pieza GCA Phygital',
         price: typeof data.price === 'number' ? data.price : 0,
         discountPrice: typeof data.discountPrice === 'number' ? data.discountPrice : null,
-        category: data.category || 'BIENESTAR',
-        categoryGroup: data.categoryGroup || 'RELAJANTES MUSCULARES',
+        productType: inferredType,
+        universe,
+        category: data.category || 'PHYGITAL',
+        categoryGroup: data.categoryGroup || 'COLECCIÓN GCA',
         stock: typeof data.stock === 'number' ? data.stock : 100,
-        images: Array.isArray(data.images) && data.images.length > 0 ? data.images : (data.imageUrl ? [data.imageUrl] : ['/images/products/apitoxina.webp']),
-        imageUrl: Array.isArray(data.images) && data.images.length > 0 ? data.images[0] : (data.imageUrl || '/images/products/apitoxina.webp'),
-        description: data.description || 'Fórmula botánica premium desarrollada con los más altos estándares de calidad colombiana.',
-        benefits: Array.isArray(data.benefits) ? data.benefits : null,
-        isAvailable: (data.stock || 0) > 0,
-        invimaRegistro: data.invimaRegistro || data.registroInvima || null,
+        images: Array.isArray(data.images) && data.images.length > 0 ? data.images : (data.imageUrl ? [data.imageUrl] : []),
+        imageUrl: Array.isArray(data.images) && data.images.length > 0 ? data.images[0] : (data.imageUrl || ''),
+        variants: Array.isArray(data.variants) ? data.variants : [],
+        delivery: data.delivery || (inferredType === 'digital'
+          ? { mode: 'instant_download', format: 'Descarga digital protegida', license: 'Uso comercial 1 proyecto' }
+          : { mode: 'shipping', eta: '1–4 días hábiles en Colombia' }),
+        nfcDemo: Boolean(data.nfcDemo || (data.name || '').toLowerCase().includes('nfc') || (data.name || '').toLowerCase().includes('placa')),
+        catalogRef: data.catalogRef || null,
+        description: data.description || 'Pieza diseñada por La Gran Colina Arquitectos — GCA Phygital.',
+        benefits: data.benefits || null,
+        isAvailable: (data.stock ?? 1) > 0,
         createdAt: data.createdAt?.seconds ? data.createdAt.seconds : 0
       };
     });

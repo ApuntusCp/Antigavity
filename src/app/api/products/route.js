@@ -29,8 +29,14 @@ export async function GET(request) {
     });
 
     const origin = request.headers.get('origin');
-    const allowedOrigins = ['https://grancolinos.com', 'https://www.grancolinos.com', 'http://localhost:3000'];
-    const corsOrigin = origin && allowedOrigins.includes(origin) ? origin : 'https://grancolinos.com';
+    const allowedOrigins = [
+      'https://lagrancolinaarquitectos.com',
+      'https://www.lagrancolinaarquitectos.com',
+      'https://grancolinos.com',
+      'https://www.grancolinos.com',
+      'http://localhost:3000',
+    ];
+    const corsOrigin = origin && allowedOrigins.includes(origin) ? origin : 'https://lagrancolinaarquitectos.com';
 
     return NextResponse.json({
       success: true,

@@ -4,7 +4,7 @@ import { useEffect, useState, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { db } from '../../../utils/firebase';
 import { doc, getDoc, updateDoc } from 'firebase/firestore';
-import { CheckCircle, Loader2, ArrowRight } from 'lucide-react';
+import { CheckCircle, Loader2, ArrowRight, Download } from 'lucide-react';
 import Link from 'next/link';
 
 function SuccessContent() {
@@ -15,6 +15,27 @@ function SuccessContent() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [order, setOrder] = useState(null);
+  const [downloadingSku, setDownloadingSku] = useState(null);
+
+  const handleDigitalDownload = async (sku) => {
+    if (!orderId || !sku) return;
+    setDownloadingSku(sku);
+    try {
+      const res = await fetch('/api/digital/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderId, sku }),
+      });
+      const data = await res.json();
+      if (data?.downloadUrl) {
+        window.location.href = data.downloadUrl;
+      }
+    } catch (e) {
+      console.error('Error descargando archivo digital:', e);
+    } finally {
+      setDownloadingSku(null);
+    }
+  };
 
   useEffect(() => {
     if (!orderId) {
@@ -76,16 +97,45 @@ function SuccessContent() {
       
       <h1 className="text-white font-bolton text-4xl mb-4">¡Pago Exitoso!</h1>
       <p className="text-gray-400 mb-2 text-lg">Gracias por tu compra, <span className="text-white font-bold">{order?.customer?.name}</span>.</p>
-      <p className="text-gray-500 text-sm mb-12 max-w-lg leading-relaxed">
-        Hemos recibido tu pago por <strong className="text-brand-gold">{new Intl.NumberFormat('es-CO', {style: 'currency', currency: 'COP', maximumFractionDigits: 0}).format(order?.total || 0)}</strong>.
-        Tu pedido ya está siendo procesado para envío hacia <strong className="text-white">{order?.customer?.city}</strong>.
+      <p className="text-gray-300 text-sm mb-8 max-w-lg leading-relaxed">
+        Hemos recibido tu orden por <strong className="text-[var(--lima)]">{new Intl.NumberFormat('es-CO', {style: 'currency', currency: 'COP', maximumFractionDigits: 0}).format(order?.total || 0)}</strong>.
+        {order?.customer?.city ? <> Estado de envío hacia <strong className="text-white">{order.customer.city}</strong>.</> : null}
       </p>
 
-      <div className="flex gap-4">
-        <Link href="/shop" className="px-8 py-4 bg-brand-gold text-black font-bold uppercase tracking-widest text-xs rounded hover:bg-white transition-all shadow-[0_0_20px_rgba(212,175,55,0.2)]">
+      {order?.status === 'paid' && Array.isArray(order?.items) && order.items.some((i) => i.productType === 'digital' || i.productType === 'pack') && (
+        <div className="mb-10 w-full max-w-lg rounded-2xl border border-[var(--lima)]/40 bg-[var(--bg-2)] p-6 text-left">
+          <p className="gca-font-editorial text-xs font-bold uppercase tracking-widest text-[var(--lima)] mb-3">
+            Descargas digitales protegidas (enlace temporal 15 min)
+          </p>
+          <div className="space-y-3">
+            {order.items
+              .filter((i) => i.productType === 'digital' || i.productType === 'pack')
+              .map((item) => {
+                const sku = item.sku || item.id;
+                return (
+                  <div key={sku} className="flex items-center justify-between gap-3 border-t border-white/10 pt-3">
+                    <span className="text-sm font-semibold text-white">{item.name || item.title}</span>
+                    <button
+                      type="button"
+                      onClick={() => handleDigitalDownload(sku)}
+                      disabled={downloadingSku === sku}
+                      className="inline-flex items-center gap-2 rounded-full bg-[var(--lima)] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[var(--tinta)] hover:bg-[var(--oro)] disabled:opacity-50"
+                    >
+                      <Download size={14} />
+                      <span>{downloadingSku === sku ? 'Generando...' : 'Descargar'}</span>
+                    </button>
+                  </div>
+                );
+              })}
+          </div>
+        </div>
+      )}
+
+      <div className="flex flex-wrap justify-center gap-4">
+        <Link href="/shop" className="px-8 py-4 rounded-full bg-[var(--lima)] text-[var(--tinta)] font-bold uppercase tracking-widest text-xs hover:bg-[var(--oro)] transition-all">
           Seguir Comprando
         </Link>
-        <Link href="/" className="px-8 py-4 bg-transparent border border-white/20 text-white font-bold uppercase tracking-widest text-xs rounded hover:bg-white/5 transition-all flex items-center gap-2">
+        <Link href="/" className="px-8 py-4 rounded-full bg-transparent border border-white/25 text-white font-bold uppercase tracking-widest text-xs hover:border-[var(--lima)] transition-all flex items-center gap-2">
           Volver al Inicio <ArrowRight size={14} />
         </Link>
       </div>
