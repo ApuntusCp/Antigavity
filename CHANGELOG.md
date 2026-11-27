@@ -24,3 +24,8 @@
 ### Fase C — Iteración 4 (`P1-01`, `P1-02`, `P1-03`)
 - Rediseñados `src/app/page.js` (Home editorial parallax), `src/app/shop/page.js` (Tienda Bento con selector `Todo · Físico · Digital · Pack` y View Transitions API) y `src/app/product/[sku]/page.js` (ficha tipo póster + simulador NFC/QR + entrega transparente).
 - Actualizados `src/components/Header.js` y `src/components/Footer.js` para identidad exclusiva `lagrancolinaarquitectos.com`.
+
+### Fase C — Iteración 5 y 6 (`P1-04`, `P1-05`, `P1-06`, `P1-07`)
+- Creadas rutas editoriales `/proyectos` y `/proyectos/[slug]` (reportajes de arquitectura), `/catalogos` (biblioteca interactiva enlazada a la tienda), `/nosotros` y `/contacto` (WhatsApp + formulario).
+- Implementado `src/components/gca/CookieBanner.js` y condicionado `src/components/Analytics.js` al consentimiento real del usuario (Ley 1581 de 2012).
+- Actualizados `/habeas-data` y `/terminos-de-servicio` como `BORRADOR — REVISAR CON ABOGADO` (Ley 1581/2012, Ley 1480/2011, licencias digitales y nota de facturación electrónica).

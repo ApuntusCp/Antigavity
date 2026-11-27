@@ -5,6 +5,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import CartDrawer from "../components/CartDrawer";
 import Analytics from "../components/Analytics";
+import CookieBanner from "../components/gca/CookieBanner";
 import MaintenancePage from "../components/MaintenancePage";
 import { fetchCMSPage } from "../utils/firebase";
 import { cache } from "react";
@@ -137,6 +138,7 @@ export default async function RootLayout({ children }) {
             <Header headerConfig={headerBlock} />
             <main className="flex-grow">{children}</main>
             <CartDrawer />
+            <CookieBanner />
             <Footer footerConfig={footerBlock} />
           </Providers>
         )}

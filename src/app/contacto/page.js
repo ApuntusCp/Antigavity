@@ -1,33 +1,58 @@
-import { Mail, Phone, MapPin } from "lucide-react";
-import DynamicContact from "../../components/DynamicContact";
-import MaintenanceGuard from "../../components/MaintenanceGuard";
+import { MessageCircle, Mail, MapPin } from 'lucide-react';
+import DynamicContact from '../../components/DynamicContact';
 
 export const metadata = {
-  title: "Contacto | GranColinos",
-  description: "Contáctanos para atención al cliente y soporte.",
-  robots: {
-    index: false,
-    follow: true,
-  },
+  title: 'Contacto & WhatsApp',
+  description:
+    'Comunícate con La Gran Colina Arquitectos — GCA Phygital en Colombia vía WhatsApp, correo o formulario directo.',
 };
 
 export default function ContactPage() {
   return (
-    <MaintenanceGuard
-      routeKey="/contacto"
-      defaultTitle="MÓDULO DE CONTACTO DIRECTO EN CONSTRUCCIÓN"
-      defaultSubtitle="Estamos preparando nuestros canales directos de atención."
-      defaultModuleName="Contacto Directo"
-      defaultEstimatedDate="Agosto 2026"
-    >
-      <div className="min-h-screen bg-brand-light dark:bg-brand-dark pt-32 pb-24 px-6">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="font-playfair text-4xl mb-6 text-center text-brand-dark dark:text-white">Contacto Directo</h1>
-          <div className="w-px h-12 bg-brand-gold mx-auto mb-12"></div>
-          
+    <div className="min-h-screen bg-[var(--bg)] px-5 pt-28 pb-24 text-[var(--blanco)] sm:px-10">
+      <div className="mx-auto max-w-5xl space-y-12">
+        <header className="space-y-4">
+          <span className="gca-font-editorial text-xs font-bold uppercase tracking-[0.25em] text-[var(--lima)]">
+            Atención Directa · Colombia
+          </span>
+          <h1 className="gca-font-display text-[clamp(3rem,9vw,7rem)] text-[var(--blanco)]">
+            HABLEMOS DE TU <span className="text-[var(--oro)]">PROYECTO</span>
+          </h1>
+          <p className="max-w-2xl text-base text-[var(--muted)]">
+            Cotiza placas inteligentes NFC/QR personalizadas, menús digitales, desarrollo web o
+            consultoría arquitectónica.
+          </p>
+        </header>
+
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <a
+            href="https://wa.me/573027697935?text=Hola%20La%20Gran%20Colina%20Arquitectos%2C%20quiero%20cotizar%20un%20proyecto%20o%20producto%20phygital."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-3xl border border-[var(--lima)]/40 bg-[var(--bg-2)] p-6 transition-colors hover:border-[var(--lima)]"
+          >
+            <MessageCircle className="h-6 w-6 text-[var(--lima)]" />
+            <h2 className="gca-font-display mt-4 text-2xl text-[var(--blanco)]">WHATSAPP DIRECTO</h2>
+            <p className="mt-1 text-sm text-[var(--muted)]">+57 302 769 7935</p>
+          </a>
+
+          <div className="rounded-3xl border border-white/15 bg-[var(--bg-2)] p-6">
+            <Mail className="h-6 w-6 text-[var(--oro)]" />
+            <h2 className="gca-font-display mt-4 text-2xl text-[var(--blanco)]">CORREO</h2>
+            <p className="mt-1 text-sm text-[var(--muted)] break-all">contacto@lagrancolinaarquitectos.com</p>
+          </div>
+
+          <div className="rounded-3xl border border-white/15 bg-[var(--bg-2)] p-6">
+            <MapPin className="h-6 w-6 text-[var(--lima)]" />
+            <h2 className="gca-font-display mt-4 text-2xl text-[var(--blanco)]">UBICACIÓN</h2>
+            <p className="mt-1 text-sm text-[var(--muted)]">Bogotá D.C., Colombia · Envíos nacionales</p>
+          </div>
+        </div>
+
+        <div className="rounded-3xl border border-white/15 bg-[var(--bg-2)] p-6 sm:p-10">
           <DynamicContact />
         </div>
       </div>
-    </MaintenanceGuard>
+    </div>
   );
 }

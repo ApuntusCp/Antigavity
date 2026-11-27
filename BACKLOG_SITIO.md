@@ -26,10 +26,10 @@
 | **P1-01** | Portada (Home) estilo revista en movimiento | Héroe a pantalla completa con ilustración/placeholder en capas parallax, titular fluido `clamp()`, CTAs ("Ver tienda" / "Ver proyectos"), cinta de novedades, intro breve omitible (≤1.2s). | 60 fps, `prefers-reduced-motion` respetado, LCP ≤ 2.5s. | `[X]` |
 | **P1-02** | Tienda con cuadrícula Bento y selector de universo | Selector `Todo · Físico · Digital`, filtros/orden con View Transitions API, tarjetas gran formato con tilt 3D y etiqueta de tipo/COP. | Transiciones suaves, teclado accesible, 0 CLS. | `[X]` |
 | **P1-03** | Página de producto tipo "Póster" + Demo NFC/QR | Galería a pantalla completa con zoom, selector de variantes, bloque claro de envío o descarga inmediata, y demo interactiva de acercar celular para placas NFC/QR. | Funcional en móvil y escritorio; JSON-LD `Product` válido. | `[X]` |
-| **P1-04** | Portafolio de Proyectos (`/proyectos` / `/gca`) | Galería editorial de gran formato y páginas tipo reportaje por proyecto (imágenes full-width, planos, datos clave, narrativa por scroll). | Conectado a `gca_projects` con fallback elegante. | `[ ]` |
-| **P1-05** | Biblioteca interactiva de Catálogos | Vista previa interactiva de catálogos físicos/digitales donde cada ítem enlaza al producto correspondiente en la tienda. | Navegación fluida catálogo → producto. | `[ ]` |
-| **P1-06** | Artículos/Noticias, Nosotros y Contacto + WhatsApp | Formato revista editorial, integración WhatsApp y formularios con protección anti-spam. | Formularios accesibles y con estado de carga/error. | `[ ]` |
-| **P1-07** | Cumplimiento Legal Colombia + Banner Cookies | Borradores marcados `BORRADOR — REVISAR CON ABOGADO` (Ley 1581/2012, Ley 1480/2011, licencia digital, NIT, razón social) + consentimiento real de cookies para GA4/Meta Pixel. | Scripts de analítica bloqueados hasta consentimiento. | `[ ]` |
+| **P1-04** | Portafolio de Proyectos (`/proyectos` / `/gca`) | Galería editorial de gran formato y páginas tipo reportaje por proyecto (imágenes full-width, planos, datos clave, narrativa por scroll). | Conectado a `gca_projects` con fallback elegante. | `[X]` |
+| **P1-05** | Biblioteca interactiva de Catálogos | Vista previa interactiva de catálogos físicos/digitales donde cada ítem enlaza al producto correspondiente en la tienda. | Navegación fluida catálogo → producto. | `[X]` |
+| **P1-06** | Artículos/Noticias, Nosotros y Contacto + WhatsApp | Formato revista editorial, integración WhatsApp y formularios con protección anti-spam. | Formularios accesibles y con estado de carga/error. | `[X]` |
+| **P1-07** | Cumplimiento Legal Colombia + Banner Cookies | Borradores marcados `BORRADOR — REVISAR CON ABOGADO` (Ley 1581/2012, Ley 1480/2011, licencia digital, NIT, razón social) + consentimiento real de cookies para GA4/Meta Pixel. | Scripts de analítica bloqueados hasta consentimiento. | `[X]` |
 
 ---
 

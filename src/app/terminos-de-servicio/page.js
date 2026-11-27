@@ -1,49 +1,67 @@
 export const metadata = {
-  title: "Términos de Servicio | GranColinos",
-  description: "Términos y condiciones de uso de la plataforma GranColinos.",
+  title: 'Términos, Envíos, Retracto y Licencias',
+  description:
+    'Términos y condiciones de compra física y digital en La Gran Colina Arquitectos (APONTE S.A.S.) conforme a la Ley 1480 de 2011.',
 };
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-brand-light dark:bg-brand-dark pt-32 pb-24 px-6">
-      <div className="max-w-3xl mx-auto prose dark:prose-invert prose-brand">
-        <h1 className="font-playfair text-4xl mb-8">Términos de Servicio</h1>
-        <p className="text-sm text-gray-500 mb-8" suppressHydrationWarning>Última actualización: {new Date().toLocaleDateString('es-CO')}</p>
-        
-        <h2 className="text-xl font-bold mt-8 mb-4">1. Aceptación de los Términos</h2>
-        <p className="mb-4">
-          Al acceder y utilizar el sitio web de GranColinos (grancolinos.com), usted acepta estar sujeto a estos Términos de Servicio, 
-          todas las leyes y regulaciones aplicables en el territorio de la República de Colombia, y acepta que es responsable del 
-          cumplimiento de las leyes locales aplicables.
+    <div className="min-h-screen bg-[var(--bg)] px-5 pt-28 pb-24 text-[var(--blanco)] sm:px-10">
+      <article className="mx-auto max-w-3xl space-y-6">
+        <div className="rounded-2xl border border-[var(--oro)] bg-[var(--oro)]/15 px-4 py-3 text-xs font-bold uppercase tracking-widest text-[var(--oro)]">
+          BORRADOR — REVISAR CON ABOGADO ANTES DE PUBLICACIÓN DEFINITIVA
+        </div>
+
+        <h1 className="gca-font-display text-4xl sm:text-6xl text-[var(--blanco)]">
+          TÉRMINOS, ENVÍOS & <span className="text-[var(--oro)]">LICENCIAS</span>
+        </h1>
+        <p className="text-xs font-mono text-[var(--muted)]">
+          APONTE S.A.S. · NIT 100120471-4 · Estatuto del Consumidor (Ley 1480 de 2011)
         </p>
 
-        <h2 className="text-xl font-bold mt-8 mb-4">2. Productos y Salud (INVIMA)</h2>
-        <p className="mb-4">
-          Los productos comercializados en GranColinos cuentan con registro INVIMA. Sin embargo, la información proporcionada en 
-          este sitio no sustituye el consejo médico profesional. Consulte a su médico antes de iniciar cualquier tratamiento con 
-          nuestros productos, especialmente si está embarazada, amamantando, tiene una condición médica preexistente o toma 
-          medicamentos recetados.
-        </p>
+        <section className="space-y-3 text-sm sm:text-base text-[var(--muted)]">
+          <h2 className="gca-font-editorial text-lg font-bold text-[var(--lima)]">
+            1. Precios y Pagos en COP
+          </h2>
+          <p>
+            Todos los precios se expresan en pesos colombianos (COP). Los pagos en línea se procesan de
+            forma segura mediante <strong className="text-[var(--blanco)]">Bold</strong>. No almacenamos datos de tarjetas.
+          </p>
+        </section>
 
-        <h2 className="text-xl font-bold mt-8 mb-4">3. Compras y Pagos</h2>
-        <p className="mb-4">
-          Todas las compras realizadas a través de nuestro sitio web están sujetas a disponibilidad de inventario. Utilizamos 
-          <strong> Bold</strong> como nuestra pasarela de pagos segura. GranColinos no almacena datos de tarjetas de crédito o débito.
-        </p>
+        <section className="space-y-3 text-sm sm:text-base text-[var(--muted)]">
+          <h2 className="gca-font-editorial text-lg font-bold text-[var(--lima)]">
+            2. Productos Físicos: Envíos, Garantía y Derecho de Retracto
+          </h2>
+          <p>
+            Despachamos a toda Colombia en 1 a 4 días hábiles según ciudad. Conforme al Art. 47 de la
+            Ley 1480 de 2011, cuentas con 5 días hábiles desde la entrega para ejercer el derecho de
+            retracto sobre productos físicos estándar sin uso y en su empaque original (salvo piezas
+            personalizadas bajo pedido).
+          </p>
+        </section>
 
-        <h2 className="text-xl font-bold mt-8 mb-4">4. Envíos y Devoluciones</h2>
-        <p className="mb-4">
-          Ofrecemos envíos a nivel nacional en Colombia con una tarifa fija. El tiempo estimado de entrega varía según la ciudad 
-          de destino. Para cambios o devoluciones, el producto debe estar sellado, sin uso, y en las mismas condiciones en que se 
-          recibió. Tiene un plazo legal de 5 días hábiles (Derecho de Retracto) desde la recepción del producto.
-        </p>
+        <section className="space-y-3 text-sm sm:text-base text-[var(--muted)]">
+          <h2 className="gca-font-editorial text-lg font-bold text-[var(--lima)]">
+            3. Productos Digitales: Licencias y Reembolsos
+          </h2>
+          <p>
+            Los productos digitales (menús, plantillas, planos y software) otorgan una licencia comercial
+            no exclusiva para 1 proyecto o sede. Una vez generado y descargado el paquete digital, no
+            aplica devolución salvo defecto técnico comprobado no resuelto por soporte.
+          </p>
+        </section>
 
-        <h2 className="text-xl font-bold mt-8 mb-4">5. Propiedad Intelectual</h2>
-        <p className="mb-4">
-          Todo el contenido de este sitio (textos, gráficos, logotipos, imágenes y software) es propiedad de GranColinos o de 
-          sus proveedores de contenido y está protegido por las leyes de derechos de autor de Colombia e internacionales.
-        </p>
-      </div>
+        <section className="space-y-3 text-sm sm:text-base text-[var(--muted)]">
+          <h2 className="gca-font-editorial text-lg font-bold text-[var(--oro)]">
+            4. Facturación Electrónica (Nota para Contabilidad)
+          </h2>
+          <p>
+            Cada orden aprobada en Bold queda registrada en Firestore con los datos del comprador para
+            emisión de factura electrónica DIAN conforme al flujo contable interno de APONTE S.A.S.
+          </p>
+        </section>
+      </article>
     </div>
   );
 }
