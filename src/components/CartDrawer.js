@@ -3,151 +3,221 @@
 import { useCart } from "./CartContext";
 import Image from "next/image";
 import Link from "next/link";
-import { X, Plus, Minus, Trash2, ShoppingBag } from "lucide-react";
+import { X, Plus, Minus, Trash2, ShoppingBag, MessageCircle, Layers, Cpu, Sparkles } from "lucide-react";
+
+const formatCOP = (value) =>
+  new Intl.NumberFormat('es-CO', {
+    style: 'currency',
+    currency: 'COP',
+    maximumFractionDigits: 0,
+  }).format(value || 0);
 
 export default function CartDrawer() {
   const { cart, isCartOpen, setIsCartOpen, updateQuantity, removeFromCart, cartTotal } = useCart();
 
   if (!isCartOpen) return null;
 
+  const hasPhysical = cart.some((item) => item.productType !== 'digital');
+  const whatsappText = encodeURIComponent(
+    `Hola La Gran Colina Arquitectos (GCA Phygital), quiero confirmar este pedido:\n` +
+      cart
+        .map(
+          (i) =>
+            `• ${i.quantity}x ${i.title || i.name}${i.variantName ? ` (${i.variantName})` : ''} — ${formatCOP((i.discountPrice || i.price) * i.quantity)}`
+        )
+        .join('\n') +
+      `\nSubtotal: ${formatCOP(cartTotal)}`
+  );
+
   return (
     <>
-      {/* Backdrop */}
-      <div 
-        className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 transition-opacity"
+      <div
+        className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm transition-opacity"
         onClick={() => setIsCartOpen(false)}
+        aria-hidden="true"
       />
-      
-      {/* Drawer */}
-      <div className="fixed inset-y-0 right-0 w-full max-w-md bg-brand-light dark:bg-[#0a0a0a] shadow-2xl z-50 flex flex-col border-l border-gray-200 dark:border-white/10 transform transition-transform duration-500">
-        
+
+      <aside
+        role="dialog"
+        aria-modal="true"
+        aria-label="Carrito de compras GCA Phygital"
+        className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-white/15 bg-[var(--bg)] text-[var(--blanco)] shadow-2xl"
+      >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-gray-200 dark:border-white/10 shrink-0">
-          <h2 className="font-tussilago text-xl text-brand-dark dark:text-white flex items-center gap-2">
-            <ShoppingBag size={20} className="text-brand-gold" />
-            Tu Carrito Exclusivo
-          </h2>
-          <button 
+        <div className="flex items-center justify-between border-b border-white/10 bg-[var(--bg-2)] px-6 py-5 shrink-0">
+          <div className="flex items-center gap-3">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--lima)] text-[var(--tinta)]">
+              <ShoppingBag size={18} />
+            </span>
+            <div>
+              <h2 className="gca-font-display text-2xl tracking-tight text-[var(--blanco)]">
+                TU SELECCIÓN
+              </h2>
+              <p className="text-[11px] uppercase tracking-widest text-[var(--muted)]">
+                GCA Phygital · COP
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
             onClick={() => setIsCartOpen(false)}
-            className="p-2 hover:bg-gray-100 dark:hover:bg-white/5 rounded-full transition-colors text-gray-500 hover:text-brand-gold"
+            aria-label="Cerrar carrito"
+            className="rounded-full border border-white/15 p-2 text-[var(--blanco)] transition-colors hover:border-[var(--lima)] hover:text-[var(--lima)]"
           >
-            <X size={20} />
+            <X size={18} />
           </button>
         </div>
 
         {/* Body */}
         <div className="flex-1 overflow-y-auto px-6 py-6">
           {cart.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center text-center space-y-6">
-              <div className="w-24 h-24 rounded-full bg-gray-100 dark:bg-white/5 flex items-center justify-center text-gray-400">
-                <ShoppingBag size={32} />
+            <div className="flex h-full flex-col items-center justify-center space-y-6 text-center">
+              <div className="flex h-20 w-20 items-center justify-center rounded-3xl border border-white/10 bg-[var(--bg-2)] text-[var(--lima)]">
+                <ShoppingBag size={30} />
               </div>
               <div>
-                <p className="text-gray-500 font-light mb-2">Tu carrito está vacío.</p>
-                <p className="text-xs font-bold tracking-[0.2em] uppercase text-brand-gold">Descubre nuestro bienestar premium</p>
+                <p className="text-base font-medium text-[var(--blanco)]">Tu carrito está vacío</p>
+                <p className="mt-1 text-xs uppercase tracking-[0.2em] text-[var(--muted)]">
+                  Explora placas NFC/QR, software y planos
+                </p>
               </div>
-              <button 
+              <Link
+                href="/shop"
                 onClick={() => setIsCartOpen(false)}
-                className="px-8 py-3 bg-brand-dark text-white text-xs font-bold tracking-widest uppercase hover:bg-brand-gold hover:text-brand-dark transition-colors"
+                className="gca-font-editorial rounded-full bg-[var(--lima)] px-7 py-3 text-xs font-bold uppercase tracking-widest text-[var(--tinta)] hover:bg-[var(--oro)]"
               >
-                Volver al Catálogo
-              </button>
+                Ir a la tienda
+              </Link>
             </div>
           ) : (
-            <div className="space-y-6">
-              {cart.map((item, index) => (
-                <div key={item.id || item.sku || index} className="flex gap-4 group">
-                  {/* Item Image */}
-                  <div className="w-20 h-24 bg-gray-100 dark:bg-gray-800 relative shrink-0">
-                    {item.images && item.images.length > 0 ? (
-                      <Image 
-                        src={item.images[0]} 
-                        alt={item.title || item.name} 
-                        fill 
-                        className="object-cover"
-                      />
-                    ) : (
-                      <div className="w-full h-full bg-brand-dark border border-white/5" />
-                    )}
-                  </div>
-                  
-                  {/* Item Details */}
-                  <div className="flex-1 flex flex-col justify-between py-1">
-                    <div className="flex justify-between items-start gap-2">
-                      <div>
-                        <h3 className="font-tussilago text-brand-dark dark:text-white line-clamp-1">{item.title || item.name}</h3>
-                        <div className="flex items-center gap-2 mt-1">
-                          {item.discountPrice ? (
-                            <>
-                              <span className="text-gray-500 text-xs tracking-wider font-mono line-through opacity-70">
-                                {new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(item.price)}
-                              </span>
-                              <span className="text-red-400 text-sm tracking-wider font-mono font-bold">
-                                {new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(item.discountPrice)}
-                              </span>
-                            </>
-                          ) : (
-                            <span className="text-brand-gold text-sm tracking-wider font-mono">
-                              {new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(item.price)}
-                            </span>
+            <div className="space-y-4">
+              {cart.map((item, index) => {
+                const key = item.id || item.sku || index;
+                const unitPrice = item.discountPrice || item.price || 0;
+                const typeLabel =
+                  item.productType === 'digital'
+                    ? 'Digital'
+                    : item.productType === 'pack'
+                    ? 'Pack'
+                    : 'Físico';
+
+                return (
+                  <div
+                    key={key}
+                    className="flex gap-4 rounded-2xl border border-white/10 bg-[var(--bg-2)] p-4 transition-colors hover:border-[var(--lima)]/40"
+                  >
+                    <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-black/50 flex items-center justify-center">
+                      {item.images && item.images.length > 0 ? (
+                        <Image
+                          src={item.images[0]}
+                          alt={item.title || item.name || 'Producto GCA'}
+                          fill
+                          className="object-cover"
+                        />
+                      ) : (
+                        <span className="text-[var(--lima)]">
+                          {typeLabel === 'Digital' ? <Cpu size={24} /> : typeLabel === 'Pack' ? <Sparkles size={24} /> : <Layers size={24} />}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex flex-1 flex-col justify-between">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <span className="inline-block rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--lima)]">
+                            {typeLabel}
+                          </span>
+                          <h3 className="mt-1 text-sm font-bold text-[var(--blanco)] line-clamp-1">
+                            {item.title || item.name}
+                          </h3>
+                          {item.variantName && (
+                            <p className="text-xs text-[var(--muted)]">{item.variantName}</p>
                           )}
                         </div>
+                        <button
+                          type="button"
+                          onClick={() => removeFromCart(item.id || item.sku)}
+                          aria-label={`Eliminar ${item.title || item.name || 'producto'} del carrito`}
+                          className="p-1 text-[var(--muted)] transition-colors hover:text-red-400"
+                        >
+                          <Trash2 size={15} />
+                        </button>
                       </div>
-                      <button 
-                        onClick={() => removeFromCart(item.id || item.sku)}
-                        aria-label={`Eliminar ${item.title || item.name || 'producto'} del carrito`}
-                        className="text-gray-400 hover:text-red-500 transition-colors p-1"
-                      >
-                        <Trash2 size={16} />
-                      </button>
-                    </div>
-                    
-                    {/* Quantity Controls */}
-                    <div className="flex items-center gap-4 mt-2">
-                      <div className="flex items-center border border-gray-200 dark:border-white/10 rounded-sm">
-                        <button 
-                          onClick={() => updateQuantity(item.id || item.sku, item.quantity - 1)}
-                          aria-label="Disminuir cantidad"
-                          className="px-3 py-1 text-gray-500 hover:text-brand-gold transition-colors"
-                        >
-                          <Minus size={14} />
-                        </button>
-                        <span className="w-8 text-center text-sm font-mono">{item.quantity}</span>
-                        <button 
-                          onClick={() => updateQuantity(item.id || item.sku, item.quantity + 1)}
-                          aria-label="Aumentar cantidad"
-                          className="px-3 py-1 text-gray-500 hover:text-brand-gold transition-colors"
-                        >
-                          <Plus size={14} />
-                        </button>
+
+                      <div className="mt-3 flex items-center justify-between gap-3">
+                        <div className="inline-flex items-center rounded-full border border-white/15 bg-black/40">
+                          <button
+                            type="button"
+                            onClick={() => updateQuantity(item.id || item.sku, item.quantity - 1)}
+                            aria-label="Disminuir cantidad"
+                            className="px-2.5 py-1 text-[var(--muted)] hover:text-[var(--lima)]"
+                          >
+                            <Minus size={13} />
+                          </button>
+                          <span className="w-7 text-center text-xs font-bold">{item.quantity}</span>
+                          <button
+                            type="button"
+                            onClick={() => updateQuantity(item.id || item.sku, item.quantity + 1)}
+                            aria-label="Aumentar cantidad"
+                            className="px-2.5 py-1 text-[var(--muted)] hover:text-[var(--lima)]"
+                          >
+                            <Plus size={13} />
+                          </button>
+                        </div>
+
+                        <span className="gca-font-editorial text-sm font-bold text-[var(--oro)]">
+                          {formatCOP(unitPrice * item.quantity)}
+                        </span>
                       </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
 
         {/* Footer */}
         {cart.length > 0 && (
-          <div className="px-6 py-6 border-t border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-brand-dark shrink-0">
-            <div className="flex justify-between items-end mb-6">
-              <span className="text-gray-500 text-xs font-bold tracking-[0.2em] uppercase">Subtotal</span>
-              <span className="font-playfair text-2xl text-brand-gold">
-                {new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(cartTotal)}
+          <div className="shrink-0 space-y-4 border-t border-white/10 bg-[var(--bg-2)] px-6 py-6">
+            <div className="flex items-end justify-between">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--muted)]">
+                Subtotal
+              </span>
+              <span className="gca-font-display text-3xl text-[var(--lima)]">
+                {formatCOP(cartTotal)}
               </span>
             </div>
-            <p className="text-xs text-gray-400 mb-6 font-light">El envío y los impuestos se calculan en el checkout.</p>
-            
-            <Link href="/checkout" onClick={() => setIsCartOpen(false)}>
-              <button className="w-full py-4 bg-brand-gold text-brand-dark text-sm font-bold tracking-[0.2em] uppercase hover:bg-white transition-all shadow-[0_0_30px_rgba(212,175,55,0.15)] hover:scale-[1.02]">
-                Finalizar Compra
-              </button>
-            </Link>
+            <p className="text-xs text-[var(--muted)]">
+              {hasPhysical
+                ? 'Envío nacional calculado en checkout. Descargas digitales al instante.'
+                : 'Pedido 100% digital: envío $0 COP y descarga protegida inmediata tras el pago.'}
+            </p>
+
+            <div className="space-y-2.5">
+              <Link href="/checkout" onClick={() => setIsCartOpen(false)} className="block">
+                <button
+                  type="button"
+                  className="gca-magnetic-btn gca-font-editorial w-full rounded-full bg-[var(--lima)] py-3.5 text-xs font-bold uppercase tracking-widest text-[var(--tinta)] hover:bg-[var(--oro)]"
+                >
+                  Finalizar compra en línea
+                </button>
+              </Link>
+
+              <a
+                href={`https://wa.me/573027697935?text=${whatsappText}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="gca-font-editorial flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-black/40 py-3 text-xs font-bold uppercase tracking-widest text-[var(--blanco)] hover:border-[var(--lima)] hover:text-[var(--lima)]"
+              >
+                <MessageCircle size={15} />
+                <span>Pedir por WhatsApp</span>
+              </a>
+            </div>
           </div>
         )}
-      </div>
+      </aside>
     </>
   );
 }

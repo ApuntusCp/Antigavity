@@ -32,9 +32,10 @@ export default function CheckoutPage() {
   const [couponError, setCouponError] = useState('');
   const [couponSuccess, setCouponSuccess] = useState('');
 
-  // Lógica de Envío Gratis
+  // Lógica de Envío Gratis (y envío $0 automático para pedidos 100% digitales)
+  const hasPhysicalItems = cart.some((item) => item.productType !== 'digital');
   const purchaseCount = user?.customProfile?.purchaseCount || 0;
-  const SHIPPING_COST = (user && purchaseCount >= 1) ? 0 : baseShippingCost;
+  const SHIPPING_COST = !hasPhysicalItems ? 0 : (user && purchaseCount >= 1) ? 0 : baseShippingCost;
   
   const discountAmount = discount.type === 'PERCENTAGE' ? cartTotal * (discount.value / 100) : (discount.type === 'FIXED' ? discount.value : 0);
   const grandTotal = Math.max(0, cartTotal - discountAmount + SHIPPING_COST);

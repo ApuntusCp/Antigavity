@@ -15,7 +15,7 @@
 | **P0-04** | Sistema de Diseño "Trópico Neón Editorial" | Implementar `DESIGN_SYSTEM.md`, tokens CSS en `:root` (`--bg`, `--bg-2`, `--lima`, `--lima-glow`, `--oro`, `--blanco`, `--tinta`), contraste WCAG AA, y fuentes libres locales (`font-display: swap`) registradas en `ASSETS_LICENCIAS.md`. | Tokens activos, 0 fuentes Trial/No-comerciales, AA verificado. | `[X]` |
 | **P0-05** | Modelo de datos Tienda Phygital (Físico/Digital/Pack) | Extender esquema de productos y fallback para soportar `type` (`physical`/`digital`/`pack`), variantes, entrega (envío vs descarga) y enlace con catálogos. | Compatible con Firestore `products` y checkout Bold en COP. | `[X]` |
 | **P0-06** | Entrega protegida de productos digitales | Implementar mecanismo de descarga segura (enlaces firmados/temporales verificando orden `paid` en Bold/Firestore, nunca URLs públicas directas). | Compra de prueba digital genera enlace temporal válido solo tras pago aprobado. | `[X]` |
-| **P0-07** | Regresión de checkout Bold + Carrito lateral | Rediseñar `CartDrawer` y preservar flujo completo de `/checkout` (cupones, envío condicional para físicos, hash SHA-256, webhook HMAC, WhatsApp). | Compra física y digital de prueba en staging exitosa de punta a punta. | `[ ]` |
+| **P0-07** | Regresión de checkout Bold + Carrito lateral | Rediseñar `CartDrawer` y preservar flujo completo de `/checkout` (cupones, envío condicional para físicos, hash SHA-256, webhook HMAC, WhatsApp). | Compra física y digital de prueba en staging exitosa de punta a punta. | `[X]` |
 
 ---
 

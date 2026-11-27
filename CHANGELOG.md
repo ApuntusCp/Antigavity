@@ -16,3 +16,7 @@
 ### Fase C — Iteración 2 (`P0-05`, `P0-06`)
 - Extendido `src/utils/firebase.js` y `/api/products` para soportar productos `physical`, `digital` y `pack`, variantes, entrega y catálogo GCA Phygital compatible con Firestore `/admin?module=gca_web`.
 - Implementada entrega digital protegida con enlaces firmados HMAC-SHA256 de 15 minutos (`/api/digital/token` + `/api/digital/download` + `src/utils/digital-token.js`) e integrada en `/checkout/success`.
+
+### Fase C — Iteración 3 (`P0-07`)
+- Rediseñado `src/components/CartDrawer.js` con paleta Trópico Neón Editorial, badges de tipo (`Físico`/`Digital`/`Pack`) y botón de pedido directo por WhatsApp.
+- Actualizado `src/app/checkout/page.js` para eximir costo de envío (`$0 COP`) en carritos 100% digitales preservando el flujo Bold SHA-256 + webhook HMAC.
