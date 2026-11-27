@@ -1,0 +1,74 @@
+/* ── TEMA TRÓPICO NEÓN EDITORIAL PARA CONSOLA GCA-ADMIN ────────────────── */
+:root {
+  --bg: #070907;
+  --bg-2: #0E140B;
+  --lima: #C8FF2E;
+  --lima-glow: rgba(200, 255, 46, 0.35);
+  --oro: #E8B931;
+  --blanco: #FFFFFF;
+  --tinta: #0A0F06;
+}
+
+html.dark,
+body {
+  background-color: var(--bg) !important;
+  color: var(--blanco) !important;
+  background-image:
+    radial-gradient(circle at 82% 14%, rgba(232, 185, 49, 0.14), transparent 42%),
+    radial-gradient(circle at 12% 85%, rgba(200, 255, 46, 0.10), transparent 45%) !important;
+}
+
+/* Superficies oscuras de la consola alineadas a --bg y --bg-2 */
+.bg-\[\#0e1015\],
+.bg-\[\#13161c\],
+.bg-\[\#161922\],
+.bg-slate-900,
+.bg-slate-950,
+.bg-zinc-900,
+.bg-zinc-950 {
+  background-color: var(--bg-2) !important;
+}
+
+.border-slate-800,
+.border-zinc-800,
+.border-white\/10 {
+  border-color: rgba(200, 255, 46, 0.16) !important;
+}
+
+/* Acentos principales en verde neón lima y dorado GCA */
+.text-amber-400,
+.text-amber-500,
+.text-yellow-400,
+.text-yellow-500 {
+  color: var(--oro) !important;
+}
+
+.text-emerald-400,
+.text-emerald-500,
+.text-green-400 {
+  color: var(--lima) !important;
+}
+
+.bg-amber-500,
+.bg-yellow-500,
+.bg-emerald-500 {
+  background-color: var(--lima) !important;
+  color: var(--tinta) !important;
+}
+
+.bg-amber-500:hover,
+.bg-emerald-500:hover {
+  background-color: var(--oro) !important;
+  color: var(--tinta) !important;
+}
+
+/* Foco accesible */
+:is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--lima) !important;
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: var(--lima);
+  color: var(--tinta);
+}

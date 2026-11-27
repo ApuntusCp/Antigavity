@@ -114,6 +114,11 @@ const nextConfig = {
         destination: '/GC-Admin/index.html',
       },
 
+      // ── Consola Administrativa GCA (Original con tema Trópico Neón) ────
+      {
+        source: '/admin',
+        destination: '/GCA-Admin/index.html',
+      },
       {
         source: '/GCA-Admin',
         destination: '/GCA-Admin/index.html',
