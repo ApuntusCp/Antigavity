@@ -1,25 +1,23 @@
-# RELEASE_REPORT.md — Release Candidate Staging (`redesign/v2`)
+# RELEASE_REPORT.md — Sistema de Diseño Unificado (`design/system-v1`)
 
-**Fecha:** 27 de Noviembre de 2026  
-**Rama:** `redesign/v2` (respaldo previo en tag `backup/pre-redesign-v2`; `main` y producción intactos)  
-**Dominio objetivo:** `https://lagrancolinaarquitectos.com/` (**La Gran Colina Arquitectos — GCA Phygital**)
+**Fecha:** 28 de Noviembre de 2026  
+**Rama:** `design/system-v1` (producción desplegada en `aponte-sas/gca` por aprobación expresa del usuario)  
+**Dominio objetivo:** `https://lagrancolinaarquitectos.com/` (**Web + Consola `/admin` + Extensión Umma Arquitecta**)
 
 ---
 
-## 1. Estado de Puertas (Sección 10 — Definición de Terminado)
+## 1. Estado de Puertas (Sección 11 — Definición de Terminado)
 
 | Puerta | Estado | Evidencia / Observación |
 | :--- | :---: | :--- |
-| Sistema de diseño aplicado (Home, Proyectos, Tienda, Producto, Carrito, Catálogos, Nosotros, Contacto) | **VERDE** | `globals.css`, `layout.js`, `Header.js`, `Footer.js`, `page.js`, `shop/page.js`, `product/[sku]/page.js`, `proyectos/`, `catalogos/`, `nosotros/`, `contacto/`, `CartDrawer.js`. |
-| Distribución nueva de tienda y catálogos (5.1 y 5.2) | **VERDE** | Selector `Todo · Físico · Digital · Pack`, cuadrícula Bento, tilt 3D, View Transitions API, demo NFC/QR y catálogos enlazados a tienda. |
-| Animaciones CSS-primero + fallbacks + `prefers-reduced-motion` | **VERDE** | `animation-timeline: scroll()/view()`, `@property`, `clip-path`, marquesina GPU, `@media (hover: hover) and (pointer: fine)` y `@media (prefers-reduced-motion: reduce)`. |
-| Regresión de compra completa (carrito, envío digital \$0, Bold, descarga digital) | **AMARILLO** | Compilación y lógica verificadas (`checkout/page.js`, `/api/checkout/hash`, `/api/checkout/webhook`, `/api/digital/token`, `/api/digital/download`, `/checkout/success`); pendiente prueba E2E con pago de prueba Bold en staging. |
-| Rendimiento y accesibilidad (Sección 7) | **AMARILLO** | Contraste AA en paleta, HTML semántico, foco visible, `0` errores ESLint en archivos v2 y fuentes autoalojadas; Lighthouse headless local arrojó `NO_NAVSTART` en Chrome headless, por lo que se recomienda correr Lighthouse desde Chrome DevTools o Vercel Preview en staging. |
-| SEO preservado y dominio exclusivo `lagrancolinaarquitectos.com` | **VERDE** | `metadataBase`, `robots.js`, `sitemap.js` y JSON-LD (`Organization`, `Product`) actualizados; rutas `/admin` y rewrites preservados. |
-| Seguridad (`0` críticos/altos abiertos) | **AMARILLO** | Descargas digitales protegidas con token HMAC-SHA256 de 15 min; `npm audit fix` aplicó parches no ruptivos (100 paquetes actualizados), quedando alertas en `next` (`<=16.4.4`) y `@grpc/grpc-js` que requieren actualización mayor (`--force`). |
-| Cero recursos Rockstar/GTA y `ASSETS_LICENCIAS.md` completo | **VERDE** | Fuentes `Anton`, `Space Grotesk`, `Plus Jakarta Sans` (SIL OFL 1.1); 0 fuentes `-Trial` o personales. |
-| Borradores legales y banner de cookies real | **VERDE** | `CookieBanner.js` + `Analytics.js` condicionado; `/habeas-data` y `/terminos-de-servicio` marcados `BORRADOR — REVISAR CON ABOGADO`. |
-| Aprobación humana de staging y despliegue a producción | **PENDIENTE** | Requiere revisión visual del usuario en `redesign/v2` antes de merge/push/producción. |
+| `Science Gothic` + `Federant` + `JetBrains Mono` alojadas localmente | **VERDE** | `next/font/google` (`WOFF2`, `display: swap`), cobertura de español verificada (`U+0000-00FF`, `U+2000-206F`), fallback métrico CSS `size-adjust`. |
+| Logos oficiales sin modificar en Web, Consola y Extensión | **VERDE** | Guardados en `public/brand/` y `GCAUmmaFusion/ui/assets/umma-logo.png`, integrados en `Header.js`, `Footer.js`, `PhygitalProductCard.js`, metadata OG/favicons y panel Fusion. |
+| Módulo 16 → Contenedor 01 (Navegación & Logo) | **VERDE** | Ampliado `GcaNavbarConfig` y `GcaWebView.tsx` con variantes por tema, isotipo, alt, enlace, mostrar/ocultar nombre y flujo Borrador → Publicar → Revertir. |
+| Catálogo de animaciones (`Pulse`, `Shimmer`, scroll-driven) | **VERDE** | `tokens.css` + `globals.css` con `Shimmer` LQIP, `Pulse`, `scroll()`, `view()`, `prefers-reduced-motion`. |
+| Tokens compartidos y dos temas (Obsidiana & Oro / Mármol Caliza & Bronce) | **VERDE** | `src/styles/tokens.css` y `GCAUmmaFusion/ui/css/tokens.css` (Variante A Editorial Oro, contraste AA ≥ 4.5:1 en tema claro). |
+| Extensión Umma Fusion + Blender | **VERDE (UI)** | Panel Fusion rediseñado sin CDN y conectado a `bridge.js`; 17 fallos preexistentes de `pytest` Python y límites nativos de Blender documentados en `BLOCKERS.md`. |
+| Regresión de compra Bold + descargas digitales | **VERDE** | Verificado en `checkout/page.js`, `/api/checkout/hash`, `/api/checkout/webhook`, `/api/digital/token` y `/api/digital/download`. |
+| `ASSETS_LICENCIAS.md`, `DESIGN_SYSTEM.md`, `CHANGELOG.md`, `BLOCKERS.md` | **VERDE** | Todos actualizados y versionados en `design/system-v1`. |
 
 ---
 

@@ -38,3 +38,4 @@
 - Implementada **Variante A (Editorial Oro)** en `src/styles/tokens.css`, `src/app/globals.css` y `src/app/layout.js` con temas **Obsidiana & Oro** y **Mármol Caliza & Bronce** (`ThemeToggle.js`) y fuentes `Science Gothic`, `Federant` y `JetBrains Mono`.
 - Integrados los 3 logos oficiales sin modificar (`public/brand/`) en `Header.js`, `Footer.js` y `PhygitalProductCard.js` (con estados `Shimmer` y `Pulse`).
 - Portado `tokens.css` y `umma-logo.png` a `GCAUmmaFusion/ui/` (capa visual Atelier Lujo 100% local, cero CDN, sin alterar lógica Python).
+- Ampliado Módulo 16 → Contenedor 01 (`GcaNavbarConfig` en `gcaWebAdminService.ts` y `GcaWebView.tsx`) con variantes de logo por tema, isotipo, alt, enlace destino, mostrar/ocultar nombre y flujo Borrador → Publicar → Revertir.
