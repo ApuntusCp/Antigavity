@@ -101,22 +101,6 @@ const nextConfig = {
       },
     ];
   },
-  // ── Redirección /admin a subdominio independiente de Consola GCA OS ─────────
-  async redirects() {
-    return [
-      {
-        source: '/admin',
-        destination: 'https://admin.lagrancolinaarquitectos.com/admin',
-        permanent: false,
-      },
-      {
-        source: '/admin/:path*',
-        destination: 'https://admin.lagrancolinaarquitectos.com/admin/:path*',
-        permanent: false,
-      },
-    ];
-  },
-
   // ── Enrutamiento GCA OS Admin ───────────────────────────────────────────────
   async rewrites() {
     return [
@@ -130,6 +114,10 @@ const nextConfig = {
         destination: '/GC-Admin/index.html',
       },
 
+      {
+        source: '/admin',
+        destination: '/GCA-Admin/index.html',
+      },
       {
         source: '/GCA-Admin',
         destination: '/GCA-Admin/index.html',
