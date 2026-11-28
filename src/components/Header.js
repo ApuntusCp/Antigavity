@@ -10,6 +10,7 @@ import ThemeToggle from './gca/ThemeToggle';
 
 const NAV_LINKS = [
   { href: '/', label: 'Inicio' },
+  { href: '/Umma_Arquitecta/', label: 'Umma' },
   { href: '/proyectos', label: 'Proyectos' },
   { href: '/shop', label: 'Tienda' },
   { href: '/catalogos', label: 'Catálogos' },

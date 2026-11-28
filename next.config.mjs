@@ -101,6 +101,18 @@ const nextConfig = {
       },
     ];
   },
+  // ── Redirecciones 301 SEO para /Umma_Arquitecta/ ───────────────────────────
+  async redirects() {
+    return [
+      { source: '/umma', destination: '/Umma_Arquitecta/', permanent: true },
+      { source: '/umma/', destination: '/Umma_Arquitecta/', permanent: true },
+      { source: '/umma-arquitecta', destination: '/Umma_Arquitecta/', permanent: true },
+      { source: '/umma-arquitecta/', destination: '/Umma_Arquitecta/', permanent: true },
+      { source: '/umma_arquitecta', destination: '/Umma_Arquitecta/', permanent: true },
+      { source: '/umma_arquitecta/', destination: '/Umma_Arquitecta/', permanent: true },
+    ];
+  },
+
   // ── Enrutamiento GCA OS Admin ───────────────────────────────────────────────
   async rewrites() {
     return [

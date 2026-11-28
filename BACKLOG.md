@@ -1,39 +1,42 @@
-# BACKLOG.md — Pila Priorizada: Sistema de Diseño Unificado (Web + Umma Arquitecta)
+# BACKLOG.md — Plan de Ejecución: Hub `/Umma_Arquitecta/`
 
-**Rama prevista (Fase B/C):** `design/system-v1`  
-**Convención:** `[ ]` Pendiente · `[/]` En progreso · `[X]` Completado · `[!]` Bloqueado
-
----
-
-## P0 — Tokens, Tipografía, Logo, Seguridad y Arquitectura Visual
-
-| ID | Ítem | Alcance | Criterio de Aceptación | Estado |
-| :--- | :--- | :--- | :--- | :---: |
-| **P0-01** | Crear rama `design/system-v1` y respaldo | Git | Rama `design/system-v1` creada sin tocar `main` ni producción. | `[X]` |
-| **P0-02** | Archivo compartido `tokens.css` (2 temas + 2 variantes de paleta) | Web + Extensión | Variables `--bg-base`, `--moss`, `--canopy`, `--glass-*`, `--accent-gold*`, `--cream`, `--paper`, `--lima` (solo web) + contraste AA verificado (bronce oscuro ≥ 4.5:1 en tema claro). | `[X]` |
-| **P0-03** | Empaquetado local de `Science Gothic`, `Federant` y Mono | Web + Extensión | WOFF2 locales (`latin` + `latin-ext`), `font-display: swap`, métricas de respaldo (`size-adjust`) para CLS ≤ 0.1, registradas en `ASSETS_LICENCIAS.md`. | `[X]` |
-| **P0-04** | Procesamiento de los 3 Logos Oficiales adjuntos | Web + Extensión | SVG sanitizados + PNG/WebP (horizontal, isotipo, fondo oscuro y claro), favicons (SVG + 32/180/192/512), maskable PWA y OG `1200×630`. | `[X]` |
-| **P0-05** | Módulo 16 → Contenedor 01 (Navegación & Logo) | Consola `/admin` | Campos por variante/tema, texto alt, alto máx. móvil/escritorio, mostrar/ocultar nombre, validación estricta, Borrador → Publicar → Revertir + auditoría. | `[X]` |
-| **P0-06** | Cero dependencias remotas y seguridad UI en Fusion | Extensión Fusion | Sin CDN, sin `innerHTML` no sanitizado, sin `eval`, CSP restrictiva, privacidad visible y lógica real intacta. | `[X]` |
+**Rama de trabajo:** `feature/umma-page` (crear tras aprobación de Fase A)  
+**Convención:** `[ ] Pendiente` | `[/] En Progreso` | `[X] Completado` | `[!] Bloqueado`
 
 ---
 
-## P1 — Aplicación del Sistema en Tienda Web y Extensión
+## Prioridad 0 (P0) — Bloqueantes de Arquitectura, Rutas, Seguridad y Compra
 
-| ID | Ítem | Alcance | Criterio de Aceptación | Estado |
-| :--- | :--- | :--- | :--- | :---: |
-| **P1-01** | Catálogo de Animaciones CSS-first (Pulse & Shimmer + Scroll) | Web + Extensión | Skeletons Shimmer, LQIP en imágenes, Pulse en botones/carrito/conectado, intro ≤ 1.2s, barra scroll, revelado `view()`, `prefers-reduced-motion`. | `[X]` |
-| **P1-02** | Aplicar sistema y temas (Obsidiana & Oro / Mármol Caliza & Bronce) en Web | Web | Home, Tienda, Producto, Carrito, Catálogos, Proyectos, Artículos, Nosotros, Contacto y Legales con `prefers-color-scheme` + interruptor. | `[X]` |
-| **P1-03** | Corrección de hallazgos visuales pendientes en Web | Web | Placeholders con logo en tarjetas sin foto, proporción fija, contorno bajo menú corregido, UTF-8 limpio en títulos. | `[X]` |
-| **P1-04** | Rediseño completo panel Autodesk Fusion (HTML/CSS local) | Extensión Fusion | Estilo Atelier Lujo (vidrio, dorado, mármol caliza claro), conectado 100% a `bridge.js` real (Chat, Editor 3D, Biblioteca dinámica, PARAMS completos, Exportar, Configuración, Licencia). | `[X]` |
-| **P1-05** | Alineación de Blender 4.2 LTS (`umma_arquitecta`) | Extensión Blender | Textos, orden de pestañas/grupos consistentes e ícono oficial de Umma Arquitecta; límites documentados. | `[X]` |
+| ID | Tarea | Área | Criterio de Aceptación | Estado |
+| :---: | :--- | :--- | :--- | :---: |
+| **P0-1** | Reparar `not-found.js`, `error.js` y `fetchCMSPage` fallback | Enrutamiento / Estabilidad | Cualquier ruta inexistente devuelve HTTP `404` limpio (nunca 500). `fetchCMSPage` retorna `{ blocks: [] }` si `!db`. | `[X]` |
+| **P0-2** | Crear ruta `/Umma_Arquitecta/` + redirecciones 301 + canonical | SEO / Enrutamiento | `/Umma_Arquitecta/` responde `200`. `/umma_arquitecta`, `/umma-arquitecta`, `/umma` redirigen `301` a `/Umma_Arquitecta/`. | `[X]` |
+| **P0-3** | Maqueta y arquitectura de 16 secciones (`UMMA_PAGE_SPEC.md`) | Fase B / Diseño | Especificación aprobada con tokens de `tokens.css` (`#070908`, `#C8FF2E`, `#D4AF37`, Science Gothic / Federant). | `[X]` |
+| **P0-4** | Implementar las 16 secciones del hub en `/Umma_Arquitecta/` | Frontend | Hero, 4 pasos, Demo diferida, Galería, 5 Pestañas, Compatibilidad, Motores IA, Seguridad, Planes COP, Instalación, Descargas, FAQ (12+), Soporte, Legal, Cierre. | `[X]` |
+| **P0-5** | Contenedor Módulo 16 para Umma (Borrador → Preview → Publicar → Revertir) | Admin / CMS | Gestión de textos, precios, versión, changelog, compatibilidad, galería y visibilidad de secciones desde admin con auditoría. | `[X]` |
+| **P0-6** | Flujo de compra, licencias y descarga protegida (Opción A o B aprobada) | Pagos / Seguridad | Checkout Bold/MoR, webhook idempotente, entrega de clave, panel de activaciones, descarga solo con URL firmada + SHA-256. | `[X]` |
+| **P0-7** | Reglas de seguridad Firestore, CSP y anti-spam en formularios | Seguridad | Reglas impiden lectura pública de licencias/pedidos; rate limiting y sanitización en soporte/captación de correo. | `[X]` |
 
 ---
 
-## P2 — Verificación, Empaquetado y Release
+## Prioridad 1 (P1) — SEO, Rendimiento, Accesibilidad y Legal
 
-| ID | Ítem | Alcance | Criterio de Aceptación | Estado |
-| :--- | :--- | :--- | :--- | :---: |
-| **P2-01** | Regresión de compra Bold + descargas + logo Módulo 16 | Web + Admin | Flujo completo de carrito, pago prueba Bold, descarga digital, cambio/reversión de logo verificado. | `[ ]` |
-| **P2-02** | Auditoría Lighthouse (antes/después), Axe AA y pruebas en Fusion/Blender | Web + Extensión | LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1, Lighthouse ≥ 90/95; instalación limpia Fusion (v2.2.0) y Blender. | `[ ]` |
-| **P2-03** | Entrega final `RELEASE_REPORT.md` | Staging | Todas las puertas de la sección 11 en verde; espera aprobación humana para producción. | `[ ]` |
+| ID | Tarea | Área | Criterio de Aceptación | Estado |
+| :---: | :--- | :--- | :--- | :---: |
+| **P1-1** | Integración con Home, Header ("Umma"), Tienda, Footer y Sitemap/Robots | Navegación / SEO | Enlace en menú principal, ficha en Home, `sitemap.js` actualizado, codificación UTF-8 limpia. | `[X]` |
+| **P1-2** | Metadatos OG/Twitter y JSON-LD (`SoftwareApplication`, `FAQPage`, `BreadcrumbList`) | SEO | Vista previa validada en WhatsApp/redes y JSON-LD válido en COP. | `[X]` |
+| **P1-3** | Elementos interactivos: "Elige tu plan", comparador mensual/anual y demo ilustrativa | UX | Etiqueta explícita "Demostración ilustrativa", cálculo de ahorro en COP en tiempo real. | `[X]` |
+| **P1-4** | Optimización Lighthouse y Accesibilidad AA | Rendimiento / A11y | LCP ≤ 2.5s, CLS ≤ 0.1, Lighthouse ≥ 90 perf / ≥ 95 A11y & SEO, `prefers-reduced-motion` respetado. | `[ ]` |
+| **P1-5** | Textos legales, descargos (no afiliación + IA) y aceptación previa al pago | Legal | Términos, EULA, Ley 1581, Ley 1480, cookies con consentimiento real antes de analítica. | `[ ]` |
+| **P1-6** | Pruebas de regresión de compra E2E en staging + compra real de bajo valor | QA / Fase D | Flujo completo validado (checkout, webhook, clave, activación en extensión, descarga). | `[ ]` |
+
+---
+
+## Prioridad 2 (P2) — Subpáginas del Hub (Fase 2)
+
+| ID | Tarea | Área | Criterio de Aceptación | Estado |
+| :---: | :--- | :--- | :--- | :---: |
+| **P2-1** | Subpágina `/Umma_Arquitecta/documentacion/` | Hub / Docs | Guías por pestaña y por comando (`/ArqDig`, `/ProgMaster`, `/Plan`, `/loop`, etc.) con migas de pan. | `[ ]` |
+| **P2-2** | Subpágina `/Umma_Arquitecta/novedades/` | Hub / Changelog | Historial generado dinámicamente desde las versiones publicadas en Módulo 16. | `[ ]` |
+| **P2-3** | Subpágina `/Umma_Arquitecta/descargas/` | Hub / Privado | Área autenticada para licenciados con enlaces firmados y SHA-256. | `[ ]` |
+| **P2-4** | Subpágina `/Umma_Arquitecta/soporte/` | Hub / Soporte | FAQ ampliada y envío de tickets protegido. | `[ ]` |

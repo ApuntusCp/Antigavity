@@ -398,9 +398,7 @@ export const fetchCMSPage = cache(async (pageId = 'home') => {
   }
 
   if (!db) {
-    memoryCache.products = FALLBACK_PRODUCTS;
-    memoryCache.productsExpiry = now + 300000;
-    return FALLBACK_PRODUCTS;
+    return { blocks: [], publishedAt: null, version: '1.0' };
   }
 
   try {
