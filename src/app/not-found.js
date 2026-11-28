@@ -1,11 +1,6 @@
 import Link from 'next/link';
 import { ArrowLeft, Compass, Sparkles } from 'lucide-react';
 
-export const metadata = {
-  title: 'Página no encontrada (404)',
-  robots: { index: false, follow: true },
-};
-
 export default function NotFound() {
   return (
     <section className="relative flex min-h-[75svh] items-center justify-center px-5 py-24 sm:px-10">

@@ -105,6 +105,18 @@ const INDEFINITE_MAINTENANCE_ROUTES = {
 export async function proxy(request) {
   const { pathname } = request.nextUrl;
 
+  // 0. Redirecciones 301 case-sensitive hacia /Umma_Arquitecta (sin bucle con trailingSlash: false)
+  if (
+    pathname === '/umma' ||
+    pathname === '/umma/' ||
+    pathname === '/umma-arquitecta' ||
+    pathname === '/umma-arquitecta/' ||
+    pathname === '/umma_arquitecta' ||
+    pathname === '/umma_arquitecta/'
+  ) {
+    return NextResponse.redirect(new URL('/Umma_Arquitecta', request.url), 301);
+  }
+
   // 1. Normalizar pathname (remover trailing slash si no es raíz)
   const cleanPath = pathname.length > 1 && pathname.endsWith('/')
     ? pathname.slice(0, -1)
