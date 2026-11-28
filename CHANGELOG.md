@@ -33,3 +33,8 @@
 ### Fase C / P2 — Cierre de Release Candidate
 - Ejecutado `npm audit fix` (100 paquetes actualizados sin cambios ruptivos; quedan alertas que requieren actualización mayor de `next` y `firebase` en ventana controlada).
 - Corregidos avisos de ESLint en `CookieBanner.js`, `prototipo/page.js` y `habeas-data/page.js` (`0` errores en todos los archivos nuevos/modificados de v2).
+
+### Rama `design/system-v1` — Sistema de Diseño Unificado (Web + Umma Arquitecta)
+- Implementada **Variante A (Editorial Oro)** en `src/styles/tokens.css`, `src/app/globals.css` y `src/app/layout.js` con temas **Obsidiana & Oro** y **Mármol Caliza & Bronce** (`ThemeToggle.js`) y fuentes `Science Gothic`, `Federant` y `JetBrains Mono`.
+- Integrados los 3 logos oficiales sin modificar (`public/brand/`) en `Header.js`, `Footer.js` y `PhygitalProductCard.js` (con estados `Shimmer` y `Pulse`).
+- Portado `tokens.css` y `umma-logo.png` a `GCAUmmaFusion/ui/` (capa visual Atelier Lujo 100% local, cero CDN, sin alterar lógica Python).
