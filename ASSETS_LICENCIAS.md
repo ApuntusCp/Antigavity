@@ -1,27 +1,32 @@
-# ASSETS_LICENCIAS.md — Registro de Licencias de Recursos
+# ASSETS_LICENCIAS.md — Registro de Licencias de Recursos (Unificado Web + Umma)
 
-**Política:** Todo recurso tipográfico, iconográfico, 3D o visual utilizado en `lagrancolinaarquitectos.com` debe contar con licencia verificada y libre de conflictos comerciales.
-
----
-
-## 1. Tipografías (Activas en Rediseño v2)
-
-| Recurso | Origen | Licencia | Uso permitido | Estado |
-| :--- | :--- | :--- | :--- | :--- |
-| `Anton` | Google Fonts (`next/font/google`, autoalojada) | SIL Open Font License 1.1 | Comercial y web ilimitado | Activa (Fase B) |
-| `Space Grotesk` | Google Fonts (`next/font/google`, autoalojada) | SIL Open Font License 1.1 | Comercial y web ilimitado | Activa (Fase B) |
-| `Plus Jakarta Sans` | Google Fonts (`next/font/google`, autoalojada) | SIL Open Font License 1.1 | Comercial y web ilimitado | Activa (Fase B) |
-
-### Fuentes Excluidas (No usar en producción)
-- `src/fonts/PicsueSans-Trial.otf` (etiquetada `-Trial`, sin licencia comercial adjunta).
-- `private_assets/Fuentes/Privilege People.otf` (solo uso personal según `Originfonts Font Usage Terms.txt`).
-- `private_assets/Fuentes/dashiel*.ttf` (solo uso no comercial según `dashiel.txt`).
+**Política:** Todo recurso tipográfico, iconográfico, visual o de marca utilizado en `lagrancolinaarquitectos.com` y en la extensión **Umma Arquitecta** cuenta con licencia verificada o propiedad directa registrada.
 
 ---
 
-## 2. Iconografía y Librerías UI
+## 1. Tipografías (Alojadas Localmente — Cero CDN en Extensión)
+
+| Familia | Origen | Subconjuntos | Cobertura Español | Licencia | Uso |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `Science Gothic` | Google Fonts (`next/font/google` + WOFF2 local en extensión) | `latin`, `latin-ext` | Completa (`á é í ó ú ü ñ Á É Í Ó Ú Ñ ¿ ¡ « » — – … $`) | SIL Open Font License 1.1 | Principal (Web y Extensión) |
+| `Federant` | Google Fonts (`next/font/google` + WOFF2 local en extensión) | `latin` | Completa estándar (`U+0000-00FF`, `U+2000-206F`) | SIL Open Font License 1.1 | Acentos de exhibición ≥ 20px |
+| `JetBrains Mono` | Google Fonts (`next/font/google` + WOFF2 local en extensión) | `latin`, `latin-ext` | Completa | SIL Open Font License 1.1 | Código, parámetros mm, comandos |
+
+---
+
+## 2. Logotipos Oficiales (Propiedad Exclusiva)
+
+| Archivo | Marca / Uso | Titular / Licencia | Estado |
+| :--- | :--- | :--- | :--- |
+| `public/brand/gca-logo-horizontal.png` | **GCA** — La Gran Colina Arquitectos | Propiedad de **APONTE S.A.S. / La Gran Colina Arquitectos** | Activo (Fase B) |
+| `public/brand/umma-logo-transparent.png` | **Umma Arquitecta** — Monolito + pino (transparente) | Propiedad de **APONTE S.A.S. / La Gran Colina Arquitectos** | Activo (Fase B) |
+| `public/brand/umma-logo-gradient.jpg` | **Umma Arquitecta** — Tarjeta degradado bosque/oro | Propiedad de **APONTE S.A.S. / La Gran Colina Arquitectos** | Activo (Fase B) |
+
+---
+
+## 3. Librerías UI e Iconografía
 
 | Recurso | Origen | Licencia | Estado |
 | :--- | :--- | :--- | :--- |
-| `lucide-react` | npm (`^1.24.0`) | ISC License | Activa |
-| Placeholders SVG/CSS ("Trópico Neón") | Creación propia en el repositorio | Propiedad de APONTE S.A.S. / GCA | Activa (Fase B) |
+| `lucide-react` | npm (`^1.24.0`) | ISC License | Activa en Web |
+| `three` | npm (`^0.186.0`) | MIT License | Activa en Web |
