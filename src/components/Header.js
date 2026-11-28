@@ -1,10 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import Image from 'next/image';
+import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useCart } from './CartContext';
 import { ShoppingBag, Menu, X } from 'lucide-react';
+import ThemeToggle from './gca/ThemeToggle';
 
 const NAV_LINKS = [
   { href: '/', label: 'Inicio' },
@@ -20,19 +22,42 @@ export default function Header() {
   const pathname = usePathname();
   const { cartItemCount, setIsCartOpen } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [compact, setCompact] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setCompact(window.scrollY > 36);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 border-b border-white/10 bg-[#070907]/85 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-10">
-        <Link href="/" className="flex items-center gap-3 group">
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--lima)] font-black text-[var(--tinta)] transition-transform group-hover:scale-105">
-            GCA
-          </span>
-          <div className="leading-tight">
-            <span className="gca-font-editorial block text-sm font-bold uppercase tracking-widest text-[var(--blanco)]">
+    <header
+      style={{
+        backgroundColor: compact ? 'var(--glass-elevated)' : 'var(--glass-surface)',
+        borderColor: 'var(--glass-border)',
+      }}
+      className={`fixed top-0 left-0 right-0 z-40 border-b backdrop-blur-xl transition-all duration-300 ${
+        compact ? 'py-2' : 'py-3.5'
+      }`}
+    >
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-10">
+        <Link href="/" className="flex items-center gap-3 group shrink-0">
+          <Image
+            src="/brand/gca-logo-horizontal.png"
+            alt="La Gran Colina Arquitectos — GCA"
+            width={140}
+            height={44}
+            priority
+            className={`w-auto object-contain transition-all duration-300 ${
+              compact ? 'h-8' : 'h-10'
+            }`}
+          />
+          <div className="hidden sm:block leading-tight">
+            <span className="block text-xs font-bold uppercase tracking-widest text-[var(--text-primary)]">
               La Gran Colina
             </span>
-            <span className="block text-[10px] font-semibold uppercase tracking-[0.25em] text-[var(--oro)]">
+            <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--accent-gold)]">
               Arquitectos · Phygital
             </span>
           </div>
@@ -49,8 +74,8 @@ export default function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`gca-font-editorial text-xs font-bold uppercase tracking-widest transition-colors ${
-                  active ? 'text-[var(--lima)]' : 'text-[var(--muted)] hover:text-[var(--blanco)]'
+                className={`text-xs font-bold uppercase tracking-widest transition-colors ${
+                  active ? 'text-[var(--accent-gold)]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 {item.label}
@@ -60,16 +85,24 @@ export default function Header() {
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          <ThemeToggle />
+
           <button
             type="button"
             onClick={() => setIsCartOpen(true)}
             aria-label={`Abrir carrito (${cartItemCount} productos)`}
-            className="gca-font-editorial relative inline-flex items-center gap-2 rounded-full bg-[var(--lima)] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[var(--tinta)] hover:bg-[var(--oro)]"
+            style={{
+              background: 'var(--accent-gold-gradient)',
+              color: 'var(--text-on-accent)',
+            }}
+            className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider transition-transform hover:scale-[1.02] ${
+              cartItemCount > 0 ? 'gca-pulse' : ''
+            }`}
           >
             <ShoppingBag className="h-4 w-4" />
             <span className="hidden sm:inline">Carrito</span>
-            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--tinta)] px-1.5 text-[11px] font-bold text-[var(--lima)]">
+            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--bg-base)] px-1.5 text-[11px] font-bold text-[var(--accent-gold)]">
               {cartItemCount}
             </span>
           </button>
@@ -79,7 +112,8 @@ export default function Header() {
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-[var(--blanco)] lg:hidden"
+            style={{ borderColor: 'var(--glass-border)', color: 'var(--text-primary)' }}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -90,7 +124,8 @@ export default function Header() {
       {mobileOpen && (
         <nav
           aria-label="Navegación móvil"
-          className="border-t border-white/10 bg-[var(--bg)] px-5 py-5 lg:hidden"
+          style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--glass-border)' }}
+          className="border-t px-5 py-5 lg:hidden"
         >
           <ul className="space-y-3">
             {NAV_LINKS.map((item) => (
@@ -98,7 +133,7 @@ export default function Header() {
                 <Link
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="gca-font-editorial block py-1.5 text-sm font-bold uppercase tracking-widest text-[var(--blanco)] hover:text-[var(--lima)]"
+                  className="block py-1.5 text-sm font-bold uppercase tracking-widest text-[var(--text-primary)] hover:text-[var(--accent-gold)]"
                 >
                   {item.label}
                 </Link>

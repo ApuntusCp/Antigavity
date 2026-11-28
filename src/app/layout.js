@@ -1,4 +1,4 @@
-import { Anton, Space_Grotesk, Plus_Jakarta_Sans } from "next/font/google";
+import { Science_Gothic, Federant, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Providers from "../components/Providers";
 import Header from "../components/Header";
@@ -12,24 +12,25 @@ import { cache } from "react";
 
 const getCachedGlobalCMS = cache(() => fetchCMSPage('global'));
 
-const anton = Anton({
+const scienceGothic = Science_Gothic({
+  subsets: ["latin", "latin-ext"],
+  weight: "variable",
+  axes: ["wdth", "slnt", "CTRS"],
+  variable: "--font-science-gothic",
+  display: "swap",
+});
+
+const federant = Federant({
   weight: "400",
   subsets: ["latin"],
-  variable: "--font-anton",
+  variable: "--font-federant",
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
-  weight: ["400", "500", "600", "700"],
-  subsets: ["latin"],
-  variable: "--font-space",
-  display: "swap",
-});
-
-const plusJakarta = Plus_Jakarta_Sans({
-  weight: ["400", "500", "600", "700"],
-  subsets: ["latin"],
-  variable: "--font-jakarta",
+const jetbrainsMono = JetBrains_Mono({
+  weight: ["400", "500", "700"],
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
@@ -44,10 +45,10 @@ export const metadata = {
   keywords: [
     "La Gran Colina Arquitectos",
     "GCA Phygital",
+    "Umma Arquitecta",
     "placas NFC QR Colombia",
     "menús digitales",
     "arquitectura tropical Colombia",
-    "planos arquitectónicos",
   ],
   openGraph: {
     type: "website",
@@ -57,12 +58,20 @@ export const metadata = {
     title: "La Gran Colina Arquitectos — GCA Phygital",
     description:
       "Portafolio arquitectónico y tienda phygital: hardware NFC/QR, menús digitales, software y planos en Colombia.",
+    images: [
+      {
+        url: "/brand/umma-logo-gradient.jpg",
+        width: 1200,
+        height: 630,
+        alt: "La Gran Colina Arquitectos — GCA Phygital",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "La Gran Colina Arquitectos — GCA Phygital",
-    description:
-      "Portafolio arquitectónico y tienda phygital en Colombia.",
+    description: "Portafolio arquitectónico y tienda phygital en Colombia.",
+    images: ["/brand/umma-logo-gradient.jpg"],
   },
   robots: {
     index: true,
@@ -71,12 +80,10 @@ export const metadata = {
   },
   icons: {
     icon: [
-      { url: '/icon.png', sizes: '512x512', type: 'image/png' },
+      { url: '/brand/gca-logo-horizontal.png', type: 'image/png' },
       { url: '/favicon.ico', sizes: 'any' },
     ],
-    apple: [
-      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
-    ],
+    apple: [{ url: '/brand/umma-logo-gradient.jpg', sizes: '180x180', type: 'image/jpeg' }],
   },
 };
 
@@ -87,16 +94,10 @@ const organizationSchema = {
   "legalName": "APONTE S.A.S.",
   "taxID": "100120471-4",
   "url": "https://lagrancolinaarquitectos.com",
-  "logo": "https://lagrancolinaarquitectos.com/icon.png",
+  "logo": "https://lagrancolinaarquitectos.com/brand/gca-logo-horizontal.png",
   "description":
     "Firma de arquitectura contemporánea y estudio phygital en Colombia. Proyectos arquitectónicos, placas inteligentes NFC/QR, menús digitales y productos digitales.",
   "email": "contacto@lagrancolinaarquitectos.com",
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "contactType": "customer service",
-    "availableLanguage": "Spanish",
-    "email": "contacto@lagrancolinaarquitectos.com"
-  },
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Bogotá D.C.",
@@ -117,15 +118,22 @@ export default async function RootLayout({ children }) {
   return (
     <html
       lang="es-CO"
-      className={`${anton.variable} ${spaceGrotesk.variable} ${plusJakarta.variable} h-full scroll-smooth`}
+      className={`${scienceGothic.variable} ${federant.variable} ${jetbrainsMono.variable} h-full scroll-smooth`}
+      suppressHydrationWarning
     >
       <head>
+        <meta charSet="utf-8" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var s=localStorage.getItem('gca_theme');var l=window.matchMedia('(prefers-color-scheme: light)').matches;if((s==='light')||(!s&&l)){document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[var(--bg)] text-[var(--blanco)] antialiased">
+      <body className="min-h-full flex flex-col bg-[var(--bg-base)] text-[var(--text-primary)] antialiased">
         <Analytics />
         {inMaintenance ? (
           <MaintenancePage customMessage={maintenanceBlock.message} />
@@ -133,7 +141,7 @@ export default async function RootLayout({ children }) {
           <Providers>
             <div
               aria-hidden="true"
-              className="gca-scroll-progress fixed top-0 left-0 right-0 z-50 h-1 bg-[var(--lima)]"
+              className="gca-scroll-progress fixed top-0 left-0 right-0 z-50 h-1 bg-[var(--accent-gold)]"
             />
             <Header headerConfig={headerBlock} />
             <main className="flex-grow">{children}</main>

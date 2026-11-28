@@ -1,68 +1,65 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
 
-/* ── PALETA OFICIAL: TRÓPICO NEÓN EDITORIAL (GCA PHYGITAL v2) ─────────────── */
+/* Respaldo métrico para evitar CLS al cargar Science Gothic */
+@font-face {
+  font-family: "Science Gothic Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("sans-serif");
+  size-adjust: 102%;
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+/* Compatibilidad con clases previas de la tienda */
 :root {
-  --bg: #070907;
-  --bg-2: #0E140B;
-  --lima: #C8FF2E;
-  --lima-glow: rgba(200, 255, 46, 0.35);
-  --oro: #E8B931;
-  --blanco: #FFFFFF;
-  --tinta: #0A0F06;
-  --muted: #B6C2B2;
-
-  /* Compatibilidad con tokens previos */
-  --background: #070907;
-  --foreground: #FFFFFF;
-  --gold-brand-constant: #E8B931;
-}
-
-@theme {
-  --color-brand-green: #0E140B;
-  --color-brand-gold: #E8B931;
-  --color-brand-lima: #C8FF2E;
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-anton), Impact, sans-serif;
-  --font-editorial: var(--font-space), system-ui, sans-serif;
-}
-
-@property --gca-glow-angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
+  --bg: var(--bg-base);
+  --bg-2: var(--moss);
+  --oro: var(--accent-gold);
+  --blanco: var(--text-primary);
+  --tinta: var(--text-on-accent);
+  --muted: var(--text-secondary);
 }
 
 html {
-  background-color: var(--bg);
-  color: var(--blanco);
+  background-color: var(--bg-base);
+  color: var(--text-primary);
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--bg);
-  color: var(--blanco);
-  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-science-gothic), "Science Gothic Fallback", system-ui, -apple-system, sans-serif;
   font-size: 16px;
   line-height: 1.6;
   overflow-x: clip;
+  transition: background-color var(--dur-med) var(--ease-atelier), color var(--dur-med) var(--ease-atelier);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 .gca-font-display {
-  font-family: var(--font-anton), Impact, sans-serif;
+  font-family: var(--font-science-gothic), "Science Gothic Fallback", system-ui, sans-serif;
+  font-variation-settings: "wght" 850, "wdth" 115, "CTRS" 45;
   text-transform: uppercase;
   letter-spacing: -0.02em;
-  line-height: 0.9;
+  line-height: 0.94;
 }
 
 .gca-font-editorial {
-  font-family: var(--font-space), system-ui, sans-serif;
+  font-family: var(--font-science-gothic), "Science Gothic Fallback", system-ui, sans-serif;
 }
 
-/* Foco visible accesible */
+.gca-font-accent {
+  font-family: var(--font-federant), Georgia, serif;
+}
+
+.gca-tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
 :is(a, button, input, select, textarea):focus-visible {
-  outline: 2px solid var(--lima);
+  outline: 2px solid var(--accent-gold);
   outline-offset: 3px;
 }
 
@@ -71,7 +68,7 @@ body {
   clip-path: polygon(0 4vw, 100% 0, 100% 100%, 0 100%);
 }
 
-/* Barra de progreso y parallax CSS-first */
+/* Barra de progreso y scroll-driven animations */
 .gca-scroll-progress {
   transform-origin: left center;
   transform: scaleX(0);
@@ -104,7 +101,7 @@ body {
   .gca-reveal-view {
     animation: gcaRevealUp linear both;
     animation-timeline: view();
-    animation-range: entry 10% cover 32%;
+    animation-range: entry 10% cover 30%;
   }
 }
 
@@ -115,21 +112,21 @@ body {
 
 @keyframes gcaParallaxBg {
   from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(0, 14vh, 0) scale(1.06); }
+  to { transform: translate3d(0, 12vh, 0) scale(1.05); }
 }
 
 @keyframes gcaParallaxMid {
   from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(0, 7vh, 0); }
+  to { transform: translate3d(0, 6vh, 0); }
 }
 
 @keyframes gcaParallaxFg {
   from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(0, -6vh, 0); }
+  to { transform: translate3d(0, -5vh, 0); }
 }
 
 @keyframes gcaRevealUp {
-  from { opacity: 0; transform: translate3d(0, 24px, 0); }
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
@@ -148,28 +145,11 @@ body {
   animation-play-state: paused;
 }
 
-@keyframes gcaSpinAngle {
-  to { --gca-glow-angle: 360deg; }
-}
-
-.gca-neon-ring {
-  background: conic-gradient(from var(--gca-glow-angle), var(--lima), var(--oro), var(--bg-2), var(--lima));
-  animation: gcaSpinAngle 7s linear infinite;
-}
-
 @media (hover: hover) and (pointer: fine) {
   .gca-card-tilt {
     transform-style: preserve-3d;
-    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 220ms var(--ease-atelier), border-color 220ms ease;
     will-change: transform;
-  }
-
-  .gca-magnetic-btn {
-    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
-  }
-
-  .gca-magnetic-btn:hover {
-    box-shadow: 0 0 32px var(--lima-glow);
   }
 }
 
@@ -180,19 +160,7 @@ body {
 }
 
 .gca-nfc-wave {
-  animation: gcaNfcPulse 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-
-/* Utilidades heredadas para compatibilidad de subpáginas existentes */
-.text-gold-gradient {
-  background: linear-gradient(135deg, #F4D36E 0%, #E8B931 55%, #C8FF2E 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.leather-card-dark {
-  background-color: var(--bg-2);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  animation: gcaNfcPulse 2s var(--ease-atelier) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -204,14 +172,12 @@ body {
   .gca-parallax-fg,
   .gca-reveal-view,
   .gca-marquee-track,
-  .gca-neon-ring,
   .gca-nfc-wave {
     animation: none !important;
     transform: none !important;
     opacity: 1 !important;
   }
-  .gca-card-tilt,
-  .gca-magnetic-btn {
+  .gca-card-tilt {
     transition: none !important;
     transform: none !important;
   }
