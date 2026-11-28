@@ -285,6 +285,10 @@ export default function UmmaHubClient({ cmsData }) {
   const versionBlender = cmsData?.versionBlender || '1.0.0';
   const versionFusion = cmsData?.versionFusion || '2.1.0';
   const sha256Blender = cmsData?.sha256Blender || 'EC85B4F56D2E24B71F993FEC9F05C155DF9A858D4C3265D8B4AD01BF00FC2C43';
+  const heroTitle = cmsData?.heroTitle || 'HABLA. UMMA MODELA.';
+  const heroSubtitle = cmsData?.heroSubtitle || 'La extensión con inteligencia artificial para Autodesk Fusion y Blender 4.2 LTS que transforma lenguaje natural en modelos paramétricos precisos y editables en milímetros mediante scripts Python validados por AST.';
+  const dynamicMedia = Array.isArray(cmsData?.mediaItems) && cmsData.mediaItems.length > 0 ? cmsData.mediaItems : null;
+  const demoVideoUrl = cmsData?.demoVideoUrl || '';
 
   return (
     <div className="bg-[var(--bg-base)] text-[var(--text-primary)]">
@@ -342,14 +346,11 @@ export default function UmmaHubClient({ cmsData }) {
             </div>
 
             <h1 className="gca-font-display mt-5 text-[clamp(2.6rem,6vw,5.2rem)] text-[var(--text-primary)]">
-              HABLA. <span className="text-[var(--accent-gold)]">UMMA MODELA.</span>
+              {heroTitle}
             </h1>
 
             <p className="mt-4 max-w-2xl text-base sm:text-lg text-[var(--text-secondary)]">
-              La extensión con inteligencia artificial para <strong>Autodesk Fusion</strong> y{' '}
-              <strong>Blender 4.2 LTS</strong> que transforma lenguaje natural en{' '}
-              <strong>modelos paramétricos precisos y editables en milímetros</strong> mediante
-              scripts Python validados por AST.
+              {heroSubtitle}
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3.5">
@@ -515,19 +516,25 @@ export default function UmmaHubClient({ cmsData }) {
           <span className="gca-font-accent text-lg text-[var(--accent-gold)]">Pruebas de Referencia</span>
           <h2 className="gca-font-display mt-2 text-3xl sm:text-4xl">MODELOS REALES VERIFICADOS</h2>
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {REAL_MODELS.map((m) => (
+            {(dynamicMedia || REAL_MODELS).map((m) => (
               <button
                 key={m.id}
                 type="button"
                 onClick={() => setLightboxItem(m)}
                 className="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-surface)] p-5 text-left transition hover:border-[var(--accent-gold)]"
               >
-                <div className="flex h-36 items-center justify-center rounded-xl border border-dashed border-[var(--glass-border)] bg-[var(--bg-base)] p-3 text-center">
-                  <span className="text-xs text-[var(--text-muted)]">{m.note}</span>
+                <div className="flex h-36 items-center justify-center overflow-hidden rounded-xl border border-dashed border-[var(--glass-border)] bg-[var(--bg-base)] p-3 text-center">
+                  {(m.kind === 'image' || m.kind === 'gif') && m.url ? (
+                    <img src={m.url} alt={m.title || m.name} className="h-full w-full object-cover rounded-lg" />
+                  ) : m.kind === 'video' && m.url ? (
+                    <video src={m.url} muted playsInline className="h-full w-full object-cover rounded-lg" />
+                  ) : (
+                    <span className="text-xs text-[var(--text-muted)]">{m.note || 'Modelo 3D adjunto'}</span>
+                  )}
                 </div>
-                <h3 className="mt-4 text-base font-bold text-[var(--text-primary)]">{m.name}</h3>
-                <p className="mt-1 font-mono text-xs text-[var(--accent-gold)]">{m.params}</p>
-                <p className="mt-2 text-xs text-[var(--text-secondary)]">{m.status}</p>
+                <h3 className="mt-4 text-base font-bold text-[var(--text-primary)]">{m.title || m.name}</h3>
+                <p className="mt-1 font-mono text-xs text-[var(--accent-gold)]">{m.dimsMm || m.params}</p>
+                <p className="mt-2 text-xs text-[var(--text-secondary)]">{m.status || m.program}</p>
               </button>
             ))}
           </div>
