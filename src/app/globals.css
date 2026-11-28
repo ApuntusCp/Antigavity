@@ -31,6 +31,7 @@ body {
   background-color: var(--bg-base);
   color: var(--text-primary);
   font-family: var(--font-science-gothic), "Science Gothic Fallback", system-ui, -apple-system, sans-serif;
+  font-variation-settings: "wght" 400, "wdth" 90, "CTRS" 0;
   font-size: 16px;
   line-height: 1.6;
   overflow-x: clip;
@@ -40,10 +41,10 @@ body {
 
 .gca-font-display {
   font-family: var(--font-science-gothic), "Science Gothic Fallback", system-ui, sans-serif;
-  font-variation-settings: "wght" 850, "wdth" 115, "CTRS" 45;
+  font-variation-settings: "wght" 650, "wdth" 90, "CTRS" 12;
   text-transform: uppercase;
-  letter-spacing: -0.02em;
-  line-height: 0.94;
+  letter-spacing: -0.01em;
+  line-height: 1.02;
 }
 
 .gca-font-editorial {

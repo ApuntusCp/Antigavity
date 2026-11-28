@@ -41,30 +41,30 @@ export default function Header() {
         compact ? 'py-2' : 'py-3.5'
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-10">
-        <Link href="/" className="flex items-center gap-3 group shrink-0">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-8">
+        <Link href="/" className="flex items-center gap-2.5 group shrink-0">
           <Image
             src="/brand/gca-logo-horizontal.png"
             alt="La Gran Colina Arquitectos — GCA"
-            width={140}
-            height={44}
+            width={130}
+            height={40}
             priority
             className={`w-auto object-contain transition-all duration-300 ${
-              compact ? 'h-8' : 'h-10'
+              compact ? 'h-7' : 'h-9'
             }`}
           />
-          <div className="hidden sm:block leading-tight">
-            <span className="block text-xs font-bold uppercase tracking-widest text-[var(--text-primary)]">
+          <div className="hidden xl:block leading-tight">
+            <span className="block text-[11px] font-semibold uppercase tracking-wider text-[var(--text-primary)]">
               La Gran Colina
             </span>
-            <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--accent-gold)]">
+            <span className="block text-[9px] font-medium uppercase tracking-[0.18em] text-[var(--accent-gold)]">
               Arquitectos · Phygital
             </span>
           </div>
         </Link>
 
         {/* Desktop Nav */}
-        <nav aria-label="Navegación principal" className="hidden lg:flex items-center gap-6">
+        <nav aria-label="Navegación principal" className="hidden lg:flex items-center gap-4 xl:gap-5">
           {NAV_LINKS.map((item) => {
             const active =
               item.href === '/'
@@ -74,7 +74,7 @@ export default function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-xs font-bold uppercase tracking-widest transition-colors ${
+                className={`whitespace-nowrap text-[11px] font-semibold uppercase tracking-wider transition-colors ${
                   active ? 'text-[var(--accent-gold)]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >

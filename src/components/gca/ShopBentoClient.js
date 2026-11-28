@@ -43,9 +43,12 @@ export default function ShopBentoClient({ products = [] }) {
   }, [products, universe, category, sortBy]);
 
   return (
-    <div className="space-y-10">
-      {/* Selector de universo + filtros */}
-      <div className="flex flex-col gap-5 rounded-3xl border border-white/10 bg-[var(--bg-2)] p-5 sm:flex-row sm:items-center sm:justify-between">
+    <div className="space-y-7">
+      {/* Selector de universo + filtros compactos */}
+      <div
+        style={{ backgroundColor: 'var(--moss)', borderColor: 'var(--glass-border)', borderRadius: 'var(--radius-card)' }}
+        className="flex flex-col gap-4 border p-4 sm:flex-row sm:items-center sm:justify-between"
+      >
         <div role="tablist" aria-label="Universo de tienda" className="flex flex-wrap gap-2">
           {UNIVERSES.map((tab) => {
             const active = universe === tab;
@@ -56,10 +59,13 @@ export default function ShopBentoClient({ products = [] }) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => applyWithViewTransition(() => setUniverse(tab))}
-                className={`gca-font-editorial rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors ${
+                style={
                   active
-                    ? 'bg-[var(--lima)] text-[var(--tinta)]'
-                    : 'border border-white/15 bg-black/30 text-[var(--blanco)] hover:border-[var(--lima)]'
+                    ? { backgroundColor: 'var(--accent-gold)', color: 'var(--text-on-accent)' }
+                    : { borderColor: 'var(--glass-border)', color: 'var(--text-primary)' }
+                }
+                className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors ${
+                  active ? '' : 'border bg-[var(--bg-base)] hover:border-[var(--accent-gold)]'
                 }`}
               >
                 {tab}
@@ -68,14 +74,15 @@ export default function ShopBentoClient({ products = [] }) {
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <label className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
-            <SlidersHorizontal className="h-3.5 w-3.5 text-[var(--oro)]" />
+        <div className="flex flex-wrap items-center gap-2.5">
+          <label className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
+            <SlidersHorizontal className="h-3.5 w-3.5 text-[var(--accent-gold)]" />
             <select
               aria-label="Filtrar por categoría"
               value={category}
               onChange={(e) => applyWithViewTransition(() => setCategory(e.target.value))}
-              className="rounded-full border border-white/15 bg-[var(--bg)] px-4 py-2 text-xs text-[var(--blanco)]"
+              style={{ borderColor: 'var(--glass-border)', backgroundColor: 'var(--bg-base)', color: 'var(--text-primary)' }}
+              className="rounded-full border px-3.5 py-1.5 text-xs"
             >
               {categories.map((cat) => (
                 <option key={cat} value={cat}>{cat}</option>
@@ -87,7 +94,8 @@ export default function ShopBentoClient({ products = [] }) {
             aria-label="Ordenar productos"
             value={sortBy}
             onChange={(e) => applyWithViewTransition(() => setSortBy(e.target.value))}
-            className="rounded-full border border-white/15 bg-[var(--bg)] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[var(--blanco)]"
+            style={{ borderColor: 'var(--glass-border)', backgroundColor: 'var(--bg-base)', color: 'var(--text-primary)' }}
+            className="rounded-full border px-3.5 py-1.5 text-xs font-medium uppercase tracking-wider"
           >
             <option value="newest">Novedades</option>
             <option value="price_asc">Menor precio</option>
@@ -96,29 +104,32 @@ export default function ShopBentoClient({ products = [] }) {
         </div>
       </div>
 
-      {/* Cuadrícula Bento o estado vacío cuidado */}
+      {/* Cuadrícula equilibrada o estado vacío */}
       {filtered.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-[var(--lima)]/40 bg-[var(--bg-2)] px-6 py-20 text-center">
-          <Sparkles className="mb-4 h-10 w-10 text-[var(--lima)]" />
-          <h2 className="gca-font-display text-3xl text-[var(--blanco)]">SIN PIEZAS EN ESTE FILTRO</h2>
-          <p className="mt-2 max-w-md text-sm text-[var(--muted)]">
+        <div
+          style={{ backgroundColor: 'var(--moss)', borderColor: 'var(--glass-border)', borderRadius: 'var(--radius-card)' }}
+          className="flex flex-col items-center justify-center border border-dashed px-6 py-16 text-center"
+        >
+          <Sparkles className="mb-3 h-8 w-8 text-[var(--accent-gold)]" />
+          <h2 className="gca-font-display text-2xl text-[var(--text-primary)]">SIN PIEZAS EN ESTE FILTRO</h2>
+          <p className="mt-2 max-w-md text-sm text-[var(--text-secondary)]">
             Prueba cambiando el universo o restablece los filtros para ver todo el catálogo GCA Phygital.
           </p>
           <button
             type="button"
             onClick={() => applyWithViewTransition(() => { setUniverse('Todo'); setCategory('Todas'); })}
-            className="mt-6 rounded-full bg-[var(--lima)] px-6 py-3 text-xs font-bold uppercase tracking-widest text-[var(--tinta)]"
+            className="gca-btn-gold mt-5 px-6 py-2.5 text-xs font-bold uppercase tracking-widest"
           >
             Ver todo el catálogo
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((product, idx) => (
             <PhygitalProductCard
               key={product.id || product.sku}
               product={product}
-              featured={idx === 0 && universe === 'Todo' && category === 'Todas'}
+              featured={idx === 0 && universe === 'Todo' && category === 'Todas' && filtered.length % 3 !== 0}
             />
           ))}
         </div>

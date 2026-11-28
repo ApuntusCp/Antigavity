@@ -17,7 +17,7 @@ export default async function HomePage() {
   return (
     <div className="bg-[var(--bg)] text-[var(--blanco)]">
       {/* 1. PORTADA HÉROE A PANTALLA COMPLETA CON CAPAS PARALLAX */}
-      <section className="relative flex min-h-[92svh] flex-col justify-end overflow-hidden px-5 pb-16 pt-28 sm:px-10">
+      <section className="relative flex min-h-[82svh] flex-col justify-center overflow-hidden px-5 pb-12 pt-24 sm:px-10">
         <div
           aria-hidden="true"
           className="gca-parallax-bg pointer-events-none absolute inset-0"
@@ -43,29 +43,27 @@ export default async function HomePage() {
           className="gca-parallax-fg pointer-events-none absolute -bottom-12 left-0 right-0 h-44 bg-gradient-to-t from-[var(--bg)] via-[#070907]/85 to-transparent"
         />
 
-        <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-end gap-10 lg:grid-cols-12">
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <span
-              className="gca-font-accent block text-2xl sm:text-3xl text-[var(--accent-gold)]"
-            >
+            <span className="gca-font-accent block text-xl sm:text-2xl text-[var(--accent-gold)]">
               La Gran Colina Arquitectos · GCA Phygital
             </span>
 
-            <h1 className="gca-font-display mt-3 text-[clamp(3rem,9.5vw,8rem)] text-[var(--text-primary)]">
+            <h1 className="gca-font-display mt-3 text-[clamp(2.4rem,5.2vw,4.6rem)] text-[var(--text-primary)]">
               ESPACIOS QUE <br />
               <span className="text-[var(--accent-gold)]">SE CONECTAN</span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-base sm:text-lg text-[var(--text-secondary)]">
+            <p className="mt-4 max-w-lg text-sm sm:text-base text-[var(--text-secondary)]">
               Portafolio arquitectónico contemporáneo y tienda phygital en Colombia: placas inteligentes
               NFC/QR en madera y acrílico, menús digitales, planos, plantillas y software.
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="mt-7 flex flex-wrap gap-3.5">
               <Link
                 href="/shop"
                 style={{ backgroundColor: 'var(--web-cta-bg)', color: 'var(--web-cta-text)' }}
-                className="gca-magnetic-btn inline-flex items-center gap-2 rounded-full px-7 py-4 text-sm font-bold uppercase tracking-wider shadow-lg"
+                className="gca-magnetic-btn inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg"
               >
                 <ShoppingBag className="h-4 w-4" />
                 <span>Ver tienda</span>
@@ -73,7 +71,7 @@ export default async function HomePage() {
               <Link
                 href="/proyectos"
                 style={{ borderColor: 'var(--glass-border)', color: 'var(--text-primary)' }}
-                className="inline-flex items-center gap-2 rounded-full border bg-[var(--glass-surface)] px-7 py-4 text-sm font-bold uppercase tracking-wider hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)]"
+                className="inline-flex items-center gap-2 rounded-full border bg-[var(--glass-surface)] px-6 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)]"
               >
                 <Compass className="h-4 w-4" />
                 <span>Ver proyectos</span>
@@ -101,14 +99,14 @@ export default async function HomePage() {
         </div>
       </div>
 
-      {/* 3. TIENDA EDITORIAL BENTO EN HOME */}
-      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-10">
-        <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      {/* 3. TIENDA EDITORIAL EN HOME */}
+      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-10">
+        <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
-            <span className="gca-font-editorial text-xs font-bold uppercase tracking-[0.3em] text-[var(--oro)]">
+            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent-gold)]">
               Catálogo en Vivo
             </span>
-            <h2 className="gca-font-display mt-2 text-5xl sm:text-7xl text-[var(--blanco)]">
+            <h2 className="gca-font-display mt-1.5 text-3xl sm:text-5xl text-[var(--text-primary)]">
               TIENDA PHYGITAL
             </h2>
           </div>
