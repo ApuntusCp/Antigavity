@@ -1,0 +1,270 @@
+{
+  "version": "1.0.0",
+  "description": "Puntos de asiento derivados de la geometría real de Fusion 360 v8",
+  "sourceModelHash": "54f76519",
+  "chairs": [
+    {
+      "id": "chair-arquitecta",
+      "workstationId": "ws-arquitecta",
+      "agentId": "umma-arquitecta",
+      "label": "Puesto 1 · Umma Arquitecta",
+      "zone": "estudio_bim",
+      "position": [
+        4.783,
+        0.4,
+        8.18
+      ],
+      "deskPosition": [
+        4.783,
+        1.14,
+        8.68
+      ],
+      "floorY": 0.4,
+      "seatY": 0.86,
+      "rotationY": 0.0,
+      "deskDistance": 0.5
+    },
+    {
+      "id": "chair-autocad",
+      "workstationId": "ws-autocad",
+      "agentId": "umma-autocad",
+      "label": "Puesto 2 · Umma AutoCAD",
+      "zone": "estudio_bim",
+      "position": [
+        8.383,
+        0.4,
+        8.18
+      ],
+      "deskPosition": [
+        8.383,
+        1.14,
+        8.68
+      ],
+      "floorY": 0.4,
+      "seatY": 0.86,
+      "rotationY": 0.0,
+      "deskDistance": 0.5
+    },
+    {
+      "id": "chair-fusion",
+      "workstationId": "ws-fusion",
+      "agentId": "umma-fusion",
+      "label": "Puesto 3 · Umma Fusion / BIM",
+      "zone": "estudio_bim",
+      "position": [
+        12.182,
+        0.4,
+        8.18
+      ],
+      "deskPosition": [
+        12.182,
+        1.14,
+        8.68
+      ],
+      "floorY": 0.4,
+      "seatY": 0.86,
+      "rotationY": 0.0,
+      "deskDistance": 0.5
+    },
+    {
+      "id": "chair-renders",
+      "workstationId": "ws-renders",
+      "agentId": "umma-renders",
+      "label": "Puesto 4 · Umma Renders & Specs",
+      "zone": "estudio_bim",
+      "position": [
+        15.783,
+        0.4,
+        8.18
+      ],
+      "deskPosition": [
+        15.783,
+        1.14,
+        8.68
+      ],
+      "floorY": 0.4,
+      "seatY": 0.86,
+      "rotationY": 0.0,
+      "deskDistance": 0.5
+    },
+    {
+      "id": "chair-core",
+      "workstationId": "ws-core",
+      "agentId": "umma-core",
+      "label": "Dirección Central · Umma Core Director",
+      "zone": "direccion",
+      "position": [
+        -0.33,
+        -0.6,
+        -10.28
+      ],
+      "deskPosition": [
+        -0.33,
+        0.14,
+        -10.78
+      ],
+      "floorY": -0.6,
+      "seatY": -0.14,
+      "rotationY": 3.14159,
+      "deskDistance": 0.5
+    },
+    {
+      "id": "chair-memoria",
+      "workstationId": "ws-memoria",
+      "agentId": "memoria-plastica",
+      "label": "Dirección Oeste · Memoria Plástica VIP",
+      "zone": "direccion",
+      "position": [
+        -3.126,
+        -0.6,
+        -9.75
+      ],
+      "deskPosition": [
+        -3.126,
+        0.14,
+        -10.25
+      ],
+      "floorY": -0.6,
+      "seatY": -0.14,
+      "rotationY": 2.6703514999999998,
+      "deskDistance": 0.5
+    },
+    {
+      "id": "chair-rag",
+      "workstationId": "ws-rag",
+      "agentId": "cerebro-rag",
+      "label": "Dirección Este · Cerebro RAG Normativo",
+      "zone": "direccion",
+      "position": [
+        2.485,
+        -0.6,
+        -9.98
+      ],
+      "deskPosition": [
+        2.485,
+        0.14,
+        -10.48
+      ],
+      "floorY": -0.6,
+      "seatY": -0.14,
+      "rotationY": -2.6703514999999998,
+      "deskDistance": 0.5
+    },
+    {
+      "id": "chair-guardian",
+      "workstationId": "ws-guardian",
+      "agentId": "guardian-costo-cero",
+      "label": "Frontal Oeste · Guardián de Costo Cero",
+      "zone": "comercial",
+      "position": [
+        -2.707,
+        -0.6,
+        -6.14
+      ],
+      "deskPosition": [
+        -3.261,
+        0.24,
+        -6.14
+      ],
+      "floorY": -0.6,
+      "seatY": -0.14,
+      "rotationY": -1.5708,
+      "deskDistance": 0.55
+    },
+    {
+      "id": "chair-memento",
+      "workstationId": "ws-memento",
+      "agentId": "case-bank-memento",
+      "label": "Frontal Este · Memento CBR Master",
+      "zone": "servidores",
+      "position": [
+        3.789,
+        -0.6,
+        -6.14
+      ],
+      "deskPosition": [
+        3.239,
+        0.24,
+        -6.14
+      ],
+      "floorY": -0.6,
+      "seatY": -0.14,
+      "rotationY": -1.5708,
+      "deskDistance": 0.55
+    }
+  ],
+  "sofas": [
+    {
+      "id": "sofa_1",
+      "label": "Sofá Curvo Principal (Descanso)",
+      "zone": "descanso",
+      "position": [
+        -6.1,
+        -0.8,
+        -14.88
+      ],
+      "floorY": -0.8,
+      "seatY": -0.35,
+      "rotationY": 0.0,
+      "size": [
+        1.2,
+        0.8,
+        0.6
+      ]
+    },
+    {
+      "id": "sofa_2",
+      "label": "Sofá Curvo Lateral (Descanso)",
+      "zone": "descanso",
+      "position": [
+        -6.1,
+        -0.8,
+        -15.4
+      ],
+      "floorY": -0.8,
+      "seatY": -0.35,
+      "rotationY": 0.0,
+      "size": [
+        1.2,
+        0.8,
+        0.6
+      ]
+    },
+    {
+      "id": "sofa_3",
+      "label": "Sofá Torre Lounge Norte (Descanso)",
+      "zone": "descanso",
+      "position": [
+        -8.5,
+        -0.8,
+        -12.5
+      ],
+      "floorY": -0.8,
+      "seatY": -0.35,
+      "rotationY": 0.785,
+      "size": [
+        1.4,
+        0.8,
+        0.6
+      ]
+    },
+    {
+      "id": "sofa_4",
+      "label": "Sofá Torre Lounge Sur (Descanso)",
+      "zone": "descanso",
+      "position": [
+        -11.0,
+        -0.8,
+        -10.0
+      ],
+      "floorY": -0.8,
+      "seatY": -0.35,
+      "rotationY": 1.5708,
+      "size": [
+        1.4,
+        0.8,
+        0.6
+      ]
+    }
+  ]
+}

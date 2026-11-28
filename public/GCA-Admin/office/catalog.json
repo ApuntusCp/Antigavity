@@ -1,0 +1,650 @@
+{
+  "$schema": "https://grancolinaarquitectos.com/schemas/office-catalog.v1.json",
+  "version": "1.0.0",
+  "updatedAt": "2026-10-09T03:10:00.000Z",
+  "author": "Aponte (Principal Architect)",
+  "description": "Catálogo Maestro de Modelos y Mobiliario Arquitectónico para GCA OS (Oficina 3D Virtual). Define las plantillas de configuración previa por tipología para herencia automática sin edición de código.",
+  "templates": {
+    "escritorio_ofp": {
+      "typeId": "escritorio_ofp",
+      "name": "Escritorio Operativo en L (OFP)",
+      "category": "mueble_trabajo",
+      "matchingPatterns": [
+        "escritorio",
+        "escritorio ofp",
+        "tapa escritorio",
+        "desk",
+        "workstation",
+        "cuerpo38",
+        "cuerpo39",
+        "cuerpo40",
+        "cuerpo41"
+      ],
+      "material": {
+        "colorHex": "#3a2b20",
+        "roughness": 0.35,
+        "metalness": 0.08,
+        "emissiveHex": "#000000",
+        "emissiveIntensity": 0.0,
+        "opacity": 1.0,
+        "texturePreset": "wood_dark",
+        "uvScale": [3.0, 3.0],
+        "triplanar": true
+      },
+      "collider": {
+        "type": "obb",
+        "padding": 0.02,
+        "navMeshRole": "obstacle",
+        "blocksWalking": true
+      },
+      "anchors": {
+        "type": "workstation",
+        "hasSeatAnchor": true,
+        "seatContactHeight": 0.44,
+        "facingDirection": "desk",
+        "capacityFormula": "fixed:1",
+        "interactionPrompt": "Trabajar en puesto operativo [E]"
+      },
+      "function": {
+        "role": "escritorio",
+        "canHostAgentWork": true,
+        "allowsSitting": true,
+        "requiresComputer": true,
+        "priority": 10
+      },
+      "expectedScale": {
+        "size": [1.60, 0.74, 0.80],
+        "tolerance": 0.20
+      },
+      "triangleBudget": 5000,
+      "shadows": {
+        "castShadow": true,
+        "receiveShadow": true
+      }
+    },
+    "silla_ejecutiva": {
+      "typeId": "silla_ejecutiva",
+      "name": "Silla Ergonómica Ejecutiva",
+      "category": "silleria",
+      "matchingPatterns": [
+        "silla",
+        "chair",
+        "ergonomica",
+        "ejecutiva",
+        "cuerpo50"
+      ],
+      "material": {
+        "colorHex": "#202022",
+        "roughness": 0.50,
+        "metalness": 0.25,
+        "emissiveHex": "#000000",
+        "emissiveIntensity": 0.0,
+        "opacity": 1.0,
+        "texturePreset": "none",
+        "uvScale": [2.0, 2.0],
+        "triplanar": false
+      },
+      "collider": {
+        "type": "obb",
+        "padding": 0.01,
+        "navMeshRole": "obstacle",
+        "blocksWalking": true
+      },
+      "anchors": {
+        "type": "seat",
+        "hasSeatAnchor": true,
+        "seatContactHeight": 0.44,
+        "facingDirection": "desk",
+        "capacityFormula": "fixed:1",
+        "interactionPrompt": "Sentarse en silla ergonómica [E]"
+      },
+      "function": {
+        "role": "silla",
+        "canHostAgentWork": false,
+        "allowsSitting": true,
+        "requiresComputer": false,
+        "priority": 8
+      },
+      "expectedScale": {
+        "size": [0.65, 0.95, 0.65],
+        "tolerance": 0.15
+      },
+      "triangleBudget": 4000,
+      "shadows": {
+        "castShadow": true,
+        "receiveShadow": true
+      }
+    },
+    "sofa_lounge_curvo": {
+      "typeId": "sofa_lounge_curvo",
+      "name": "Sofá Curvo Lounge de Descanso",
+      "category": "lounge",
+      "matchingPatterns": [
+        "sofa",
+        "sofa_lounge",
+        "sofa curvo",
+        "cuerpo77",
+        "cuerpo81"
+      ],
+      "material": {
+        "colorHex": "#1f3b2b",
+        "roughness": 0.70,
+        "metalness": 0.02,
+        "emissiveHex": "#000000",
+        "emissiveIntensity": 0.0,
+        "opacity": 1.0,
+        "texturePreset": "fabric_sofa",
+        "uvScale": [4.0, 4.0],
+        "triplanar": true
+      },
+      "collider": {
+        "type": "hull",
+        "padding": 0.02,
+        "navMeshRole": "obstacle",
+        "blocksWalking": true
+      },
+      "anchors": {
+        "type": "seat",
+        "hasSeatAnchor": true,
+        "seatContactHeight": 0.40,
+        "facingDirection": "outward",
+        "capacityFormula": "arc_length/0.55",
+        "interactionPrompt": "Descansar en sofá lounge [E]"
+      },
+      "function": {
+        "role": "sofa",
+        "canHostAgentWork": false,
+        "allowsSitting": true,
+        "requiresComputer": false,
+        "priority": 9
+      },
+      "expectedScale": {
+        "size": [4.50, 0.85, 2.20],
+        "tolerance": 0.35
+      },
+      "triangleBudget": 8000,
+      "shadows": {
+        "castShadow": true,
+        "receiveShadow": true
+      }
+    },
+    "librero_rag": {
+      "typeId": "librero_rag",
+      "name": "Librería Normativa NSR-10 (Cerebro RAG)",
+      "category": "almacenamiento_conocimiento",
+      "matchingPatterns": [
+        "librero",
+        "libreria",
+        "bookcase",
+        "estanteria",
+        "rag"
+      ],
+      "material": {
+        "colorHex": "#2b221a",
+        "roughness": 0.40,
+        "metalness": 0.05,
+        "emissiveHex": "#000000",
+        "emissiveIntensity": 0.0,
+        "opacity": 1.0,
+        "texturePreset": "wood_dark",
+        "uvScale": [3.0, 3.0],
+        "triplanar": true
+      },
+      "collider": {
+        "type": "obb",
+        "padding": 0.02,
+        "navMeshRole": "obstacle",
+        "blocksWalking": true
+      },
+      "anchors": {
+        "type": "rag_interaction",
+        "hasSeatAnchor": false,
+        "seatContactHeight": 0.0,
+        "facingDirection": "user",
+        "capacityFormula": "fixed:1",
+        "interactionPrompt": "Consultar Cerebro RAG NSR-10 [E]"
+      },
+      "function": {
+        "role": "librero",
+        "canHostAgentWork": false,
+        "allowsSitting": false,
+        "requiresComputer": false,
+        "brainCategory": "NSR-10 Normativo & Bioclimática",
+        "priority": 7
+      },
+      "expectedScale": {
+        "size": [1.80, 2.20, 0.45],
+        "tolerance": 0.25
+      },
+      "triangleBudget": 6000,
+      "shadows": {
+        "castShadow": true,
+        "receiveShadow": true
+      }
+    },
+    "aparador_credenza": {
+      "typeId": "aparador_credenza",
+      "name": "Credenza / Aparador de Almacenamiento",
+      "category": "almacenamiento_cerrado",
+      "matchingPatterns": [
+        "aparador",
+        "aparador recep",
+        "credenza",
+        "cuerpo3767",
+        "manija"
+      ],
+      "material": {
+        "colorHex": "#34261b",
+        "roughness": 0.38,
+        "metalness": 0.05,
+        "emissiveHex": "#000000",
+        "emissiveIntensity": 0.0,
+        "opacity": 1.0,
+        "texturePreset": "wood_dark",
+        "uvScale": [3.0, 3.0],
+        "triplanar": true
+      },
+      "collider": {
+        "type": "obb",
+        "padding": 0.02,
+        "navMeshRole": "obstacle",
+        "blocksWalking": true
+      },
+      "anchors": {
+        "type": "none",
+        "hasSeatAnchor": false,
+        "seatContactHeight": 0.0,
+        "facingDirection": "none",
+        "capacityFormula": "fixed:0",
+        "interactionPrompt": "Mueble de almacenamiento cerrado"
+      },
+      "function": {
+        "role": "aparador",
+        "canHostAgentWork": false,
+        "allowsSitting": false,
+        "requiresComputer": false,
+        "priority": 5
+      },
+      "expectedScale": {
+        "size": [1.40, 0.80, 0.45],
+        "tolerance": 0.30
+      },
+      "triangleBudget": 3000,
+      "shadows": {
+        "castShadow": true,
+        "receiveShadow": true
+      }
+    },
+    "mesa_reunion_redonda": {
+      "typeId": "mesa_reunion_redonda",
+      "name": "Mesa de Reunión Redonda (Mármol Negro)",
+      "category": "mesas_reunion",
+      "matchingPatterns": [
+        "mesa redonda",
+        "mesa reunion",
+        "round table",
+        "mesa centro"
+      ],
+      "material": {
+        "colorHex": "#18181a",
+        "roughness": 0.25,
+        "metalness": 0.12,
+        "emissiveHex": "#000000",
+        "emissiveIntensity": 0.0,
+        "opacity": 1.0,
+        "texturePreset": "marble_black",
+        "uvScale": [3.0, 3.0],
+        "triplanar": true
+      },
+      "collider": {
+        "type": "hull",
+        "padding": 0.02,
+        "navMeshRole": "obstacle",
+        "blocksWalking": true
+      },
+      "anchors": {
+        "type": "none",
+        "hasSeatAnchor": false,
+        "seatContactHeight": 0.0,
+        "facingDirection": "none",
+        "capacityFormula": "fixed:0"
+      },
+      "function": {
+        "role": "decoracion",
+        "canHostAgentWork": false,
+        "allowsSitting": false,
+        "requiresComputer": false,
+        "priority": 6
+      },
+      "expectedScale": {
+        "size": [1.50, 0.74, 1.50],
+        "tolerance": 0.20
+      },
+      "triangleBudget": 4500,
+      "shadows": {
+        "castShadow": true,
+        "receiveShadow": true
+      }
+    },
+    "foco_downlight": {
+      "typeId": "foco_downlight",
+      "name": "Foco Spot Downlight (Luces Principales)",
+      "category": "iluminacion",
+      "matchingPatterns": [
+        "foco",
+        "spotlight",
+        "luces principales",
+        "foco_principal",
+        "foco_1",
+        "foco_2",
+        "foco_3",
+        "foco_4",
+        "foco_5",
+        "foco_6",
+        "foco_7",
+        "foco_8"
+      ],
+      "material": {
+        "colorHex": "#ffffff",
+        "roughness": 0.20,
+        "metalness": 0.80,
+        "emissiveHex": "#fff8ee",
+        "emissiveIntensity": 3.0,
+        "opacity": 1.0,
+        "texturePreset": "none",
+        "uvScale": [1.0, 1.0],
+        "triplanar": false
+      },
+      "collider": {
+        "type": "none",
+        "padding": 0.0,
+        "navMeshRole": "decor",
+        "blocksWalking": false
+      },
+      "anchors": {
+        "type": "light",
+        "hasSeatAnchor": false,
+        "seatContactHeight": 0.0,
+        "facingDirection": "none",
+        "capacityFormula": "fixed:0"
+      },
+      "function": {
+        "role": "luz",
+        "canHostAgentWork": false,
+        "allowsSitting": false,
+        "requiresComputer": false,
+        "priority": 4
+      },
+      "expectedScale": {
+        "size": [0.20, 0.15, 0.20],
+        "tolerance": 0.50
+      },
+      "triangleBudget": 800,
+      "shadows": {
+        "castShadow": false,
+        "receiveShadow": false
+      }
+    },
+    "puerta_paso": {
+      "typeId": "puerta_paso",
+      "name": "Puerta de Paso Humanas (0.90x2.10m)",
+      "category": "carpinteria_accesos",
+      "matchingPatterns": [
+        "puerta",
+        "door",
+        "vano",
+        "portal"
+      ],
+      "material": {
+        "colorHex": "#2a2c30",
+        "roughness": 0.35,
+        "metalness": 0.50,
+        "emissiveHex": "#000000",
+        "emissiveIntensity": 0.0,
+        "opacity": 1.0,
+        "texturePreset": "none",
+        "uvScale": [2.0, 2.0],
+        "triplanar": true
+      },
+      "collider": {
+        "type": "mesh",
+        "padding": 0.0,
+        "navMeshRole": "portal",
+        "blocksWalking": false
+      },
+      "anchors": {
+        "type": "none",
+        "hasSeatAnchor": false,
+        "seatContactHeight": 0.0,
+        "facingDirection": "none",
+        "capacityFormula": "fixed:0",
+        "interactionPrompt": "Transitar portal arquitectónico"
+      },
+      "function": {
+        "role": "puerta",
+        "canHostAgentWork": false,
+        "allowsSitting": false,
+        "requiresComputer": false,
+        "priority": 8
+      },
+      "expectedScale": {
+        "size": [0.90, 2.10, 0.15],
+        "tolerance": 0.15
+      },
+      "triangleBudget": 2500,
+      "shadows": {
+        "castShadow": true,
+        "receiveShadow": true
+      }
+    },
+    "muro_perimetral": {
+      "typeId": "muro_perimetral",
+      "name": "Muro Perimetral o Divisorio",
+      "category": "obra_civil",
+      "matchingPatterns": [
+        "muro",
+        "pared",
+        "wall",
+        "perimeter",
+        "architecture_walls"
+      ],
+      "material": {
+        "colorHex": "#d0d4d9",
+        "roughness": 0.90,
+        "metalness": 0.0,
+        "emissiveHex": "#000000",
+        "emissiveIntensity": 0.0,
+        "opacity": 1.0,
+        "texturePreset": "concrete",
+        "uvScale": [5.0, 5.0],
+        "triplanar": true
+      },
+      "collider": {
+        "type": "mesh",
+        "padding": 0.0,
+        "navMeshRole": "obstacle",
+        "blocksWalking": true
+      },
+      "anchors": {
+        "type": "none",
+        "hasSeatAnchor": false,
+        "seatContactHeight": 0.0,
+        "facingDirection": "none",
+        "capacityFormula": "fixed:0"
+      },
+      "function": {
+        "role": "decoracion",
+        "canHostAgentWork": false,
+        "allowsSitting": false,
+        "requiresComputer": false,
+        "priority": 1
+      },
+      "expectedScale": {
+        "size": [4.0, 3.20, 0.20],
+        "tolerance": 0.80
+      },
+      "triangleBudget": 5000,
+      "shadows": {
+        "castShadow": true,
+        "receiveShadow": true
+      }
+    },
+    "piso_losa": {
+      "typeId": "piso_losa",
+      "name": "Losa de Piso Arquitectónica",
+      "category": "obra_civil",
+      "matchingPatterns": [
+        "piso",
+        "floor",
+        "losa",
+        "architecture_floor"
+      ],
+      "material": {
+        "colorHex": "#e0d2bf",
+        "roughness": 0.42,
+        "metalness": 0.04,
+        "emissiveHex": "#000000",
+        "emissiveIntensity": 0.0,
+        "opacity": 1.0,
+        "texturePreset": "wood_floor",
+        "uvScale": [4.0, 4.0],
+        "triplanar": true
+      },
+      "collider": {
+        "type": "mesh",
+        "padding": 0.0,
+        "navMeshRole": "walkable",
+        "blocksWalking": false
+      },
+      "anchors": {
+        "type": "none",
+        "hasSeatAnchor": false,
+        "seatContactHeight": 0.0,
+        "facingDirection": "none",
+        "capacityFormula": "fixed:0"
+      },
+      "function": {
+        "role": "decoracion",
+        "canHostAgentWork": false,
+        "allowsSitting": false,
+        "requiresComputer": false,
+        "priority": 1
+      },
+      "expectedScale": {
+        "size": [20.0, 0.20, 20.0],
+        "tolerance": 0.90
+      },
+      "triangleBudget": 8000,
+      "shadows": {
+        "castShadow": false,
+        "receiveShadow": true
+      }
+    },
+    "columna_estructural": {
+      "typeId": "columna_estructural",
+      "name": "Columna Estructural de Carga",
+      "category": "arquitectura",
+      "matchingPatterns": [
+        "columna",
+        "column",
+        "pilar",
+        "arquitectura - columnas"
+      ],
+      "material": {
+        "colorHex": "#e5e5e8",
+        "roughness": 0.80,
+        "metalness": 0.05,
+        "emissiveHex": "#000000",
+        "emissiveIntensity": 0.0,
+        "opacity": 1.0,
+        "texturePreset": "concrete",
+        "uvScale": [2.0, 2.0],
+        "triplanar": true
+      },
+      "collider": {
+        "type": "obb",
+        "padding": 0.02,
+        "navMeshRole": "obstacle",
+        "blocksWalking": true
+      },
+      "anchors": {
+        "type": "none",
+        "hasSeatAnchor": false,
+        "seatContactHeight": 0.0,
+        "facingDirection": "none",
+        "capacityFormula": "fixed:0"
+      },
+      "function": {
+        "role": "columna",
+        "canHostAgentWork": false,
+        "allowsSitting": false,
+        "requiresComputer": false,
+        "priority": 9
+      },
+      "expectedScale": {
+        "size": [0.60, 3.20, 0.60],
+        "tolerance": 0.30
+      },
+      "triangleBudget": 4000,
+      "shadows": {
+        "castShadow": true,
+        "receiveShadow": true
+      }
+    },
+    "equipo_computo_laptop": {
+      "typeId": "equipo_computo_laptop",
+      "name": "Equipo de Cómputo / Laptop de Agente",
+      "category": "tecnologia",
+      "matchingPatterns": [
+        "laptop",
+        "computador",
+        "workstation",
+        "tech laptops",
+        "tech laptops & workstations",
+        "pantalla",
+        "pc"
+      ],
+      "material": {
+        "colorHex": "#1c1d22",
+        "roughness": 0.25,
+        "metalness": 0.85,
+        "emissiveHex": "#000000",
+        "emissiveIntensity": 0.0,
+        "opacity": 1.0,
+        "texturePreset": "none",
+        "uvScale": [1.0, 1.0],
+        "triplanar": false
+      },
+      "collider": {
+        "type": "none",
+        "padding": 0.0,
+        "navMeshRole": "decor",
+        "blocksWalking": false
+      },
+      "anchors": {
+        "type": "none",
+        "hasSeatAnchor": false,
+        "seatContactHeight": 0.0,
+        "facingDirection": "none",
+        "capacityFormula": "fixed:0"
+      },
+      "function": {
+        "role": "decoracion",
+        "canHostAgentWork": false,
+        "allowsSitting": false,
+        "requiresComputer": true,
+        "priority": 2
+      },
+      "expectedScale": {
+        "size": [0.35, 0.22, 0.25],
+        "tolerance": 0.40
+      },
+      "triangleBudget": 8000,
+      "shadows": {
+        "castShadow": true,
+        "receiveShadow": false
+      }
+    }
+  }
+}
+

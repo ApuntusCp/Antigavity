@@ -1,0 +1,217 @@
+{
+  "version": "1.0.0",
+  "level": "/Game/GCA/Levels/Lvl_OficinaGCA",
+  "units": "centimeters",
+  "workstations": [
+    {
+      "id": "ws-arquitecta",
+      "agentId": "umma-arquitecta",
+      "name": "Umma Arquitecta",
+      "role": "Dise\u00f1o Conceptual & Bioclim\u00e1tica",
+      "screenColor": "#eab308",
+      "unrealLocation": [
+        860.0,
+        400.0,
+        113.99999999999999
+      ],
+      "actorLabel": "Anchor_ws-arquitecta"
+    },
+    {
+      "id": "ws-autocad",
+      "agentId": "umma-autocad",
+      "name": "Umma AutoCAD",
+      "role": "Planos 2D & Detalles Curadur\u00eda",
+      "screenColor": "#06b6d4",
+      "unrealLocation": [
+        860.0,
+        760.0,
+        113.99999999999999
+      ],
+      "actorLabel": "Anchor_ws-autocad"
+    },
+    {
+      "id": "ws-fusion",
+      "agentId": "umma-fusion",
+      "name": "Umma Fusion / BIM",
+      "role": "Modelado 3D, IFC & Estructuras",
+      "screenColor": "#10b981",
+      "unrealLocation": [
+        860.0,
+        1140.0,
+        113.99999999999999
+      ],
+      "actorLabel": "Anchor_ws-fusion"
+    },
+    {
+      "id": "ws-renders",
+      "agentId": "umma-renders",
+      "name": "Umma Renders & Specs",
+      "role": "Visualizaci\u00f3n Fotorrealista",
+      "screenColor": "#a855f7",
+      "unrealLocation": [
+        860.0,
+        1500.0,
+        113.99999999999999
+      ],
+      "actorLabel": "Anchor_ws-renders"
+    },
+    {
+      "id": "ws-core",
+      "agentId": "umma-core",
+      "name": "Umma Core Director",
+      "role": "Orquestadora Ejecutiva & Router",
+      "screenColor": "#dfbe7d",
+      "unrealLocation": [
+        -1050.0,
+        0.0,
+        14.000000000000002
+      ],
+      "actorLabel": "Anchor_ws-core"
+    },
+    {
+      "id": "ws-memoria",
+      "agentId": "memoria-plastica",
+      "name": "Memoria Pl\u00e1stica VIP",
+      "role": "Secretar\u00eda VIP & Contexto",
+      "screenColor": "#c084fc",
+      "unrealLocation": [
+        -1019.9999999999999,
+        -270.0,
+        14.000000000000002
+      ],
+      "actorLabel": "Anchor_ws-memoria"
+    },
+    {
+      "id": "ws-rag",
+      "agentId": "cerebro-rag",
+      "name": "Cerebro RAG Normativo",
+      "role": "Investigador Curadur\u00eda & NSR-10",
+      "screenColor": "#38bdf8",
+      "unrealLocation": [
+        -1019.9999999999999,
+        270.0,
+        14.000000000000002
+      ],
+      "actorLabel": "Anchor_ws-rag"
+    },
+    {
+      "id": "ws-guardian",
+      "agentId": "guardian-costo-cero",
+      "name": "Guardi\u00e1n de Costo Cero",
+      "role": "Contralor Financiero $0 COP",
+      "screenColor": "#f43f5e",
+      "unrealLocation": [
+        -610.0,
+        -380.0,
+        14.000000000000002
+      ],
+      "actorLabel": "Anchor_ws-guardian"
+    },
+    {
+      "id": "ws-memento",
+      "agentId": "case-bank-memento",
+      "name": "Memento CBR Master",
+      "role": "Casos Previos & Hardware LLM",
+      "screenColor": "#84cc16",
+      "unrealLocation": [
+        -610.0,
+        380.0,
+        14.000000000000002
+      ],
+      "actorLabel": "Anchor_ws-memento"
+    }
+  ],
+  "zones": [],
+  "bookcases": [
+    {
+      "id": "bookcase_1",
+      "category": {
+        "index": 1,
+        "sectionId": "normativa_nsr10",
+        "title": "Normativa NSR-10 & Curadur\u00edas",
+        "description": "C\u00f3digos constructivos, sismorresistencia y retiros obligatorios."
+      },
+      "unrealLocation": [
+        -1202.1934509277344,
+        -1547.0407485961914,
+        -66.21795296669006
+      ],
+      "actorLabel": "Anchor_bookcase_1"
+    },
+    {
+      "id": "bookcase_2",
+      "category": {
+        "index": 2,
+        "sectionId": "casos_proyectos",
+        "title": "Proyectos & Casos Previos GCA",
+        "description": "Historial de proyectos residenciales, bioclim\u00e1ticos y comerciales."
+      },
+      "unrealLocation": [
+        -1062.1935844421387,
+        -1547.0407485961914,
+        -66.21795296669006
+      ],
+      "actorLabel": "Anchor_bookcase_2"
+    },
+    {
+      "id": "bookcase_3",
+      "category": {
+        "index": 3,
+        "sectionId": "fichas_materiales",
+        "title": "Fichas T\u00e9cnicas & Proveedores",
+        "description": "Cat\u00e1logo de acabados, carpinter\u00eda, especificaciones y costos."
+      },
+      "unrealLocation": [
+        -1166.4725303649902,
+        -1546.2327003479004,
+        -65.959233045578
+      ],
+      "actorLabel": "Anchor_bookcase_3"
+    },
+    {
+      "id": "bookcase_4",
+      "category": {
+        "index": 4,
+        "sectionId": "estandares_bim",
+        "title": "Est\u00e1ndares & Familias BIM GCA",
+        "description": "Plantillas Revit, IFC, niveles de detalle LOD 350 y capas CAD."
+      },
+      "unrealLocation": [
+        -1026.4724731445312,
+        -1546.2327003479004,
+        -65.959233045578
+      ],
+      "actorLabel": "Anchor_bookcase_4"
+    },
+    {
+      "id": "bookcase_5",
+      "category": {
+        "index": 5,
+        "sectionId": "procedimientos",
+        "title": "Procedimientos Operativos & Calidad",
+        "description": "Flujos internos, entregables de curadur\u00eda y minutas contractuales."
+      },
+      "unrealLocation": [
+        -1184.879493713379,
+        -1546.012020111084,
+        -39.48245942592621
+      ],
+      "actorLabel": "Anchor_bookcase_5"
+    },
+    {
+      "id": "bookcase_6",
+      "category": {
+        "index": 6,
+        "sectionId": "bitacora_agentes",
+        "title": "Bit\u00e1cora de Autoevoluci\u00f3n de Agentes",
+        "description": "Aprendizaje continuo de Umma, mejoras de prompts y optimizaciones."
+      },
+      "unrealLocation": [
+        -1044.8793411254883,
+        -1546.012020111084,
+        -39.48245942592621
+      ],
+      "actorLabel": "Anchor_bookcase_6"
+    }
+  ]
+}

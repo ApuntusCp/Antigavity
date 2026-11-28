@@ -1,0 +1,349 @@
+{
+  "version": "1.0.0",
+  "source": "Oficina Virtual - GCA v8 / v10",
+  "units": "centimeters",
+  "lights": [
+    {
+      "name": "Light_Rect_Area_Trabajo_1",
+      "type": "RectLight",
+      "mesh_id": "3203",
+      "location_cm": [
+        690.0,
+        0.0,
+        295.0
+      ],
+      "dimensions_cm": [
+        20.0,
+        180.0,
+        10.0
+      ],
+      "color_temperature_k": 4000,
+      "intensity_lumens": 2500,
+      "zone": "Area_Trabajo"
+    },
+    {
+      "name": "Light_Rect_Area_Direccion_2",
+      "type": "RectLight",
+      "mesh_id": "3569",
+      "location_cm": [
+        0.0,
+        -380.0,
+        295.0
+      ],
+      "dimensions_cm": [
+        180.0,
+        20.0,
+        10.0
+      ],
+      "color_temperature_k": 4000,
+      "intensity_lumens": 2500,
+      "zone": "Area_Direccion"
+    },
+    {
+      "name": "Light_Rect_Area_Direccion_3",
+      "type": "RectLight",
+      "mesh_id": "3657",
+      "location_cm": [
+        0.0,
+        825.0,
+        317.0
+      ],
+      "dimensions_cm": [
+        560.0,
+        20.0,
+        2.0
+      ],
+      "color_temperature_k": 4000,
+      "intensity_lumens": 2500,
+      "zone": "Area_Direccion"
+    },
+    {
+      "name": "Light_Rect_Area_Direccion_4",
+      "type": "RectLight",
+      "mesh_id": "3659",
+      "location_cm": [
+        0.0,
+        960.0,
+        317.0
+      ],
+      "dimensions_cm": [
+        560.0,
+        20.0,
+        2.0
+      ],
+      "color_temperature_k": 4000,
+      "intensity_lumens": 2500,
+      "zone": "Area_Direccion"
+    },
+    {
+      "name": "Light_Rect_Area_Trabajo_5",
+      "type": "RectLight",
+      "mesh_id": "3661",
+      "location_cm": [
+        150.0,
+        580.0,
+        317.0
+      ],
+      "dimensions_cm": [
+        260.0,
+        420.0,
+        2.0
+      ],
+      "color_temperature_k": 4000,
+      "intensity_lumens": 2500,
+      "zone": "Area_Trabajo"
+    },
+    {
+      "name": "Light_Rect_Area_Direccion_6",
+      "type": "RectLight",
+      "mesh_id": "3663",
+      "location_cm": [
+        0.0,
+        870.0,
+        317.0
+      ],
+      "dimensions_cm": [
+        560.0,
+        20.0,
+        2.0
+      ],
+      "color_temperature_k": 4000,
+      "intensity_lumens": 2500,
+      "zone": "Area_Direccion"
+    },
+    {
+      "name": "Light_Rect_Area_Direccion_7",
+      "type": "RectLight",
+      "mesh_id": "3671",
+      "location_cm": [
+        0.0,
+        915.0,
+        317.0
+      ],
+      "dimensions_cm": [
+        560.0,
+        20.0,
+        2.0
+      ],
+      "color_temperature_k": 4000,
+      "intensity_lumens": 2500,
+      "zone": "Area_Direccion"
+    },
+    {
+      "name": "Light_Rect_Area_Direccion_8",
+      "type": "RectLight",
+      "mesh_id": "3673",
+      "location_cm": [
+        -150.0,
+        580.0,
+        317.0
+      ],
+      "dimensions_cm": [
+        260.0,
+        420.0,
+        2.0
+      ],
+      "color_temperature_k": 4000,
+      "intensity_lumens": 2500,
+      "zone": "Area_Direccion"
+    },
+    {
+      "name": "Light_Rect_Area_Trabajo_9",
+      "type": "RectLight",
+      "mesh_id": "3675",
+      "location_cm": [
+        525.0,
+        30.0,
+        317.0
+      ],
+      "dimensions_cm": [
+        310.0,
+        20.0,
+        2.0
+      ],
+      "color_temperature_k": 4000,
+      "intensity_lumens": 2500,
+      "zone": "Area_Trabajo"
+    },
+    {
+      "name": "Light_Rect_Area_Trabajo_10",
+      "type": "RectLight",
+      "mesh_id": "3677",
+      "location_cm": [
+        525.0,
+        -30.0,
+        317.0
+      ],
+      "dimensions_cm": [
+        310.0,
+        20.0,
+        2.0
+      ],
+      "color_temperature_k": 4000,
+      "intensity_lumens": 2500,
+      "zone": "Area_Trabajo"
+    },
+    {
+      "name": "Light_Rect_Area_Direccion_11",
+      "type": "RectLight",
+      "mesh_id": "3689",
+      "location_cm": [
+        -455.0,
+        -30.0,
+        317.0
+      ],
+      "dimensions_cm": [
+        170.0,
+        20.0,
+        2.0
+      ],
+      "color_temperature_k": 4000,
+      "intensity_lumens": 2500,
+      "zone": "Area_Direccion"
+    },
+    {
+      "name": "Light_Rect_Area_Direccion_12",
+      "type": "RectLight",
+      "mesh_id": "3699",
+      "location_cm": [
+        -455.0,
+        30.0,
+        317.0
+      ],
+      "dimensions_cm": [
+        170.0,
+        20.0,
+        2.0
+      ],
+      "color_temperature_k": 4000,
+      "intensity_lumens": 2500,
+      "zone": "Area_Direccion"
+    },
+    {
+      "name": "Light_Rect_Area_Direccion_13",
+      "type": "RectLight",
+      "mesh_id": "3703",
+      "location_cm": [
+        -2080.0,
+        465.79,
+        317.0
+      ],
+      "dimensions_cm": [
+        12.85,
+        44.42,
+        2.0
+      ],
+      "color_temperature_k": 4000,
+      "intensity_lumens": 2500,
+      "zone": "Area_Direccion"
+    },
+    {
+      "name": "Light_Rect_Area_Direccion_14",
+      "type": "RectLight",
+      "mesh_id": "3707",
+      "location_cm": [
+        -2080.0,
+        273.4,
+        317.0
+      ],
+      "dimensions_cm": [
+        155.32,
+        568.19,
+        2.0
+      ],
+      "color_temperature_k": 4000,
+      "intensity_lumens": 2500,
+      "zone": "Area_Direccion"
+    },
+    {
+      "name": "Light_Rect_Area_Direccion_15",
+      "type": "RectLight",
+      "mesh_id": "3709",
+      "location_cm": [
+        -2080.0,
+        383.3,
+        317.0
+      ],
+      "dimensions_cm": [
+        74.46,
+        268.81,
+        2.0
+      ],
+      "color_temperature_k": 4000,
+      "intensity_lumens": 2500,
+      "zone": "Area_Direccion"
+    },
+    {
+      "name": "Light_Rect_Area_Direccion_16",
+      "type": "RectLight",
+      "mesh_id": "4129",
+      "location_cm": [
+        0.0,
+        0.0,
+        330.0
+      ],
+      "dimensions_cm": [
+        540.0,
+        540.0,
+        20.0
+      ],
+      "color_temperature_k": 4000,
+      "intensity_lumens": 2500,
+      "zone": "Area_Direccion"
+    },
+    {
+      "name": "Light_Rect_Area_Trabajo_17",
+      "type": "RectLight",
+      "mesh_id": "4545",
+      "location_cm": [
+        525.0,
+        0.0,
+        319.0
+      ],
+      "dimensions_cm": [
+        310.0,
+        80.0,
+        2.0
+      ],
+      "color_temperature_k": 4000,
+      "intensity_lumens": 2500,
+      "zone": "Area_Trabajo"
+    },
+    {
+      "name": "Light_Rect_Area_Direccion_18",
+      "type": "RectLight",
+      "mesh_id": "4549",
+      "location_cm": [
+        0.0,
+        670.0,
+        319.0
+      ],
+      "dimensions_cm": [
+        560.0,
+        600.0,
+        2.0
+      ],
+      "color_temperature_k": 4000,
+      "intensity_lumens": 2500,
+      "zone": "Area_Direccion"
+    },
+    {
+      "name": "Light_Rect_Area_Direccion_19",
+      "type": "RectLight",
+      "mesh_id": "4553",
+      "location_cm": [
+        -455.0,
+        0.0,
+        319.0
+      ],
+      "dimensions_cm": [
+        170.0,
+        80.0,
+        2.0
+      ],
+      "color_temperature_k": 4000,
+      "intensity_lumens": 2500,
+      "zone": "Area_Direccion"
+    }
+  ]
+}

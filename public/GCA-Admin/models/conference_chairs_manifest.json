@@ -1,0 +1,172 @@
+[
+  {
+    "id": "conference_chair_1",
+    "index": 1,
+    "name": "Silla de Conferencia 1",
+    "originPosition": [
+      -23.85576629638672,
+      -0.60,
+      -4.31395959854126
+    ],
+    "originRotation": [
+      0.0,
+      -0.5121074890207118,
+      0.0
+    ],
+    "radius": 0.38,
+    "height": 0.7898514568805695
+  },
+  {
+    "id": "conference_chair_2",
+    "index": 2,
+    "name": "Silla de Conferencia 2",
+    "originPosition": [
+      -23.35917091369629,
+      -0.60,
+      -3.7751537561416626
+    ],
+    "originRotation": [
+      0.0,
+      -0.7245377728348826,
+      0.0
+    ],
+    "radius": 0.38,
+    "height": 0.7898514568805695
+  },
+  {
+    "id": "conference_chair_3",
+    "index": 3,
+    "name": "Silla de Conferencia 3",
+    "originPosition": [
+      -22.976914405822754,
+      -0.60,
+      -3.0145403146743774
+    ],
+    "originRotation": [
+      0.0,
+      -0.9830224788180171,
+      0.0
+    ],
+    "radius": 0.38,
+    "height": 0.7898514568805695
+  },
+  {
+    "id": "conference_chair_4",
+    "index": 4,
+    "name": "Silla de Conferencia 4",
+    "originPosition": [
+      -22.82292652130127,
+      -0.60,
+      -2.275618553161621
+    ],
+    "originRotation": [
+      0.0,
+      -1.2272314224708245,
+      0.0
+    ],
+    "radius": 0.38,
+    "height": 0.7898514568805695
+  },
+  {
+    "id": "conference_chair_5",
+    "index": 5,
+    "name": "Silla de Conferencia 5",
+    "originPosition": [
+      -22.77743434906006,
+      -0.60,
+      -1.704981505870819
+    ],
+    "originRotation": [
+      0.0,
+      -1.425754626245147,
+      0.0
+    ],
+    "radius": 0.38,
+    "height": 0.7898514568805695
+  },
+  {
+    "id": "conference_chair_6",
+    "index": 6,
+    "name": "Silla de Conferencia 6",
+    "originPosition": [
+      -22.863872528076172,
+      -0.60,
+      -0.8430228233337402
+    ],
+    "originRotation": [
+      0.0,
+      -1.739307876513379,
+      0.0
+    ],
+    "radius": 0.38,
+    "height": 0.7898514568805695
+  },
+  {
+    "id": "conference_chair_7",
+    "index": 7,
+    "name": "Silla de Conferencia 7",
+    "originPosition": [
+      -23.002893447875977,
+      -0.60,
+      -0.00018076598644256592
+    ],
+    "originRotation": [
+      0.0,
+      -2.0426595235848697,
+      0.0
+    ],
+    "radius": 0.38,
+    "height": 0.7898514568805695
+  },
+  {
+    "id": "conference_chair_8",
+    "index": 8,
+    "name": "Silla de Conferencia 8",
+    "originPosition": [
+      -23.28172016143799,
+      -0.60,
+      0.814310148358345
+    ],
+    "originRotation": [
+      0.0,
+      -2.321076810689475,
+      0.0
+    ],
+    "radius": 0.38,
+    "height": 0.7898514568805695
+  },
+  {
+    "id": "conference_chair_9",
+    "index": 9,
+    "name": "Silla de Conferencia 9",
+    "originPosition": [
+      -23.5697660446167,
+      -0.60,
+      1.2608100771903992
+    ],
+    "originRotation": [
+      0.0,
+      -2.4833554364321064,
+      0.0
+    ],
+    "radius": 0.38,
+    "height": 0.7898514568805695
+  },
+  {
+    "id": "conference_chair_10",
+    "index": 10,
+    "name": "Silla de Conferencia 10",
+    "originPosition": [
+      -24.294803619384766,
+      -0.60,
+      1.5220712423324585
+    ],
+    "originRotation": [
+      0.0,
+      -2.7230894740483307,
+      0.0
+    ],
+    "radius": 0.38,
+    "height": 0.7898514568805695
+  }
+]

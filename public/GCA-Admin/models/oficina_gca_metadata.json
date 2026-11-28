@@ -1,0 +1,60 @@
+{
+  "version": "13.0.0-modular-step1",
+  "generatedAt": "2026-10-09T18:18:00Z",
+  "modularArchitecture": true,
+  "modelsLoaded": [
+    {
+      "name": "Oficina Virtual - GCA - Elementos Fijos",
+      "source": "Oficina Virtual - GCA - Elementos Fijos.3mf",
+      "sha256": "ac901db444aae07f725063aff3bc17dacac26cd3d18265548089f85596fab13d",
+      "materials": [
+        "Hierro",
+        "Madera de Nogal",
+        "Pino Encerado"
+      ]
+    },
+    {
+      "name": "Oficina Virtual - GCA - Muros",
+      "source": "Oficina Virtual - GCA - Muros.3mf",
+      "sha256": "000630549b3fe9df8c8f5434b093a08b36451463fdfb72a87f3979e6674a9a2b",
+      "materials": [
+        "Madera de Nogal encerada"
+      ]
+    },
+    {
+      "name": "Oficina Virtual - GCA - Suelo",
+      "source": "Oficina Virtual - GCA - Suelo.3mf",
+      "sha256": "8b99d54e895e92101bc1e6c9d2af73f633b5468489ac61b7e58992cb677feb14",
+      "materials": [
+        "Marmol verde petroleo"
+      ]
+    },
+    {
+      "name": "Oficina Virtual - GCA - Techo",
+      "source": "Oficina Virtual - GCA - Techo.3mf",
+      "sha256": "9cb264dea77f5fe2bee8b833227ede7232a1ca56701437d0e491a7568431028f",
+      "materials": [
+        "Madera de Nogal encerada"
+      ]
+    }
+  ],
+  "drawCalls": 6,
+  "triangleCount": 30734,
+  "vertexCount": 15745,
+  "objectCount": 204,
+  "dracoFile": "/models/oficina_gca_draco.glb",
+  "dracoSha256": "e0cc79d9d27b18f283582484d97a324fa8a910a8b3b47fa6f478c55641a2f4a9",
+  "glbSha256": "e0cc79d9d27b18f283582484d97a324fa8a910a8b3b47fa6f478c55641a2f4a9",
+  "spawn": {
+    "lobby": {
+      "position": [
+        0.0,
+        1.6,
+        0.0
+      ],
+      "floorY": 0.0,
+      "yaw": 0.0,
+      "description": "Atrio central frente a celosías de Pino y columnas de Hierro"
+    }
+  }
+}

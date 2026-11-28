@@ -1,0 +1,436 @@
+{
+  "deploymentState": {
+    "status": "published",
+    "draftHash": "2a5fb7258c1af4aa35fa3af4d4a20015598303cc29fdd38faa626f178419e080",
+    "sslVerified": true,
+    "publishedUrl": "https://lagrancolinaarquitectos.com",
+    "productionVercelUrl": "}",
+    "contentHash": "2a5fb7258c1af4aa35fa3af4d4a20015598303cc29fdd38faa626f178419e080",
+    "dnsVerified": true,
+    "isSyncWithCloud": true,
+    "lastDeployedAt": "2026-10-01T19:17:47.484Z",
+    "version": 5,
+    "platform": "vercel"
+  },
+  "publishedUrl": "https://lagrancolinaarquitectos.com",
+  "siteSettings": {
+    "navbarBlur": "ultra_40",
+    "primaryColor": "#dfbe7d",
+    "navbarLeatherTextureStyle": "grano_natural",
+    "cookieLaw": "habeas_data_colombia",
+    "custom404": {
+      "homeBtnText": "Volver a la Portada",
+      "message": "El recurso arquitectónico solicitado no existe o fue reubicado en nuestro archivo maestro.",
+      "enabled": true,
+      "title": "Página No Encontrada • Error 404"
+    },
+    "brandLogoText": "Gran Colina Arquitectos",
+    "enablePreloader": true,
+    "fontFamily": "Semi Coder",
+    "navbarSticky": true,
+    "navbarCartPosition": "next_to_logo",
+    "metaTitle": "Gran Colina Arquitectos • Arquitectura de Vanguardia & Construcción",
+    "navbarBgOpacity": 85,
+    "pageBgType": "patron_malla",
+    "navbarStyle": "glass",
+    "stylePreset": "luxury_gold",
+    "faviconUrl": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=64&q=80",
+    "surfaceColor": "#121418",
+    "navbarBgHex": "#0e140e",
+    "whatsAppNumber": "+57 302 769 7935",
+    "navbarLeatherStitch": true,
+    "customCode": "",
+    "navbarLeatherSheen": "satinado",
+    "preloaderDuration": 1800,
+    "navbarBgType": "glass",
+    "canonicalUrl": "https://grancolina.co",
+    "navCtaLink": "#contacto",
+    "navbarLeatherColorHex": "#141414",
+    "ogImageUrl": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+    "preloaderStyle": "gold_bar",
+    "navbarLeatherStitchColorHex": "#dfbe7d",
+    "dianTaxInfo": {
+      "nit": "901.458.789-2",
+      "fiscalAddress": "Av. Gran Colina # 45-80, Edificio Vanguardia, Piso 12, Bogotá D.C.",
+      "businessName": "Gran Colina Arquitectos S.A.S."
+    },
+    "metaDescription": "Estudio líder en diseño bioclimático, modelado BIM LOD 350 y construcción sismorresistente NSR-10 en Bogotá y Cundinamarca.",
+    "navCtaText": "Solicitar Asesoría",
+    "enableWhatsAppFloat": true,
+    "visualPolishChecklist": {
+      "colorTreatmentUnified": true,
+      "typographyChecked": true,
+      "confirmedBy": "Brayan Aponte",
+      "spacingReviewed": true,
+      "scrollTimingCalibrated": true
+    },
+    "enableCookieBanner": true
+  },
+  "globalSettings": {},
+  "lastDeployedAt": "2026-09-30T07:40:03.929Z",
+  "status": "publicado",
+  "activePageId": "page-gca-home",
+  "secondaryDomains": [
+    "www.lagrancolinaarquitectos.com"
+  ],
+  "name": "Gran Colina Arquitectos",
+  "createdAt": "2026-08-26T19:28:42.759Z",
+  "updatedAt": "2026-09-30T07:40:03.929Z",
+  "domain": "lagrancolinaarquitectos.com",
+  "code": "SITE-GRANCOLI",
+  "hostingProvider": "vercel",
+  "clientId": "cli-gca-master",
+  "id": "site-grancolina-01",
+  "pages": [
+    {
+      "slug": "/",
+      "id": "page-site-grancolina-01-home",
+      "isHome": true,
+      "name": "Inicio",
+      "blocks": [
+        {
+          "content": {
+            "whatsappPhone": "+57 302 769 7935",
+            "adhesiveGuarantee": "Adhesivo 3M VHB Industrial",
+            "guarantee2": "Chips NTAG216 originales",
+            "headingSuffix": " y plataformas interactivas.",
+            "platePrice": "$185.000 COP",
+            "companionSubtitle": "Actualizable en tiempo real desde el móvil",
+            "plateSpecs": "NXP NTAG216 • 888 Bytes • Láser MOPA",
+            "subtitle": "Fusionamos la solidez del latón macizo grabado a láser y chips NFC NTAG216 con sitios web ultrarrápidos, menús digitales y catálogos de venta directa a WhatsApp. Elevamos la percepción de tu marca en sala y convertimos visitantes en clientes fieles.",
+            "ctaCatalogText": "Ver Catálogo de Productos",
+            "scanSpeed": "Apertura instantánea < 800ms",
+            "plateBrand": "Gran Colina Arquitectos",
+            "headingHighlight": "hardware de lujo",
+            "guarantee3": "Factura legal DIAN",
+            "chipTag": "NFC FORUM T2",
+            "badgeText": "Estudio Phygital • Bogotá D.C.",
+            "companionTitle": "Menú & Catálogo Cloud",
+            "plateName": "Placa Latón Oro 2mm",
+            "headingPrefix": "Modernizamos los negocios de Bogotá con ",
+            "cardHeader": "PIEZA FÍSICA NO. 01 • BOGOTÁ",
+            "guarantee1": "Sin descargas de apps",
+            "warrantyText": "Garantía 3 Años",
+            "nitText": "NIT 901.458.789-2",
+            "ctaQuoteText": "Cotizar Proyecto en COP",
+            "whatsappUrl": "https://wa.me/573027697935?text=Hola%20Gran%20Colina%20Arquitectos,%20quiero%20conocer%20las%20placas%20NFC%20y%20sitios%20web%20para%20mi%20negocio%20en%20Bogot%C3%A1."
+          },
+          "styleConfig": {
+            "textColor": "#ffffff",
+            "backgroundColor": "#111611"
+          },
+          "id": "blk-site-grancolina-01-gca-hero-phygital",
+          "category": "hero_gca_phygital",
+          "type": "hero",
+          "title": "Portada Phygital & Hardware de Lujo"
+        },
+        {
+          "type": "services",
+          "title": "Servicios de Innovación Digital Phygital",
+          "category": "servicios_modernizacion",
+          "styleConfig": {
+            "backgroundColor": "#141b14",
+            "textColor": "#ffffff"
+          },
+          "id": "blk-site-grancolina-01-gca-services",
+          "content": {
+            "services": [
+              {
+                "category": "Hardware Phygital",
+                "icon": "nfc",
+                "description": "Placas en latón macizo oro de 2mm y acero quirúrgico con grabado láser de fibra óptica y chips NFC NTAG216.",
+                "title": "Modernización de Marca & Hardware de Lujo",
+                "id": "srv-1"
+              },
+              {
+                "description": "Sitios web ultrarrápidos con Next.js/Vite, PWA instalable sin tiendas y pasarelas Bold/PSE listas para facturar.",
+                "title": "Plataformas Web & Apps PWA de Alta Conversión",
+                "icon": "web",
+                "category": "Desarrollo Cloud",
+                "id": "srv-2"
+              },
+              {
+                "category": "Restaurantes & Retail",
+                "icon": "menu",
+                "title": "Automatización de Procesos & Menús QR Dinámicos",
+                "id": "srv-3",
+                "description": "Menús digitales interactivos con pedidos directos a cocina y WhatsApp, comandas en tiempo real y stock sincronizado."
+              },
+              {
+                "title": "Catálogos de Venta Directa & WhatsApp Commerce",
+                "id": "srv-4",
+                "icon": "catalog",
+                "description": "Carritos de compra conectados al WhatsApp de ventas para cerrar compras en menos de 60 segundos sin comisiones abusivas.",
+                "category": "E-commerce B2B"
+              }
+            ],
+            "heading": "Ingeniería física y digital para modernizar tu negocio en Bogotá.",
+            "subtitle": "No somos una agencia convencional de marketing ni un taller de publicidad genérico. Diseñamos arquitectura de contacto: piezas de metal y acrílico de alta gama conectadas a software cloud en tiempo real.",
+            "badge": "CAPACIDADES DE INNOVACIÓN PHYGITAL"
+          }
+        },
+        {
+          "type": "ecommerce",
+          "styleConfig": {
+            "backgroundColor": "#111611",
+            "textColor": "#ffffff"
+          },
+          "content": {
+            "subtitle": "Piezas de latón macizo cepillado, acrílico mate antirreflejo y acero quirúrgico en oro. Sin licencias mensuales obligatorias, con chips NXP NTAG216 originales y garantía de 3 años.",
+            "badge": "CATÁLOGO OFICIAL 2026 • PRECIOS REALES EN COP",
+            "heading": "Hardware arquitectónico y packs de modernización phygital.",
+            "products": [
+              {
+                "badge": "MÁS VENDIDO BOGOTÁ",
+                "sku": "GCA-HW-LAT-01",
+                "description": "Latón macizo C26000 de 2mm con grabado láser MOPA profundo, chip NXP NTAG216 blindado y adhesivo 3M VHB.",
+                "name": "Placa Latón Oro 2mm Cepillado",
+                "price": 185000,
+                "id": "prod-placa-laton-oro-2mm",
+                "priceFormatted": "$185.000 COP"
+              },
+              {
+                "priceFormatted": "$165.000 COP",
+                "description": "Acero inoxidable 304 electrostático mate con bisel dorado y chip de alto alcance para intemperie.",
+                "badge": "RESISTENCIA EXTERIOR",
+                "id": "prod-placa-acero-inox-negro",
+                "sku": "GCA-HW-SS-02",
+                "name": "Placa Acero Inox Mate & Oro PVD",
+                "price": 165000
+              },
+              {
+                "price": 145000,
+                "sku": "GCA-HW-OAK-03",
+                "priceFormatted": "$145.000 COP",
+                "description": "Bloque de roble andino con QR grabado al bajo relieve y chip NFC integrado bajo la madera noble.",
+                "badge": "GASTRONOMÍA PREMIUM",
+                "name": "Menú QR Madera Maciza Roble",
+                "id": "prod-menu-roble-nfc"
+              },
+              {
+                "badge": "SOLUCIÓN LLAVE EN MANO",
+                "description": "Incluye 2 Placas de Latón Oro 2mm, Web/PWA ultra-rápida, Menú QR interactivo y hosting cloud por 1 año.",
+                "priceFormatted": "$490.000 COP",
+                "name": "Pack Modernización Phygital 360°",
+                "price": 490000,
+                "sku": "GCA-PACK-360",
+                "id": "prod-pack-modernizacion-completo"
+              }
+            ]
+          },
+          "id": "blk-site-grancolina-01-gca-catalog",
+          "category": "catalogo_phygital",
+          "title": "Catálogo Phygital & Hardware en Bogotá"
+        },
+        {
+          "title": "Roadmap de Ingeniería Phygital",
+          "category": "roadmap_modernizacion",
+          "type": "content",
+          "content": {
+            "subtitle": "Un proceso estructurado de 4 fases para dotar a tu negocio de infraestructura física y software autónomo en menos de 5 días hábiles en Bogotá.",
+            "steps": [
+              {
+                "phase": "01",
+                "title": "Diagnóstico & Grabado Láser",
+                "desc": "Selección de material (latón/acero/madera), diseño tipográfico y grabado de precisión láser en Bogotá."
+              },
+              {
+                "title": "Configuración NFC & Cloud",
+                "phase": "02",
+                "desc": "Codificación del chip NTAG216 con enlace dinámico protegido y montaje de tu plataforma web de alta velocidad."
+              },
+              {
+                "desc": "Montaje de piezas con adhesivo 3M VHB en tus instalaciones y pruebas de lectura en iOS y Android.",
+                "title": "Instalación & Pruebas en Vivo",
+                "phase": "03"
+              },
+              {
+                "desc": "Acceso a tu panel de métricas en tiempo real para auditar toques, escaneos y pedidos sin costo mensual.",
+                "title": "Analítica & Soporte Continuo",
+                "phase": "04"
+              }
+            ],
+            "badge": "METODOLOGÍA DE INGENIERÍA PHYGITAL",
+            "heading": "De la fabricación en taller a la conversión en tu sala de ventas."
+          },
+          "styleConfig": {
+            "backgroundColor": "#141b14",
+            "textColor": "#ffffff"
+          },
+          "id": "blk-site-grancolina-01-gca-roadmap"
+        },
+        {
+          "category": "proyectos_showcase",
+          "type": "content",
+          "content": {
+            "badge": "CASOS DE ÉXITO EN BOGOTÁ",
+            "projects": [
+              {
+                "name": "Restaurante Criterión Bogotá",
+                "metric": "+42% en Reseñas Google en 30 días",
+                "quote": "El cambio de cartas plastificadas por placas de latón macizo en mesa transformó la percepción de los comensales.",
+                "sector": "Gastronomía Alta Gama"
+              },
+              {
+                "quote": "Los clientes acercan su celular y acceden de inmediato a la carta de orígenes y compra de café en grano.",
+                "metric": "3.800 toques NFC registrados",
+                "name": "Café Devoción Chapinero",
+                "sector": "Café Especial & Tostaduría"
+              },
+              {
+                "name": "Atelier Bogotá Chico",
+                "sector": "Moda & Joyería Phygital",
+                "quote": "Cada joya tiene un token NFC que cuenta la historia del artesano y permite ordenar piezas personalizadas.",
+                "metric": "100% de conversión directa a WhatsApp"
+              }
+            ],
+            "subtitle": "Empresas de gastronomía, comercio y servicios profesionales en Bogotá que ya operan con placas NFC y plataformas web interactivas.",
+            "heading": "Marcas y negocios reales modernizados con tecnología GCA."
+          },
+          "title": "Proyectos & Testimonios en Bogotá",
+          "id": "blk-site-grancolina-01-gca-projects",
+          "styleConfig": {
+            "textColor": "#ffffff",
+            "backgroundColor": "#111611"
+          }
+        },
+        {
+          "title": "Cotizador & Contacto Phygital",
+          "type": "form",
+          "category": "formulario_contacto",
+          "content": {
+            "address": "Av. Gran Colina # 45-80, Edificio Vanguardia, Piso 12, Bogotá D.C.",
+            "email": "contacto@lagrancolinaarquitectos.com",
+            "submitText": "Enviar Solicitud de Cotización",
+            "heading": "Cotiza tu Proyecto Phygital en Bogotá",
+            "phone": "+57 302 769 7935",
+            "subtitle": "Selecciona los elementos de hardware y plataformas digitales que tu negocio requiere. Recibirás asesoría técnica y presupuesto formal con factura legal DIAN."
+          },
+          "styleConfig": {
+            "textColor": "#ffffff",
+            "backgroundColor": "#141b14"
+          },
+          "id": "blk-site-grancolina-01-gca-contact"
+        },
+        {
+          "content": {
+            "phone": "+57 302 769 7935",
+            "copyright": "© 2026 Gran Colina Arquitectos S.A.S. • Arquitectura Phygital. Todos los derechos reservados.",
+            "taxId": "NIT: 901.458.789-2",
+            "firmName": "Gran Colina Arquitectos S.A.S.",
+            "address": "Av. Gran Colina # 45-80, Edificio Vanguardia, Piso 12, Bogotá D.C."
+          },
+          "category": "footer",
+          "type": "footer",
+          "title": "Pie de Página Institucional GCA",
+          "styleConfig": {
+            "backgroundColor": "#0d120d",
+            "textColor": "#94a3b8"
+          },
+          "id": "blk-site-grancolina-01-gca-footer"
+        }
+      ],
+      "title": "Gran Colina Arquitectos • Arquitectura Digital & Phygital",
+      "seo": {
+        "keywords": [
+          "arquitectura phygital",
+          "placas nfc bogotá",
+          "latón oro",
+          "desarrollo web bogotá"
+        ],
+        "metaDescription": "Modernizamos negocios en Bogotá con placas de latón macizo 2mm NFC y sitios web de alta velocidad.",
+        "metaTitle": "Gran Colina Arquitectos • Hardware Phygital & Plataformas Interactivas"
+      }
+    },
+    {
+      "isHome": false,
+      "id": "page-site-grancolina-01-services",
+      "slug": "servicios",
+      "title": "Gran Colina Arquitectos • Servicios Phygital",
+      "blocks": [
+        {
+          "category": "hero",
+          "id": "block-site-grancolina-01-serv-hero",
+          "title": "Servicios de Innovación Digital",
+          "content": {
+            "ctaText": "Cotizar en COP",
+            "ctaLink": "#contacto",
+            "badge": "PORTAFOLIO PHYGITAL 2026",
+            "heading": "Ingeniería física y digital para modernizar tu negocio.",
+            "subtitle": "Placas NFC, menús digitales y plataformas interactivas en Bogotá."
+          }
+        },
+        {
+          "content": {
+            "firmName": "Gran Colina Arquitectos S.A.S.",
+            "copyright": "© 2026 Gran Colina Arquitectos S.A.S."
+          },
+          "category": "footer",
+          "id": "block-site-grancolina-01-serv-footer",
+          "title": "Pie de Página"
+        }
+      ],
+      "name": "Servicios"
+    },
+    {
+      "title": "Gran Colina Arquitectos • Contacto Bogotá",
+      "isHome": false,
+      "id": "page-site-grancolina-01-contact",
+      "slug": "contacto",
+      "name": "Contacto",
+      "blocks": [
+        {
+          "content": {
+            "heading": "Cotiza tu Proyecto Phygital",
+            "subtitle": "Asesoría técnica y presupuesto formal con factura DIAN.",
+            "ctaText": "Escribir a WhatsApp",
+            "ctaLink": "https://wa.me/573027697935",
+            "badge": "BOGOTÁ D.C."
+          },
+          "title": "Contacto & Cotizaciones",
+          "category": "hero",
+          "id": "block-site-grancolina-01-cont-hero"
+        },
+        {
+          "content": {
+            "heading": "Déjanos tus requerimientos",
+            "submitText": "Enviar Cotización"
+          },
+          "id": "block-site-grancolina-01-cont-form",
+          "title": "Formulario de Contacto",
+          "category": "formulario_contacto"
+        },
+        {
+          "title": "Pie de Página",
+          "category": "footer",
+          "id": "block-site-grancolina-01-cont-footer",
+          "content": {
+            "firmName": "Gran Colina Arquitectos S.A.S.",
+            "copyright": "© 2026 Gran Colina Arquitectos S.A.S."
+          }
+        }
+      ]
+    },
+    {
+      "isHome": false,
+      "title": "Gran Colina Arquitectos • Error 404",
+      "slug": "404",
+      "blocks": [
+        {
+          "content": {
+            "heading": "Página No Encontrada",
+            "ctaLink": "/",
+            "badge": "ERROR 404",
+            "ctaText": "Volver a la Portada",
+            "subtitle": "El recurso que buscas ha sido reubicado o no existe."
+          },
+          "id": "block-site-grancolina-01-404-hero",
+          "category": "hero",
+          "title": "Error 404 — Página No Encontrada"
+        }
+      ],
+      "id": "page-site-grancolina-01-404",
+      "name": "Página 404"
+    }
+  ]
+}

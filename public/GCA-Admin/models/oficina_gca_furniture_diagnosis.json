@@ -1,0 +1,651 @@
+{
+  "total_objects": 3059,
+  "total_furniture": 1698,
+  "grounded_count": 323,
+  "floating_count": 1295,
+  "sunken_count": 80,
+  "sample_floating": [
+    {
+      "id": "21",
+      "name": "Cuerpo1",
+      "base_y": 0.1447,
+      "top_y": 0.2618,
+      "height": 0.1171,
+      "center": [
+        -0.515,
+        0.203,
+        -10.83
+      ],
+      "expected_floor": -0.6,
+      "delta": 0.7447,
+      "is_floating": true,
+      "is_sunken": false
+    },
+    {
+      "id": "23",
+      "name": "Cuerpo1",
+      "base_y": 0.1447,
+      "top_y": 0.2618,
+      "height": 0.1171,
+      "center": [
+        2.319,
+        0.203,
+        -10.608
+      ],
+      "expected_floor": -0.6,
+      "delta": 0.7447,
+      "is_floating": true,
+      "is_sunken": false
+    },
+    {
+      "id": "25",
+      "name": "Cuerpo1",
+      "base_y": 0.1447,
+      "top_y": 0.2618,
+      "height": 0.1171,
+      "center": [
+        -3.308,
+        0.203,
+        -10.208
+      ],
+      "expected_floor": -0.6,
+      "delta": 0.7447,
+      "is_floating": true,
+      "is_sunken": false
+    },
+    {
+      "id": "27",
+      "name": "Cuerpo1",
+      "base_y": 1.1447,
+      "top_y": 1.2618,
+      "height": 0.1171,
+      "center": [
+        4.987,
+        1.203,
+        8.702
+      ],
+      "expected_floor": 0.4,
+      "delta": 0.7447,
+      "is_floating": true,
+      "is_sunken": false
+    },
+    {
+      "id": "29",
+      "name": "Cuerpo1",
+      "base_y": 1.1447,
+      "top_y": 1.2618,
+      "height": 0.1171,
+      "center": [
+        8.587,
+        1.203,
+        8.702
+      ],
+      "expected_floor": 0.4,
+      "delta": 0.7447,
+      "is_floating": true,
+      "is_sunken": false
+    },
+    {
+      "id": "31",
+      "name": "Cuerpo1",
+      "base_y": 1.1447,
+      "top_y": 1.2618,
+      "height": 0.1171,
+      "center": [
+        12.387,
+        1.203,
+        8.702
+      ],
+      "expected_floor": 0.4,
+      "delta": 0.7447,
+      "is_floating": true,
+      "is_sunken": false
+    },
+    {
+      "id": "33",
+      "name": "Cuerpo1",
+      "base_y": 1.1447,
+      "top_y": 1.2618,
+      "height": 0.1171,
+      "center": [
+        15.987,
+        1.203,
+        8.702
+      ],
+      "expected_floor": 0.4,
+      "delta": 0.7447,
+      "is_floating": true,
+      "is_sunken": false
+    },
+    {
+      "id": "59",
+      "name": "Cuerpo1",
+      "base_y": 2.0,
+      "top_y": 2.2,
+      "height": 0.2,
+      "center": [
+        -0.875,
+        2.1,
+        -3.25
+      ],
+      "expected_floor": 0.0,
+      "delta": 2.0,
+      "is_floating": true,
+      "is_sunken": false
+    },
+    {
+      "id": "61",
+      "name": "Cuerpo1",
+      "base_y": 2.0,
+      "top_y": 2.2,
+      "height": 0.2,
+      "center": [
+        0.882,
+        2.1,
+        -3.25
+      ],
+      "expected_floor": 0.0,
+      "delta": 2.0,
+      "is_floating": true,
+      "is_sunken": false
+    },
+    {
+      "id": "63",
+      "name": "Cuerpo1",
+      "base_y": 1.5,
+      "top_y": 1.7,
+      "height": 0.2,
+      "center": [
+        -4.475,
+        1.6,
+        -10.67
+      ],
+      "expected_floor": -0.6,
+      "delta": 2.1,
+      "is_floating": true,
+      "is_sunken": false
+    },
+    {
+      "id": "65",
+      "name": "Cuerpo1",
+      "base_y": 1.5,
+      "top_y": 1.7,
+      "height": 0.2,
+      "center": [
+        4.532,
+        1.6,
+        -10.67
+      ],
+      "expected_floor": -0.6,
+      "delta": 2.1,
+      "is_floating": true,
+      "is_sunken": false
+    },
+    {
+      "id": "89",
+      "name": "Cuerpo10",
+      "base_y": 0.6219,
+      "top_y": 1.0449,
+      "height": 0.423,
+      "center": [
+        0.027,
+        0.833,
+        0.001
+      ],
+      "expected_floor": 0.0,
+      "delta": 0.6219,
+      "is_floating": true,
+      "is_sunken": false
+    },
+    {
+      "id": "91",
+      "name": "Cuerpo10",
+      "base_y": 0.0219,
+      "top_y": 0.4449,
+      "height": 0.423,
+      "center": [
+        0.027,
+        0.233,
+        -12.699
+      ],
+      "expected_floor": -0.6,
+      "delta": 0.6219,
+      "is_floating": true,
+      "is_sunken": false
+    },
+    {
+      "id": "121",
+      "name": "Cuerpo100",
+      "base_y": 0.56,
+      "top_y": 0.96,
+      "height": 0.4,
+      "center": [
+        -15.475,
+        0.76,
+        -13.387
+      ],
+      "expected_floor": -0.8,
+      "delta": 1.36,
+      "is_floating": true,
+      "is_sunken": false
+    },
+    {
+      "id": "129",
+      "name": "Cuerpo101",
+      "base_y": 0.56,
+      "top_y": 0.96,
+      "height": 0.4,
+      "center": [
+        -12.397,
+        0.76,
+        -15.725
+      ],
+      "expected_floor": -0.8,
+      "delta": 1.36,
+      "is_floating": true,
+      "is_sunken": false
+    },
+    {
+      "id": "131",
+      "name": "Cuerpo102",
+      "base_y": -0.5146,
+      "top_y": 0.0846,
+      "height": 0.5991,
+      "center": [
+        2.975,
+        -0.215,
+        -6.393
+      ],
+      "expected_floor": -0.6,
+      "delta": 0.0854,
+      "is_floating": true,
+      "is_sunken": false
+    },
+    {
+      "id": "133",
+      "name": "Cuerpo102",
+      "base_y": -0.5146,
+      "top_y": 0.0846,
+      "height": 0.5991,
+      "center": [
+        -3.525,
+        -0.215,
+        -6.393
+      ],
+      "expected_floor": -0.6,
+      "delta": 0.0854,
+      "is_floating": true,
+      "is_sunken": false
+    },
+    {
+      "id": "135",
+      "name": "Cuerpo102",
+      "base_y": -0.7146,
+      "top_y": -0.1154,
+      "height": 0.5991,
+      "center": [
+        -6.108,
+        -0.415,
+        -14.88
+      ],
+      "expected_floor": -0.8,
+      "delta": 0.0854,
+      "is_floating": true,
+      "is_sunken": false
+    },
+    {
+      "id": "137",
+      "name": "Cuerpo102",
+      "base_y": 0.56,
+      "top_y": 0.96,
+      "height": 0.4,
+      "center": [
+        -11.906,
+        0.76,
+        -15.725
+      ],
+      "expected_floor": -0.8,
+      "delta": 1.36,
+      "is_floating": true,
+      "is_sunken": false
+    },
+    {
+      "id": "145",
+      "name": "Cuerpo103",
+      "base_y": 0.56,
+      "top_y": 0.96,
+      "height": 0.4,
+      "center": [
+        -11.416,
+        0.76,
+        -15.725
+      ],
+      "expected_floor": -0.8,
+      "delta": 1.36,
+      "is_floating": true,
+      "is_sunken": false
+    }
+  ],
+  "sample_sunken": [
+    {
+      "id": "1223",
+      "name": "Cuerpo2",
+      "base_y": -0.2,
+      "top_y": 0.1,
+      "height": 0.3,
+      "center": [
+        -0.875,
+        -0.05,
+        -3.25
+      ],
+      "expected_floor": 0.0,
+      "delta": -0.2,
+      "is_floating": false,
+      "is_sunken": true
+    },
+    {
+      "id": "1225",
+      "name": "Cuerpo2",
+      "base_y": -0.2,
+      "top_y": 0.1,
+      "height": 0.3,
+      "center": [
+        0.882,
+        -0.05,
+        -3.25
+      ],
+      "expected_floor": 0.0,
+      "delta": -0.2,
+      "is_floating": false,
+      "is_sunken": true
+    },
+    {
+      "id": "1227",
+      "name": "Cuerpo2",
+      "base_y": -0.7,
+      "top_y": -0.4,
+      "height": 0.3,
+      "center": [
+        -4.475,
+        -0.55,
+        -10.67
+      ],
+      "expected_floor": -0.6,
+      "delta": -0.1,
+      "is_floating": false,
+      "is_sunken": true
+    },
+    {
+      "id": "1229",
+      "name": "Cuerpo2",
+      "base_y": -0.7,
+      "top_y": -0.4,
+      "height": 0.3,
+      "center": [
+        4.532,
+        -0.55,
+        -10.67
+      ],
+      "expected_floor": -0.6,
+      "delta": -0.1,
+      "is_floating": false,
+      "is_sunken": true
+    },
+    {
+      "id": "2045",
+      "name": "Cuerpo320",
+      "base_y": -0.8,
+      "top_y": 0.7,
+      "height": 1.5,
+      "center": [
+        -5.61,
+        -0.05,
+        -7.225
+      ],
+      "expected_floor": -0.6,
+      "delta": -0.2,
+      "is_floating": false,
+      "is_sunken": true
+    },
+    {
+      "id": "2049",
+      "name": "Cuerpo322",
+      "base_y": -0.8,
+      "top_y": 0.7,
+      "height": 1.5,
+      "center": [
+        -5.645,
+        -0.05,
+        -7.425
+      ],
+      "expected_floor": -0.6,
+      "delta": -0.2,
+      "is_floating": false,
+      "is_sunken": true
+    },
+    {
+      "id": "2051",
+      "name": "Cuerpo323",
+      "base_y": -0.8,
+      "top_y": 0.7,
+      "height": 1.5,
+      "center": [
+        -5.645,
+        -0.05,
+        -7.225
+      ],
+      "expected_floor": -0.6,
+      "delta": -0.2,
+      "is_floating": false,
+      "is_sunken": true
+    },
+    {
+      "id": "2057",
+      "name": "Cuerpo326",
+      "base_y": -0.8,
+      "top_y": 0.7,
+      "height": 1.5,
+      "center": [
+        -5.61,
+        -0.05,
+        -7.425
+      ],
+      "expected_floor": -0.6,
+      "delta": -0.2,
+      "is_floating": false,
+      "is_sunken": true
+    },
+    {
+      "id": "2059",
+      "name": "Cuerpo327",
+      "base_y": -0.8,
+      "top_y": 0.2,
+      "height": 1.0,
+      "center": [
+        -5.645,
+        -0.3,
+        -6.425
+      ],
+      "expected_floor": -0.6,
+      "delta": -0.2,
+      "is_floating": false,
+      "is_sunken": true
+    },
+    {
+      "id": "2085",
+      "name": "Cuerpo330",
+      "base_y": -0.8,
+      "top_y": 0.2,
+      "height": 1.0,
+      "center": [
+        -5.645,
+        -0.3,
+        -7.025
+      ],
+      "expected_floor": -0.6,
+      "delta": -0.2,
+      "is_floating": false,
+      "is_sunken": true
+    },
+    {
+      "id": "2089",
+      "name": "Cuerpo332",
+      "base_y": -0.8,
+      "top_y": 0.2,
+      "height": 1.0,
+      "center": [
+        -5.61,
+        -0.3,
+        -6.625
+      ],
+      "expected_floor": -0.6,
+      "delta": -0.2,
+      "is_floating": false,
+      "is_sunken": true
+    },
+    {
+      "id": "2093",
+      "name": "Cuerpo334",
+      "base_y": -0.8,
+      "top_y": 0.2,
+      "height": 1.0,
+      "center": [
+        -5.645,
+        -0.3,
+        -6.825
+      ],
+      "expected_floor": -0.6,
+      "delta": -0.2,
+      "is_floating": false,
+      "is_sunken": true
+    },
+    {
+      "id": "2097",
+      "name": "Cuerpo336",
+      "base_y": -0.8,
+      "top_y": 0.2,
+      "height": 1.0,
+      "center": [
+        -5.645,
+        -0.3,
+        -6.625
+      ],
+      "expected_floor": -0.6,
+      "delta": -0.2,
+      "is_floating": false,
+      "is_sunken": true
+    },
+    {
+      "id": "2099",
+      "name": "Cuerpo337",
+      "base_y": -0.8,
+      "top_y": 0.2,
+      "height": 1.0,
+      "center": [
+        -5.61,
+        -0.3,
+        -7.025
+      ],
+      "expected_floor": -0.6,
+      "delta": -0.2,
+      "is_floating": false,
+      "is_sunken": true
+    },
+    {
+      "id": "2101",
+      "name": "Cuerpo338",
+      "base_y": -0.8,
+      "top_y": 0.2,
+      "height": 1.0,
+      "center": [
+        -5.61,
+        -0.3,
+        -6.425
+      ],
+      "expected_floor": -0.6,
+      "delta": -0.2,
+      "is_floating": false,
+      "is_sunken": true
+    },
+    {
+      "id": "2129",
+      "name": "Cuerpo342",
+      "base_y": -0.8,
+      "top_y": 0.2,
+      "height": 1.0,
+      "center": [
+        -5.61,
+        -0.3,
+        -6.825
+      ],
+      "expected_floor": -0.6,
+      "delta": -0.2,
+      "is_floating": false,
+      "is_sunken": true
+    },
+    {
+      "id": "2131",
+      "name": "Cuerpo343",
+      "base_y": -0.8,
+      "top_y": 0.7,
+      "height": 1.5,
+      "center": [
+        -5.645,
+        -0.05,
+        -6.025
+      ],
+      "expected_floor": -0.6,
+      "delta": -0.2,
+      "is_floating": false,
+      "is_sunken": true
+    },
+    {
+      "id": "2137",
+      "name": "Cuerpo346",
+      "base_y": -0.8,
+      "top_y": 0.7,
+      "height": 1.5,
+      "center": [
+        -5.645,
+        -0.05,
+        -6.225
+      ],
+      "expected_floor": -0.6,
+      "delta": -0.2,
+      "is_floating": false,
+      "is_sunken": true
+    },
+    {
+      "id": "2139",
+      "name": "Cuerpo347",
+      "base_y": -0.8,
+      "top_y": 0.7,
+      "height": 1.5,
+      "center": [
+        -5.61,
+        -0.05,
+        -6.225
+      ],
+      "expected_floor": -0.6,
+      "delta": -0.2,
+      "is_floating": false,
+      "is_sunken": true
+    },
+    {
+      "id": "2141",
+      "name": "Cuerpo348",
+      "base_y": -0.8,
+      "top_y": 0.7,
+      "height": 1.5,
+      "center": [
+        -5.61,
+        -0.05,
+        -6.025
+      ],
+      "expected_floor": -0.6,
+      "delta": -0.2,
+      "is_floating": false,
+      "is_sunken": true
+    }
+  ]
+}

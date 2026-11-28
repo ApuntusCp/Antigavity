@@ -1,20 +1,107 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <!-- Viewport accesible sin restricciones de zoom (WCAG 2.1) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    
+    <!-- Metadatos de AplicaciÃ³n y PWA -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="GCA Phygital" />
+    <meta name="application-name" content="GCA Phygital" />
     <meta name="theme-color" content="#070907" />
-    <title>GCA — La Gran Colina Arquitectos</title>
+
+    <!-- TÃ­tulo y Posicionamiento SEO Phygital -->
+    <title>GCA â€” Placas Inteligentes QR & NFC, MenÃºs y Software para Negocios en BogotÃ¡</title>
+    <meta name="description" content="InnovaciÃ³n phygital para restaurantes y comercio en BogotÃ¡. Placas inteligentes de mesa con chip NFC y cÃ³digo QR, menÃºs digitales interactivos, pÃ¡ginas web de alto impacto y software sin comisiones." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://lagrancolinaarquitectos.com/" />
+
+    <!-- Open Graph / Redes Sociales & WhatsApp Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content="La Gran Colina Arquitectos â€” GCA Phygital" />
+    <meta property="og:url" content="https://lagrancolinaarquitectos.com/" />
+    <meta property="og:title" content="GCA â€” Placas Inteligentes QR & NFC y Software para Negocios en BogotÃ¡" />
+    <meta property="og:description" content="FabricaciÃ³n de placas de mesa con chip NFC y QR grabado en madera y acrÃ­lico, menÃºs interactivos y software para restaurantes y retail en BogotÃ¡." />
+    <meta property="og:image" content="https://lagrancolinaarquitectos.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Placa inteligente de mesa GCA con chip NFC y cÃ³digo QR para restaurantes en BogotÃ¡" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="GCA â€” Placas Inteligentes QR & NFC y Software para Negocios en BogotÃ¡" />
+    <meta name="twitter:description" content="InnovaciÃ³n phygital para restaurantes y comercio en BogotÃ¡. Placas de mesa con chip NFC y cÃ³digo QR, menÃºs digitales y software sin comisiones." />
+    <meta name="twitter:image" content="https://lagrancolinaarquitectos.com/og-image.jpg" />
+
+    <!-- Datos Estructurados JSON-LD (LocalBusiness / ProfessionalService en BogotÃ¡) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "La Gran Colina Arquitectos (GCA Phygital Studio)",
+      "alternateName": "GCA Operaciones S.A.S.",
+      "url": "https://lagrancolinaarquitectos.com/",
+      "logo": "https://lagrancolinaarquitectos.com/icon-192.png",
+      "image": "https://lagrancolinaarquitectos.com/og-image.jpg",
+      "description": "Estudio de innovaciÃ³n phygital en BogotÃ¡. FabricaciÃ³n de placas de mesa con tecnologÃ­a NFC y cÃ³digo QR, menÃºs interactivos para restaurantes, desarrollo web y software para comercio local.",
+      "telephone": "+573228399587",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "BogotÃ¡",
+        "addressRegion": "Cundinamarca",
+        "addressCountry": "CO"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 4.60971,
+        "longitude": -74.08175
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "opens": "08:00",
+          "closes": "18:00"
+        }
+      ],
+      "sameAs": [
+        "https://lagrancolinaarquitectos.com"
+      ]
+    }
+    </script>
+
+    <!-- PWA & Favicons -->
+    <link rel="manifest" href="/GCA-Admin/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/GCA-Admin/icon-192.png" />
+    <link rel="icon" type="image/svg+xml" href="/GCA-Admin/icon.svg" />
+
+    <!-- TipografÃ­as Oficiales -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="/GCA-Admin/assets/index-B-i9Nw7J.js"></script>
-    <link rel="stylesheet" crossorigin href="/GCA-Admin/assets/index-DgkCFPll.css">
+    <link rel="preload" href="/GCA-Admin/fonts/BoaConstruktor.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="/GCA-Admin/fonts/SemiCoder.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="/GCA-Admin/fonts/GrandAtlas.ttf" as="font" type="font/ttf" crossorigin>
+    <script type="module" crossorigin src="/GCA-Admin/assets/index-DZswUAyH.js"></script>
+    <link rel="modulepreload" crossorigin href="/GCA-Admin/assets/vendor-react-B2ULeO_d.js">
+    <link rel="modulepreload" crossorigin href="/GCA-Admin/assets/vendor-firebase-CzPld2iu.js">
+    <link rel="stylesheet" crossorigin href="/GCA-Admin/assets/index-D9UmSVlv.css">
     <link rel="stylesheet" href="/GCA-Admin/theme-v2.css">
   </head>
-  <body class="bg-[#070907] text-white antialiased selection:bg-[#C8FF2E] selection:text-[#0A0F06] overflow-hidden select-none">
-    <div id="root"></div>
+  <body class="bg-[#0e1015] text-slate-100 antialiased selection:bg-architectural-gold selection:text-black">
+    <div id="root"></div>
   </body>
 </html>
+
