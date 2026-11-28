@@ -45,17 +45,18 @@ export default async function HomePage() {
 
         <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-end gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--lima)]/40 bg-black/60 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[var(--lima)] backdrop-blur-md">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>La Gran Colina Arquitectos · GCA Phygital</span>
-            </div>
+            <span
+              className="gca-font-accent block text-2xl sm:text-3xl text-[var(--accent-gold)]"
+            >
+              La Gran Colina Arquitectos · GCA Phygital
+            </span>
 
-            <h1 className="gca-font-display mt-5 text-[clamp(3.2rem,10vw,8.5rem)] text-[var(--blanco)]">
+            <h1 className="gca-font-display mt-3 text-[clamp(3rem,9.5vw,8rem)] text-[var(--text-primary)]">
               ESPACIOS QUE <br />
-              <span className="text-[var(--lima)]">SE CONECTAN</span>
+              <span className="text-[var(--accent-gold)]">SE CONECTAN</span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-base sm:text-lg text-[var(--muted)]">
+            <p className="mt-6 max-w-xl text-base sm:text-lg text-[var(--text-secondary)]">
               Portafolio arquitectónico contemporáneo y tienda phygital en Colombia: placas inteligentes
               NFC/QR en madera y acrílico, menús digitales, planos, plantillas y software.
             </p>
@@ -63,14 +64,16 @@ export default async function HomePage() {
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 href="/shop"
-                className="gca-magnetic-btn gca-font-editorial inline-flex items-center gap-2 rounded-full bg-[var(--lima)] px-7 py-4 text-sm font-bold uppercase tracking-wider text-[var(--tinta)]"
+                style={{ backgroundColor: 'var(--web-cta-bg)', color: 'var(--web-cta-text)' }}
+                className="gca-magnetic-btn inline-flex items-center gap-2 rounded-full px-7 py-4 text-sm font-bold uppercase tracking-wider shadow-lg"
               >
                 <ShoppingBag className="h-4 w-4" />
                 <span>Ver tienda</span>
               </Link>
               <Link
                 href="/proyectos"
-                className="gca-font-editorial inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/50 px-7 py-4 text-sm font-bold uppercase tracking-wider text-[var(--blanco)] hover:border-[var(--oro)] hover:text-[var(--oro)]"
+                style={{ borderColor: 'var(--glass-border)', color: 'var(--text-primary)' }}
+                className="inline-flex items-center gap-2 rounded-full border bg-[var(--glass-surface)] px-7 py-4 text-sm font-bold uppercase tracking-wider hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)]"
               >
                 <Compass className="h-4 w-4" />
                 <span>Ver proyectos</span>
