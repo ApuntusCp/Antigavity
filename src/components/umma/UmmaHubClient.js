@@ -299,13 +299,16 @@ export default function UmmaHubClient({ cmsData }) {
         className="fixed top-0 left-0 z-50 h-1 transition-[width] duration-150"
       />
 
-      {/* Menú interno pegajoso */}
+      {/* Menú interno pegajoso transparente acorde al diseño */}
       <nav
         aria-label="Navegación interna de Umma Arquitecta"
-        style={{ backgroundColor: 'var(--glass-elevated)', borderColor: 'var(--glass-border)' }}
-        className="sticky top-[60px] z-30 border-b backdrop-blur-xl"
+        style={{
+          backgroundColor: 'rgba(7, 9, 8, 0.38)',
+          borderColor: 'rgba(212, 175, 55, 0.14)',
+        }}
+        className="sticky top-[56px] z-30 border-b backdrop-blur-xl"
       >
-        <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 py-2.5 sm:px-8 no-scrollbar">
+        <div className="no-scrollbar mx-auto flex max-w-7xl items-center justify-start lg:justify-center gap-1.5 overflow-x-auto px-4 py-2 sm:px-8">
           {NAV_ANCHORS.map((item) => {
             const isActive = activeNav === item.id;
             return (
@@ -315,9 +318,9 @@ export default function UmmaHubClient({ cmsData }) {
                 style={
                   isActive
                     ? { backgroundColor: 'var(--web-cta-bg)', color: 'var(--web-cta-text)' }
-                    : { color: 'var(--text-secondary)' }
+                    : { color: 'var(--text-secondary)', backgroundColor: 'transparent' }
                 }
-                className="shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors hover:text-[var(--text-primary)]"
+                className="shrink-0 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider transition-all hover:text-[var(--accent-gold)]"
               >
                 {item.label}
               </a>
@@ -327,7 +330,7 @@ export default function UmmaHubClient({ cmsData }) {
       </nav>
 
       {/* 1. HERO */}
-      <section id="hero" className="relative overflow-hidden px-5 pt-28 pb-16 sm:px-10 sm:pt-32">
+      <section id="hero" className="relative overflow-hidden px-5 pt-20 pb-16 sm:px-10 sm:pt-24">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"

@@ -183,3 +183,21 @@ body {
     transform: none !important;
   }
 }
+
+/* ── Ocultar scrollbars nativos de Chrome/Edge/Firefox en toda la tienda ── */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
