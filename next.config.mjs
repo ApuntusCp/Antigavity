@@ -104,46 +104,6 @@ const nextConfig = {
   // ── Enrutamiento GCA OS Admin ───────────────────────────────────────────────
   async rewrites() {
     return [
-      // ── GC Admin (app administrativa, build web propio) ─────────────────
-      {
-        source: '/GC-Admin',
-        destination: '/GC-Admin/index.html',
-      },
-      {
-        source: '/gc-admin',
-        destination: '/GC-Admin/index.html',
-      },
-
-      {
-        source: '/admin',
-        destination: '/GCA-Admin/index.html',
-      },
-      {
-        source: '/GCA-Admin',
-        destination: '/GCA-Admin/index.html',
-      },
-      {
-        source: '/GCA-Admin/:path*',
-        destination: '/GCA-Admin/:path*',
-      },
-      {
-        source: '/gca-admin',
-        destination: '/GCA-Admin/index.html',
-      },
-      {
-        source: '/gca-admin/:path*',
-        destination: '/GCA-Admin/:path*',
-      },
-      {
-        has: [
-          {
-            type: 'host',
-            value: 'gca-admin.grancolinos.com',
-          },
-        ],
-        source: '/:path*',
-        destination: '/GCA-Admin/:path*',
-      },
       // ── Soluciones Colina (facturación electrónica versión escritorio) ──
       {
         source: '/Soluciones-Colina',
