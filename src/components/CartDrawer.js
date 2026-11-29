@@ -23,7 +23,13 @@ export default function CartDrawer() {
       cart
         .map(
           (i) =>
-            `• ${i.quantity}x ${i.title || i.name}${i.variantName ? ` (${i.variantName})` : ''} — ${formatCOP((i.discountPrice || i.price) * i.quantity)}`
+            `• ${i.quantity}x ${i.title || i.name}${i.variantName ? ` (${i.variantName})` : ''}${
+              i.customization?.businessName
+                ? ` [Negocio: ${i.customization.businessName} | Enlace: ${i.customization.targetUrl}${
+                    i.customization.logoName ? ` | Logo: ${i.customization.logoName}` : ''
+                  }]`
+                : ''
+            } — ${formatCOP((i.discountPrice || i.price) * i.quantity)}`
         )
         .join('\n') +
       `\nSubtotal: ${formatCOP(cartTotal)}`
@@ -93,7 +99,7 @@ export default function CartDrawer() {
           ) : (
             <div className="space-y-4">
               {cart.map((item, index) => {
-                const key = item.id || item.sku || index;
+                const key = item.cartItemKey || item.id || item.sku || index;
                 const unitPrice = item.discountPrice || item.price || 0;
                 const typeLabel =
                   item.productType === 'digital'
@@ -134,10 +140,21 @@ export default function CartDrawer() {
                           {item.variantName && (
                             <p className="text-xs text-[var(--muted)]">{item.variantName}</p>
                           )}
+                          {item.customization?.businessName && (
+                            <div className="mt-1.5 space-y-0.5 rounded-lg border border-white/10 bg-black/30 px-2.5 py-1.5 text-[11px] text-[var(--muted)]">
+                              <p className="text-[var(--blanco)] font-medium truncate">
+                                Negocio: {item.customization.businessName}
+                              </p>
+                              <p className="truncate">Enlace: {item.customization.targetUrl}</p>
+                              {item.customization.logoName && (
+                                <p className="truncate text-[var(--lima)]">Logo: {item.customization.logoName}</p>
+                              )}
+                            </div>
+                          )}
                         </div>
                         <button
                           type="button"
-                          onClick={() => removeFromCart(item.id || item.sku)}
+                          onClick={() => removeFromCart(key)}
                           aria-label={`Eliminar ${item.title || item.name || 'producto'} del carrito`}
                           className="p-1 text-[var(--muted)] transition-colors hover:text-red-400"
                         >
@@ -149,7 +166,7 @@ export default function CartDrawer() {
                         <div className="inline-flex items-center rounded-full border border-white/15 bg-black/40">
                           <button
                             type="button"
-                            onClick={() => updateQuantity(item.id || item.sku, item.quantity - 1)}
+                            onClick={() => updateQuantity(key, item.quantity - 1)}
                             aria-label="Disminuir cantidad"
                             className="px-2.5 py-1 text-[var(--muted)] hover:text-[var(--lima)]"
                           >
@@ -158,7 +175,7 @@ export default function CartDrawer() {
                           <span className="w-7 text-center text-xs font-bold">{item.quantity}</span>
                           <button
                             type="button"
-                            onClick={() => updateQuantity(item.id || item.sku, item.quantity + 1)}
+                            onClick={() => updateQuantity(key, item.quantity + 1)}
                             aria-label="Aumentar cantidad"
                             className="px-2.5 py-1 text-[var(--muted)] hover:text-[var(--lima)]"
                           >

@@ -31,14 +31,23 @@ export function CartProvider({ children }) {
     }
   }, [cart, isLoaded]);
 
+  const getItemKey = (item) => {
+    if (item.cartItemKey) return item.cartItemKey;
+    const customSig = item.customization
+      ? `::${item.customization.businessName || ''}::${item.customization.targetUrl || ''}::${item.customization.logoName || ''}`
+      : '';
+    return `${item.id || item.sku}${item.variantName ? `::${item.variantName}` : ''}${customSig}`;
+  };
+
   const addToCart = (product, quantity = 1) => {
     // ── Toast FUERA del state updater ───────────────────────────────────────
     // En React 18 Strict Mode los updaters se ejecutan 2 veces (para detectar
     // side effects). Poner toast aquí previene notificaciones duplicadas.
+    const incomingKey = getItemKey(product);
     let isUpdate = false;
     setCart((prevCart) => {
       const existingProductIndex = prevCart.findIndex(
-        (item) => item.id === product.id || item.sku === product.sku
+        (item) => getItemKey(item) === incomingKey
       );
 
       if (existingProductIndex >= 0) {
@@ -50,7 +59,7 @@ export function CartProvider({ children }) {
         };
         return newCart;
       } else {
-        return [...prevCart, { ...product, quantity }];
+        return [...prevCart, { ...product, cartItemKey: incomingKey, quantity }];
       }
     });
     // Mostrar toast después del setState, no dentro
@@ -59,14 +68,20 @@ export function CartProvider({ children }) {
   };
 
   const removeFromCart = (idOrSku) => {
-    setCart((prevCart) => prevCart.filter((item) => item.id !== idOrSku && item.sku !== idOrSku));
+    setCart((prevCart) =>
+      prevCart.filter(
+        (item) => item.cartItemKey !== idOrSku && item.id !== idOrSku && item.sku !== idOrSku
+      )
+    );
   };
 
   const updateQuantity = (idOrSku, newQuantity) => {
     if (newQuantity < 1) return;
     setCart((prevCart) =>
       prevCart.map((item) =>
-        (item.id === idOrSku || item.sku === idOrSku) ? { ...item, quantity: newQuantity } : item
+        (item.cartItemKey === idOrSku || item.id === idOrSku || item.sku === idOrSku)
+          ? { ...item, quantity: newQuantity }
+          : item
       )
     );
   };

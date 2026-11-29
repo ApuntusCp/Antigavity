@@ -204,6 +204,14 @@ export default function CheckoutPage() {
         items: cart.map(item => ({
           sku: item.sku,
           name: item.name || item.title,
+          variantName: item.variantName || null,
+          customization: item.customization
+            ? {
+                businessName: item.customization.businessName || '',
+                targetUrl: item.customization.targetUrl || '',
+                logoName: item.customization.logoName || '',
+              }
+            : null,
           price: item.price,
           quantity: item.quantity,
           productType: item.productType || 'physical',
@@ -388,8 +396,8 @@ export default function CheckoutPage() {
               <h2 className="font-tussilago text-2xl mb-6">Resumen del Pedido</h2>
               
               <div className="space-y-4 mb-6">
-                {cart.map(item => (
-                  <div key={item.sku} className="flex items-center gap-4">
+                {cart.map((item, idx) => (
+                  <div key={item.cartItemKey || `${item.sku}-${idx}`} className="flex items-start gap-4">
                     <div className="w-16 h-16 bg-gray-100 dark:bg-gray-800 relative rounded-sm overflow-hidden border border-white/5 shrink-0">
                       {item.images?.[0] && (
                         <Image src={item.images[0]} alt={item.title || item.name} fill className="object-cover" />
@@ -398,8 +406,20 @@ export default function CheckoutPage() {
                         {item.quantity}
                       </div>
                     </div>
-                    <div className="flex-1">
+                    <div className="flex-1 min-w-0">
                       <h4 className="text-sm font-medium line-clamp-1">{item.title || item.name}</h4>
+                      {item.variantName && (
+                        <p className="text-[11px] text-gray-400 truncate">{item.variantName}</p>
+                      )}
+                      {item.customization?.businessName && (
+                        <div className="mt-1 text-[11px] text-gray-400 space-y-0.5 border-l-2 border-brand-gold/50 pl-2">
+                          <p className="truncate">Negocio: {item.customization.businessName}</p>
+                          <p className="truncate">Enlace: {item.customization.targetUrl}</p>
+                          {item.customization.logoName && (
+                            <p className="truncate">Logo: {item.customization.logoName}</p>
+                          )}
+                        </div>
+                      )}
                       <p className="text-xs text-gray-500 mt-1 uppercase tracking-widest font-mono">
                         {new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(item.price)}
                       </p>

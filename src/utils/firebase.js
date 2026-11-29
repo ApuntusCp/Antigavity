@@ -45,7 +45,8 @@ export const FALLBACK_PRODUCTS = [
     ],
     delivery: {
       mode: 'shipping',
-      eta: '1–4 días hábiles en Colombia',
+      productionTime: '{{POR_CONFIRMAR}}',
+      eta: 'En el transcurso de 5 días hábiles colombianos',
       cities: 'Bogotá, Medellín, Cali, Barranquilla y envíos nacionales',
     },
     description: 'Placa de mesa en madera teca inmunizada o acrílico negro mate con chip NFC NTAG215 programado y código QR grabado en láser de alta precisión.',
@@ -105,7 +106,8 @@ export const FALLBACK_PRODUCTS = [
     ],
     delivery: {
       mode: 'hybrid',
-      eta: 'Acceso digital inmediato + envío placas en 2–4 días hábiles',
+      productionTime: '{{POR_CONFIRMAR}}',
+      eta: 'Acceso digital inmediato + envío placas en el transcurso de 5 días hábiles colombianos',
       format: 'Hardware NFC/QR + Licencia Web',
     },
     description: 'Solución integral para restaurantes, cafés y hoteles: 10 placas inteligentes de mesa personalizadas, menú digital interactivo y landing page.',
@@ -164,7 +166,8 @@ export const FALLBACK_PRODUCTS = [
     ],
     delivery: {
       mode: 'shipping',
-      eta: '1–4 días hábiles en Colombia',
+      productionTime: '{{POR_CONFIRMAR}}',
+      eta: 'En el transcurso de 5 días hábiles colombianos',
       cities: 'Cobertura nacional asegurada',
     },
     description: 'Pieza de recepción y escritorio en acrílico negro mate de 8mm con incrustación metálica dorada, chip NFC y QR de alto contraste.',
@@ -278,7 +281,7 @@ export const fetchProducts = cache(async () => {
         variants: Array.isArray(data.variants) ? data.variants : [],
         delivery: data.delivery || (inferredType === 'digital'
           ? { mode: 'instant_download', format: 'Descarga digital protegida', license: 'Uso comercial 1 proyecto' }
-          : { mode: 'shipping', eta: '1–4 días hábiles en Colombia' }),
+          : { mode: 'shipping', productionTime: '{{POR_CONFIRMAR}}', eta: 'En el transcurso de 5 días hábiles colombianos' }),
         nfcDemo: Boolean(data.nfcDemo || (data.name || '').toLowerCase().includes('nfc') || (data.name || '').toLowerCase().includes('placa')),
         catalogRef: data.catalogRef || null,
         description: data.description || 'Pieza diseñada por La Gran Colina Arquitectos — GCA Phygital.',
