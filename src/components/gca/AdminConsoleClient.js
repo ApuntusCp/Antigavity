@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { auth } from '@/utils/firebase';
 import {
   Sparkles,
   Box,
@@ -12,6 +13,9 @@ import {
   Layers,
   Cpu,
   Save,
+  RotateCcw,
+  AlertTriangle,
+  CloudUpload,
 } from 'lucide-react';
 
 const formatCOP = (val) =>
@@ -26,6 +30,9 @@ export default function AdminConsoleClient({ initialProducts = [], initialModule
   const [products, setProducts] = useState(initialProducts);
   const [heroSku, setHeroSku] = useState(initialProducts[0]?.sku || 'placa-nfc-teca');
   const [statusMsg, setStatusMsg] = useState('');
+  const [localDiffCount, setLocalDiffCount] = useState(0);
+  const [backups, setBackups] = useState([]);
+  const [syncing, setSyncing] = useState(false);
 
   // Formulario rápido de nuevo producto Phygital
   const [newItem, setNewItem] = useState({
@@ -46,6 +53,7 @@ export default function AdminConsoleClient({ initialProducts = [], initialModule
         if (savedCustom) {
           const parsed = JSON.parse(savedCustom);
           if (Array.isArray(parsed) && parsed.length > 0) {
+            setLocalDiffCount(parsed.length);
             setProducts((prev) => {
               const skus = new Set(prev.map((p) => p.sku));
               const merged = [...prev];
@@ -100,10 +108,77 @@ export default function AdminConsoleClient({ initialProducts = [], initialModule
     setProducts(updated);
     try {
       const existing = JSON.parse(localStorage.getItem('gca_admin_custom_products') || '[]');
-      localStorage.setItem('gca_admin_custom_products', JSON.stringify([created, ...existing]));
+      const next = [created, ...existing];
+      localStorage.setItem('gca_admin_custom_products', JSON.stringify(next));
+      setLocalDiffCount(next.length);
     } catch {}
     setNewItem({ name: '', sku: '', productType: 'physical', price: 95000, stock: 20, category: 'HARDWARE PHYGITAL' });
-    setStatusMsg(`Pieza "${created.name}" agregada al inventario.`);
+    setStatusMsg(`Pieza "${created.name}" agregada al inventario local.`);
+  };
+
+  const getAuthHeaders = async () => {
+    const token = auth?.currentUser ? await auth.currentUser.getIdToken() : '';
+    return {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    };
+  };
+
+  const handlePublishToCloud = async () => {
+    setSyncing(true);
+    try {
+      const headers = await getAuthHeaders();
+      const res = await fetch('/api/admin/save', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ products }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setStatusMsg(data.error || 'No se pudo publicar en la nube. Verifica tu sesión de administrador.');
+        return;
+      }
+      localStorage.removeItem('gca_admin_custom_products');
+      setLocalDiffCount(0);
+      setStatusMsg(data.message || 'Publicado en la nube con respaldo.');
+    } catch (err) {
+      setStatusMsg(err.message || 'Error de red al publicar.');
+    } finally {
+      setSyncing(false);
+    }
+  };
+
+  const handleLoadBackups = async () => {
+    try {
+      const headers = await getAuthHeaders();
+      const res = await fetch('/api/admin/save', { headers });
+      const data = await res.json();
+      if (res.ok && data.ok) {
+        setBackups(data.backups || []);
+      } else {
+        setStatusMsg(data.error || 'Inicia sesión como administrador para ver respaldos.');
+      }
+    } catch (err) {
+      setStatusMsg(err.message || 'Error consultando respaldos.');
+    }
+  };
+
+  const handleRestoreBackup = async (backupId) => {
+    setSyncing(true);
+    try {
+      const headers = await getAuthHeaders();
+      const res = await fetch('/api/admin/save', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ action: 'restore', backupId }),
+      });
+      const data = await res.json();
+      setStatusMsg(data.message || data.error || 'Operación finalizada.');
+    } catch (err) {
+      setStatusMsg(err.message || 'Error restaurando respaldo.');
+    } finally {
+      setSyncing(false);
+    }
   };
 
   return (
@@ -141,6 +216,26 @@ export default function AdminConsoleClient({ initialProducts = [], initialModule
             </Link>
           </div>
         </header>
+
+        {localDiffCount > 0 && (
+          <div className="flex flex-col gap-3 rounded-2xl border border-[var(--oro)]/60 bg-[var(--oro)]/10 px-5 py-4 text-sm text-[var(--blanco)] sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-2.5">
+              <AlertTriangle className="h-5 w-5 shrink-0 text-[var(--oro)]" />
+              <span>
+                Tienes <strong>{localDiffCount}</strong> cambio(s) locales sin sincronizar con la nube. Publica para guardar un respaldo versionado antes de sobrescribir.
+              </span>
+            </div>
+            <button
+              type="button"
+              disabled={syncing}
+              onClick={handlePublishToCloud}
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-[var(--oro)] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[var(--tinta)] disabled:opacity-50"
+            >
+              <CloudUpload className="h-4 w-4" />
+              <span>{syncing ? 'Publicando...' : 'Publicar en la nube'}</span>
+            </button>
+          </div>
+        )}
 
         {statusMsg && (
           <div role="status" className="flex items-center gap-2 rounded-2xl border border-[var(--lima)]/50 bg-[var(--lima)]/10 px-5 py-3 text-sm font-medium text-[var(--lima)]">
@@ -316,25 +411,66 @@ export default function AdminConsoleClient({ initialProducts = [], initialModule
           </form>
         )}
 
-        {/* MÓDULO RESUMEN */}
+        {/* MÓDULO RESUMEN Y RESPALDOS */}
         {activeTab === 'resumen' && (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            <div className="rounded-3xl border border-white/15 bg-[var(--bg-2)] p-6">
-              <ShoppingBag className="h-6 w-6 text-[var(--lima)]" />
-              <h3 className="gca-font-display mt-3 text-2xl">PASARELA BOLD</h3>
-              <p className="mt-1 text-sm text-[var(--muted)]">Activa en `/checkout` con firma SHA-256 y webhook HMAC en COP.</p>
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+              <div className="rounded-3xl border border-white/15 bg-[var(--bg-2)] p-6">
+                <ShoppingBag className="h-6 w-6 text-[var(--lima)]" />
+                <h3 className="gca-font-display mt-3 text-2xl">PASARELA BOLD</h3>
+                <p className="mt-1 text-sm text-[var(--muted)]">Activa en `/checkout` con firma SHA-256 y webhook HMAC en COP.</p>
+              </div>
+              <div className="rounded-3xl border border-white/15 bg-[var(--bg-2)] p-6">
+                <Plus className="h-6 w-6 text-[var(--oro)]" />
+                <h3 className="gca-font-display mt-3 text-2xl">FIREBASE GCA</h3>
+                <p className="mt-1 text-sm text-[var(--muted)]">
+                  Sincronización protegida con verificación de administrador en servidor.
+                </p>
+              </div>
+              <div className="rounded-3xl border border-white/15 bg-[var(--bg-2)] p-6">
+                <Box className="h-6 w-6 text-[var(--lima)]" />
+                <h3 className="gca-font-display mt-3 text-2xl">HÉROE 3D ACTIVO</h3>
+                <p className="mt-1 text-sm text-[var(--muted)]">Pieza actual en portada: <strong className="text-[var(--blanco)]">{heroSku}</strong></p>
+              </div>
             </div>
-            <div className="rounded-3xl border border-white/15 bg-[var(--bg-2)] p-6">
-              <Plus className="h-6 w-6 text-[var(--oro)]" />
-              <h3 className="gca-font-display mt-3 text-2xl">FIREBASE GCA</h3>
-              <p className="mt-1 text-sm text-[var(--muted)]">
-                Configura tus variables `NEXT_PUBLIC_FIREBASE_*` en Vercel para sincronizar órdenes y productos en la nube.
-              </p>
-            </div>
-            <div className="rounded-3xl border border-white/15 bg-[var(--bg-2)] p-6">
-              <Box className="h-6 w-6 text-[var(--lima)]" />
-              <h3 className="gca-font-display mt-3 text-2xl">HÉROE 3D ACTIVO</h3>
-              <p className="mt-1 text-sm text-[var(--muted)]">Pieza actual en portada: <strong className="text-[var(--blanco)]">{heroSku}</strong></p>
+
+            <div className="rounded-3xl border border-white/15 bg-[var(--bg-2)] p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 className="gca-font-display text-2xl text-[var(--blanco)]">RESPALDOS VERSIONADOS</h3>
+                  <p className="text-xs text-[var(--muted)]">Cada publicación guarda una copia con fecha y usuario para restaurar si lo necesitas.</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleLoadBackups}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[var(--blanco)] hover:border-[var(--lima)]"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span>Cargar historial</span>
+                </button>
+              </div>
+
+              {backups.length > 0 && (
+                <div className="space-y-2">
+                  {backups.map((b) => (
+                    <div key={b.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-black/40 px-4 py-3 text-xs">
+                      <div>
+                        <p className="font-bold text-[var(--blanco)]">{b.savedAt || b.id}</p>
+                        <p className="text-[var(--muted)]">Usuario: {b.savedBy} · Módulos: {(b.targets || []).join(', ')}</p>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={syncing}
+                        onClick={() => handleRestoreBackup(b.id)}
+                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[var(--lima)] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[var(--tinta)] disabled:opacity-50"
+                      >
+                        <RotateCcw className="h-3.5 w-3.5" />
+                        <span>Restaurar</span>
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         )}

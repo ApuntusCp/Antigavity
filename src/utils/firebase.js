@@ -408,6 +408,10 @@ export const fetchCMSPage = cache(async (pageId = 'home') => {
     const snap = await withTimeout(getDoc(doc(db, 'cms_pages', `${pageId}_production`)), 400);
     if (snap && snap.exists()) {
       const data = snap.data();
+      // Nunca servir borradores en la web pública
+      if (data.status === 'draft') {
+        return null;
+      }
       const result = {
         blocks: Array.isArray(data.blocks) ? data.blocks : [],
         publishedAt: data.publishedAt || null,

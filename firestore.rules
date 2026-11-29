@@ -1,0 +1,67 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.admin == true;
+    }
+
+    // Catálogo público de productos
+    match /products/{sku} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Páginas CMS: solo lectura pública de documentos publicados (*_production)
+    match /cms_pages/{docId} {
+      allow read: if docId.matches('.*_production$') && resource.data.status != 'draft';
+      allow write: if isAdmin();
+    }
+
+    // Respaldos versionados: solo administradores
+    match /cms_backups/{backupId} {
+      allow read, write: if isAdmin();
+    }
+
+    // Blog público
+    match /blog_posts/{postId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Configuración pública mínima (mantenimiento y contacto)
+    match /settings/{docId} {
+      allow read: if docId in ['maintenance_config', 'contact_info'];
+      allow write: if isAdmin();
+    }
+
+    // Órdenes: prohibido listar todas; lectura puntual por ID o dueño/admin
+    match /orders/{orderId} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if request.resource.data.total is number && request.resource.data.total >= 0;
+      allow update, delete: if isAdmin();
+    }
+
+    // Datos personales de clientes, licencias y PQRs: nunca públicos
+    match /clients/{uid} {
+      allow read, write: if isAdmin() || (isSignedIn() && request.auth.uid == uid);
+    }
+
+    match /umma_licenses/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /pqrs/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    // Denegar todo lo demás por defecto
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
