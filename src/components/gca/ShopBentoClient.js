@@ -64,7 +64,7 @@ export default function ShopBentoClient({ products = [] }) {
                     ? { backgroundColor: 'var(--accent-gold)', color: 'var(--text-on-accent)' }
                     : { borderColor: 'var(--glass-border)', color: 'var(--text-primary)' }
                 }
-                className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors ${
+                className={`rounded-none px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors ${
                   active ? '' : 'border bg-[var(--bg-base)] hover:border-[var(--accent-gold)]'
                 }`}
               >
@@ -82,7 +82,7 @@ export default function ShopBentoClient({ products = [] }) {
               value={category}
               onChange={(e) => applyWithViewTransition(() => setCategory(e.target.value))}
               style={{ borderColor: 'var(--glass-border)', backgroundColor: 'var(--bg-base)', color: 'var(--text-primary)' }}
-              className="rounded-full border px-3.5 py-1.5 text-xs"
+              className="rounded-none border px-3.5 py-1.5 text-xs"
             >
               {categories.map((cat) => (
                 <option key={cat} value={cat}>{cat}</option>
@@ -95,7 +95,7 @@ export default function ShopBentoClient({ products = [] }) {
             value={sortBy}
             onChange={(e) => applyWithViewTransition(() => setSortBy(e.target.value))}
             style={{ borderColor: 'var(--glass-border)', backgroundColor: 'var(--bg-base)', color: 'var(--text-primary)' }}
-            className="rounded-full border px-3.5 py-1.5 text-xs font-medium uppercase tracking-wider"
+            className="rounded-none border px-3.5 py-1.5 text-xs font-medium uppercase tracking-wider"
           >
             <option value="newest">Novedades</option>
             <option value="price_asc">Menor precio</option>

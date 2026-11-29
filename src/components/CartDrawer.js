@@ -70,7 +70,7 @@ export default function CartDrawer() {
             type="button"
             onClick={() => setIsCartOpen(false)}
             aria-label="Cerrar carrito"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-white/15 p-2 text-[var(--blanco)] transition-colors hover:border-[var(--lima)] hover:text-[var(--lima)]"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-none border border-white/15 p-2 text-[var(--blanco)] transition-colors hover:border-[var(--lima)] hover:text-[var(--lima)]"
           >
             <X size={18} />
           </button>

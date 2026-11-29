@@ -94,7 +94,7 @@ export default function PhygitalProductCard({ product, featured = false }) {
           <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
             <span
               style={{ backgroundColor: 'var(--accent-gold)', color: 'var(--text-on-accent)' }}
-              className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider"
+              className="inline-flex items-center gap-1 rounded-none px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider"
             >
               {universe === 'Físico' && <Layers className="h-3 w-3" />}
               {universe === 'Digital' && <Cpu className="h-3 w-3" />}
@@ -103,7 +103,7 @@ export default function PhygitalProductCard({ product, featured = false }) {
             </span>
             <span
               style={{ backgroundColor: 'var(--bg-base)', color: 'var(--text-secondary)' }}
-              className="rounded-full px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider opacity-90"
+              className="rounded-none px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider opacity-90"
             >
               {product.category}
             </span>
@@ -143,7 +143,7 @@ export default function PhygitalProductCard({ product, featured = false }) {
             onClick={() => addToCart(product, 1)}
             aria-label={`Añadir ${product.name || product.title} al carrito`}
             style={{ borderColor: 'var(--glass-border)', color: 'var(--text-primary)' }}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-none border hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)]"
           >
             <ShoppingBag className="h-4 w-4" />
           </button>

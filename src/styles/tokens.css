@@ -45,9 +45,9 @@
   --font-accent: var(--font-federant), Georgia, serif;
   --font-mono: var(--font-jetbrains-mono), Consolas, monospace;
 
-  /* Geometría & Curvas */
-  --radius-card: 13px;
-  --radius-pill: 9999px;
+  /* Geometría & Curvas (Brutalista recto) */
+  --radius-card: 0px;
+  --radius-pill: 0px;
   --ease-atelier: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 180ms;
   --dur-med: 320ms;

@@ -47,7 +47,7 @@ export default function ThemeToggle() {
         borderColor: 'var(--glass-border)',
         color: 'var(--text-primary)',
       }}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors hover:border-[var(--accent-gold)]"
+      className="inline-flex h-10 w-10 items-center justify-center rounded-none border-2 transition-colors hover:border-[var(--accent-gold)]"
     >
       {theme === 'dark' ? (
         <Sun className="h-4 w-4 text-[var(--accent-gold)]" />
