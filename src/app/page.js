@@ -61,20 +61,20 @@ export default async function HomePage() {
 
             <div className="mt-7 flex flex-wrap gap-3.5">
               <Link
-                href="/shop"
+                href="/negocios"
                 style={{ backgroundColor: 'var(--web-cta-bg)', color: 'var(--web-cta-text)' }}
                 className="gca-magnetic-btn inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg"
               >
-                <ShoppingBag className="h-4 w-4" />
-                <span>Ver tienda</span>
+                <Sparkles className="h-4 w-4" />
+                <span>Soluciones para tu negocio</span>
               </Link>
               <Link
-                href="/proyectos"
+                href="/shop"
                 style={{ borderColor: 'var(--glass-border)', color: 'var(--text-primary)' }}
                 className="inline-flex items-center gap-2 rounded-full border bg-[var(--glass-surface)] px-6 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)]"
               >
-                <Compass className="h-4 w-4" />
-                <span>Ver proyectos</span>
+                <ShoppingBag className="h-4 w-4" />
+                <span>Ver tienda</span>
               </Link>
             </div>
           </div>
@@ -98,6 +98,32 @@ export default async function HomePage() {
           <span className="mx-6">● PRECIOS EN COP · ENVÍOS A TODA COLOMBIA</span>
         </div>
       </div>
+
+      {/* 2B. BLOQUE DESTACADO PARA NEGOCIOS DE BARRIO Y EMPRESARIOS */}
+      <section className="mx-auto max-w-7xl px-5 pt-14 sm:px-10">
+        <div className="flex flex-col justify-between gap-6 rounded-3xl border border-[var(--lima)]/40 bg-[var(--bg-2)] p-7 sm:p-10 lg:flex-row lg:items-center">
+          <div className="max-w-2xl space-y-2.5">
+            <span className="text-xs font-bold uppercase tracking-[0.22em] text-[var(--lima)]">
+              Para tiendas, restaurantes y negocios en Bogotá
+            </span>
+            <h2 className="gca-font-display text-3xl sm:text-5xl text-[var(--text-primary)]">
+              QUE TUS CLIENTES TE ENCUENTREN, VEAN TU CARTA Y TE PAGUEN DESDE EL CELULAR
+            </h2>
+            <p className="text-sm sm:text-base text-[var(--text-secondary)]">
+              Vitrina QR, menú o catálogo digital, perfil en Google y caja con facturación electrónica (Soluciones Colina). Todo claro y sin enredos.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <Link
+              href="/negocios"
+              className="gca-magnetic-btn inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--lima)] px-6 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--tinta)] hover:bg-[var(--oro)]"
+            >
+              <span>Ver paquetes para negocios</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* 3. TIENDA EDITORIAL EN HOME */}
       <section className="mx-auto max-w-7xl px-5 py-14 sm:px-10">

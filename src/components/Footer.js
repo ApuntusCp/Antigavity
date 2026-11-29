@@ -57,6 +57,7 @@ export default function Footer() {
                 Explorar
               </h3>
               <ul className="space-y-2.5 text-[var(--text-secondary)]">
+                <li><Link href="/negocios" className="hover:text-[var(--text-primary)]">Para Negocios</Link></li>
                 <li><Link href="/Umma_Arquitecta/" className="hover:text-[var(--text-primary)]">Umma Arquitecta</Link></li>
                 <li><Link href="/proyectos" className="hover:text-[var(--text-primary)]">Proyectos</Link></li>
                 <li><Link href="/shop" className="hover:text-[var(--text-primary)]">Tienda Phygital</Link></li>
