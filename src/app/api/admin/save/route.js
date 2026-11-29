@@ -5,7 +5,7 @@ import { checkRateLimit, getClientIp } from '@/utils/rate-limit';
 
 async function requireAdmin(request) {
   const ip = getClientIp(request);
-  const rl = checkRateLimit(`admin_save:${ip}`, { limit: 20, windowMs: 60_000 });
+  const rl = checkRateLimit(`admin_save:${ip}`, { limit: 30, windowMs: 60_000 });
   if (!rl.allowed) {
     return {
       error: NextResponse.json(
@@ -36,64 +36,115 @@ async function requireAdmin(request) {
   return { auth };
 }
 
-async function applyPublishPayload({ ummaExtension, globalConfig, negociosConfig, products, nowIso }) {
+async function applyPublishPayload({
+  homeConfig,
+  negociosConfig,
+  ummaExtension,
+  globalConfig,
+  contactInfo,
+  maintenanceConfig,
+  products,
+  deleteSku,
+  publishMode = 'published',
+  nowIso,
+}) {
   const targets = [];
+  const docSuffix = publishMode === 'draft' ? 'draft' : 'production';
+  const status = publishMode === 'draft' ? 'draft' : 'published';
 
-  if (negociosConfig && typeof negociosConfig === 'object') {
-    await adminDb.collection('cms_pages').doc('negocios_production').set(
+  if (homeConfig && typeof homeConfig === 'object') {
+    await adminDb.collection('cms_pages').doc(`home_${docSuffix}`).set(
       {
-        blocks: [{ type: 'negocios_landing', content: negociosConfig }],
-        status: 'published',
+        blocks: [{ type: 'home_hero', content: homeConfig }],
+        status,
         publishedAt: nowIso,
         version: '1.0',
       },
       { merge: true }
     );
-    targets.push('negocios_production');
+    targets.push(`home_${docSuffix}`);
+  }
+
+  if (negociosConfig && typeof negociosConfig === 'object') {
+    await adminDb.collection('cms_pages').doc(`negocios_${docSuffix}`).set(
+      {
+        blocks: [{ type: 'negocios_landing', content: negociosConfig }],
+        status,
+        publishedAt: nowIso,
+        version: '1.0',
+      },
+      { merge: true }
+    );
+    targets.push(`negocios_${docSuffix}`);
   }
 
   if (ummaExtension && typeof ummaExtension === 'object') {
-    await adminDb.collection('cms_pages').doc('umma_arquitecta_production').set(
+    await adminDb.collection('cms_pages').doc(`umma_arquitecta_${docSuffix}`).set(
       {
         blocks: [{ type: 'umma_hub', content: ummaExtension }],
-        status: 'published',
+        status,
         publishedAt: nowIso,
         version: ummaExtension.versionBlender || '1.0.0',
       },
       { merge: true }
     );
-    targets.push('umma_arquitecta_production');
+    targets.push(`umma_arquitecta_${docSuffix}`);
   }
 
   if (globalConfig && typeof globalConfig === 'object') {
-    await adminDb.collection('cms_pages').doc('global_production').set(
+    await adminDb.collection('cms_pages').doc(`global_${docSuffix}`).set(
       {
         blocks: [
           { type: 'header_config', content: globalConfig.header || {} },
           { type: 'footer_config', content: globalConfig.footer || {} },
           { type: 'theme_config', content: globalConfig.theme || {} },
         ],
-        status: 'published',
+        status,
         publishedAt: nowIso,
         version: '2.0',
       },
       { merge: true }
     );
-    targets.push('global_production');
+    targets.push(`global_${docSuffix}`);
   }
 
-  if (Array.isArray(products)) {
-    for (const prod of products.slice(0, 50)) {
-      if (!prod?.sku) continue;
-      await adminDb.collection('products').doc(String(prod.sku)).set(
+  if (publishMode !== 'draft') {
+    if (contactInfo && typeof contactInfo === 'object') {
+      await adminDb.collection('settings').doc('contact_info').set(
         {
-          ...prod,
+          email: contactInfo.email || 'GCA@lagrancolinaarquitectos.com',
+          phone: contactInfo.phone || '+57 302 769 7935',
+          address: contactInfo.address || 'Bogotá D.C., Colombia',
           updatedAt: nowIso,
         },
         { merge: true }
       );
+      targets.push('settings/contact_info');
     }
-    targets.push(`products(${Math.min(products.length, 50)})`);
+
+    if (maintenanceConfig && typeof maintenanceConfig === 'object') {
+      await adminDb.collection('settings').doc('maintenance_config').set(maintenanceConfig, { merge: true });
+      targets.push('settings/maintenance_config');
+    }
+
+    if (Array.isArray(products)) {
+      for (const prod of products.slice(0, 50)) {
+        if (!prod?.sku) continue;
+        await adminDb.collection('products').doc(String(prod.sku)).set(
+          {
+            ...prod,
+            updatedAt: nowIso,
+          },
+          { merge: true }
+        );
+      }
+      targets.push(`products(${Math.min(products.length, 50)})`);
+    }
+
+    if (deleteSku && typeof deleteSku === 'string') {
+      await adminDb.collection('products').doc(String(deleteSku)).delete();
+      targets.push(`deleted:${deleteSku}`);
+    }
   }
 
   return targets;
@@ -103,14 +154,17 @@ export async function GET(request) {
   const gate = await requireAdmin(request);
   if (gate.error) return gate.error;
 
+  const { searchParams } = new URL(request.url);
+  const full = searchParams.get('full') === '1';
+
   try {
-    const snap = await adminDb
+    const backupsSnap = await adminDb
       .collection('cms_backups')
       .orderBy('savedAt', 'desc')
-      .limit(10)
+      .limit(12)
       .get();
 
-    const backups = snap.docs.map((doc) => {
+    const backups = backupsSnap.docs.map((doc) => {
       const data = doc.data();
       return {
         id: doc.id,
@@ -120,10 +174,42 @@ export async function GET(request) {
       };
     });
 
-    return NextResponse.json({ ok: true, backups });
+    if (!full) {
+      return NextResponse.json({ ok: true, backups });
+    }
+
+    const [homeSnap, negociosSnap, ummaSnap, contactSnap, maintSnap, productsSnap] = await Promise.all([
+      adminDb.collection('cms_pages').doc('home_production').get(),
+      adminDb.collection('cms_pages').doc('negocios_production').get(),
+      adminDb.collection('cms_pages').doc('umma_arquitecta_production').get(),
+      adminDb.collection('settings').doc('contact_info').get(),
+      adminDb.collection('settings').doc('maintenance_config').get(),
+      adminDb.collection('products').get(),
+    ]);
+
+    const extractBlock = (snap, type) => {
+      if (!snap.exists) return null;
+      const blocks = snap.data()?.blocks || [];
+      return blocks.find((b) => b.type === type)?.content || null;
+    };
+
+    const products = productsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+
+    return NextResponse.json({
+      ok: true,
+      backups,
+      state: {
+        homeConfig: extractBlock(homeSnap, 'home_hero'),
+        negociosConfig: extractBlock(negociosSnap, 'negocios_landing'),
+        ummaExtension: extractBlock(ummaSnap, 'umma_hub'),
+        contactInfo: contactSnap.exists ? contactSnap.data() : null,
+        maintenanceConfig: maintSnap.exists ? maintSnap.data() : null,
+        products,
+      },
+    });
   } catch (err) {
     return NextResponse.json(
-      { ok: false, error: err?.message || 'No se pudieron consultar los respaldos.' },
+      { ok: false, error: err?.message || 'Error consultando el estado del CMS.' },
       { status: 500 }
     );
   }
@@ -138,7 +224,7 @@ export async function POST(request) {
     const rawText = await request.text();
     if (Buffer.byteLength(rawText, 'utf8') > 2 * 1024 * 1024) {
       return NextResponse.json(
-        { ok: false, error: 'El paquete excede el límite de 2 MB. Optimiza tus imágenes o GIFs antes de publicar.' },
+        { ok: false, error: 'El paquete excede el límite de 2 MB. Sube multimedia vía Firebase Storage.' },
         { status: 413 }
       );
     }
@@ -157,7 +243,7 @@ export async function POST(request) {
         return NextResponse.json({ ok: false, error: 'Respaldo no encontrado.' }, { status: 404 });
       }
       const snapshot = backupSnap.data()?.snapshot || {};
-      const targets = await applyPublishPayload({ ...snapshot, nowIso });
+      const targets = await applyPublishPayload({ ...snapshot, publishMode: 'published', nowIso });
 
       return NextResponse.json({
         ok: true,
@@ -168,24 +254,43 @@ export async function POST(request) {
       });
     }
 
-    const { ummaExtension, globalConfig, negociosConfig, products } = body || {};
-    const targets = await applyPublishPayload({
+    const {
+      homeConfig,
+      negociosConfig,
       ummaExtension,
       globalConfig,
-      negociosConfig,
+      contactInfo,
+      maintenanceConfig,
       products,
+      deleteSku,
+      publishMode = 'published',
+    } = body || {};
+
+    const targets = await applyPublishPayload({
+      homeConfig,
+      negociosConfig,
+      ummaExtension,
+      globalConfig,
+      contactInfo,
+      maintenanceConfig,
+      products,
+      deleteSku,
+      publishMode,
       nowIso,
     });
 
-    if (targets.length > 0) {
+    if (targets.length > 0 && publishMode !== 'draft') {
       await adminDb.collection('cms_backups').add({
         savedAt: nowIso,
         savedBy,
         targets,
         snapshot: {
+          homeConfig: homeConfig || null,
+          negociosConfig: negociosConfig || null,
           ummaExtension: ummaExtension || null,
           globalConfig: globalConfig || null,
-          negociosConfig: negociosConfig || null,
+          contactInfo: contactInfo || null,
+          maintenanceConfig: maintenanceConfig || null,
           products: Array.isArray(products) ? products.slice(0, 50) : null,
         },
       });
@@ -195,7 +300,10 @@ export async function POST(request) {
       ok: true,
       syncedAt: nowIso,
       targets,
-      message: 'Cambios publicados en Firestore con respaldo versionado.',
+      message:
+        publishMode === 'draft'
+          ? 'Borrador guardado en la nube (no visible al público).'
+          : 'Cambios publicados en Firestore con respaldo versionado.',
     });
   } catch (err) {
     return NextResponse.json(

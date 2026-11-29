@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import { Sparkles, ShoppingBag, Compass, ArrowUpRight, BookOpen } from 'lucide-react';
-import { fetchProducts } from '../utils/firebase';
+import { Sparkles, ShoppingBag, ArrowUpRight, BookOpen } from 'lucide-react';
+import { fetchProducts, fetchCMSPage } from '../utils/firebase';
 import ShopBentoClient from '../components/gca/ShopBentoClient';
 import HeroProduct3DLoader from '../components/gca/HeroProduct3DLoader';
 
@@ -30,11 +30,29 @@ export const metadata = {
 
 export default async function HomePage() {
   let products = [];
+  let homeCms = {};
   try {
-    products = await fetchProducts();
+    const [prods, cmsRes] = await Promise.all([fetchProducts(), fetchCMSPage('home')]);
+    products = prods || [];
+    const blocks = Array.isArray(cmsRes?.blocks) ? cmsRes.blocks : [];
+    const homeBlock = blocks.find((b) => b.type === 'home_hero')?.content;
+    if (homeBlock && typeof homeBlock === 'object') {
+      homeCms = homeBlock;
+    }
   } catch (error) {
-    console.error('[Home] Error cargando productos:', error);
+    console.error('[Home] Error cargando datos:', error);
   }
+
+  const heroBadge = homeCms.badge || 'La Gran Colina Arquitectos · GCA Phygital';
+  const heroTitleTop = homeCms.titleTop || 'ESPACIOS QUE';
+  const heroTitleGold = homeCms.titleGold || 'SE CONECTAN';
+  const heroSubtitle =
+    homeCms.subtitle ||
+    'Portafolio arquitectónico contemporáneo y tienda phygital en Colombia: placas inteligentes NFC/QR en madera y acrílico, menús digitales, planos, plantillas y software.';
+  const heroSku = homeCms.heroSku || products[0]?.sku || 'placa-nfc-teca';
+  const marqueeText =
+    homeCms.marqueeText ||
+    '● PLACAS INTELIGENTES NFC + QR TECA Y ACRÍLICO ● MENÚS DIGITALES INSTANTÁNEOS ● PLANOS ARQUITECTÓNICOS & BIM ● PRECIOS EN COP · ENVÍOS A TODA COLOMBIA';
 
   return (
     <div className="bg-[var(--bg)] text-[var(--blanco)]">
@@ -68,17 +86,16 @@ export default async function HomePage() {
         <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <span className="gca-font-accent block text-xl sm:text-2xl text-[var(--accent-gold)]">
-              La Gran Colina Arquitectos · GCA Phygital
+              {heroBadge}
             </span>
 
             <h1 className="gca-font-display mt-3 text-[clamp(2.4rem,5.2vw,4.6rem)] text-[var(--text-primary)]">
-              ESPACIOS QUE <br />
-              <span className="text-[var(--accent-gold)]">SE CONECTAN</span>
+              {heroTitleTop} <br />
+              <span className="text-[var(--accent-gold)]">{heroTitleGold}</span>
             </h1>
 
             <p className="mt-4 max-w-lg text-sm sm:text-base text-[var(--text-secondary)]">
-              Portafolio arquitectónico contemporáneo y tienda phygital en Colombia: placas inteligentes
-              NFC/QR en madera y acrílico, menús digitales, planos, plantillas y software.
+              {heroSubtitle}
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3.5">
@@ -102,7 +119,7 @@ export default async function HomePage() {
           </div>
 
           <div className="lg:col-span-5">
-            <HeroProduct3DLoader products={products} initialHeroSku={products[0]?.sku || 'placa-nfc-teca'} />
+            <HeroProduct3DLoader products={products} initialHeroSku={heroSku} />
           </div>
         </div>
       </section>
@@ -110,14 +127,8 @@ export default async function HomePage() {
       {/* 2. CINTA DE NOVEDADES (LIMA PLENO CON --TINTA) */}
       <div className="gca-marquee-wrapper overflow-hidden bg-[var(--lima)] py-4 text-[var(--tinta)]">
         <div className="gca-marquee-track gca-font-display text-2xl sm:text-3xl tracking-wide">
-          <span className="mx-6">● PLACAS INTELIGENTES NFC + QR TECA Y ACRÍLICO</span>
-          <span className="mx-6">● MENÚS DIGITALES INSTANTÁNEOS</span>
-          <span className="mx-6">● PLANOS ARQUITECTÓNICOS & BIM</span>
-          <span className="mx-6">● PRECIOS EN COP · ENVÍOS A TODA COLOMBIA</span>
-          <span className="mx-6">● PLACAS INTELIGENTES NFC + QR TECA Y ACRÍLICO</span>
-          <span className="mx-6">● MENÚS DIGITALES INSTANTÁNEOS</span>
-          <span className="mx-6">● PLANOS ARQUITECTÓNICOS & BIM</span>
-          <span className="mx-6">● PRECIOS EN COP · ENVÍOS A TODA COLOMBIA</span>
+          <span className="mx-6">{marqueeText}</span>
+          <span className="mx-6">{marqueeText}</span>
         </div>
       </div>
 
