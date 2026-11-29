@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { trackViewItem, trackAddToCart } from '@/utils/analytics-events';
 import {
   ArrowLeft,
   ZoomIn,
@@ -61,6 +62,10 @@ export default function PosterProductClient({ product }) {
   const [logoPreview, setLogoPreview] = useState('');
   const [formErrors, setFormErrors] = useState({});
 
+  useEffect(() => {
+    trackViewItem(product);
+  }, [product?.sku]);
+
   const activePrice = selectedVariant?.price || product.discountPrice || product.price || 0;
   const hasImage = Array.isArray(product.images) && product.images.length > 0 && product.images[0];
 
@@ -105,23 +110,23 @@ export default function PosterProductClient({ product }) {
   const handleAdd = () => {
     if (!validateCustomization()) return;
 
-    addToCart(
-      {
-        ...product,
-        price: activePrice,
-        discountPrice: selectedVariant ? null : product.discountPrice,
-        variantName: selectedVariant?.name || null,
-        customization: isCustomizable
-          ? {
-              businessName: businessName.trim(),
-              targetUrl: targetUrl.trim(),
-              logoName: logoName || 'Sin logo adjunto',
-              logoPreview: logoPreview && logoPreview.length <= 65000 ? logoPreview : '',
-            }
-          : null,
-      },
-      1
-    );
+    const itemToAdd = {
+      ...product,
+      price: activePrice,
+      discountPrice: selectedVariant ? null : product.discountPrice,
+      variantName: selectedVariant?.name || null,
+      customization: isCustomizable
+        ? {
+            businessName: businessName.trim(),
+            targetUrl: targetUrl.trim(),
+            logoName: logoName || 'Sin logo adjunto',
+            logoPreview: logoPreview && logoPreview.length <= 65000 ? logoPreview : '',
+          }
+        : null,
+    };
+
+    trackAddToCart(itemToAdd, 1);
+    addToCart(itemToAdd, 1);
   };
 
   const previewLabel = businessName.trim() || 'TU NEGOCIO AQUÍ';

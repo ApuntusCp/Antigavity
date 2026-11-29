@@ -10,6 +10,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ShieldCheck, ArrowRight, Truck, Lock, Eye, EyeOff, X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import { trackBeginCheckout } from '../../utils/analytics-events';
 
 export default function CheckoutPage() {
   const { cart, cartTotal, clearCart } = useCart();
@@ -189,6 +190,7 @@ export default function CheckoutPage() {
 
   const processCheckout = async (userId = null, payerEmail = null) => {
     setLoading(true);
+    trackBeginCheckout(cart, grandTotal);
 
     try {
       const finalEmail = payerEmail || formData.email;

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from 'react';
 import { Mail, Gift, CheckCircle, Copy, Loader2, User } from 'lucide-react';
+import { trackFormSubmit } from '../utils/analytics-events';
 
 export default function NewsletterForm() {
   const [formData, setFormData] = useState({ name: '', email: '' });
@@ -41,6 +42,7 @@ export default function NewsletterForm() {
 
       setGeneratedCoupon(data.couponCode);
       setStatus('success');
+      trackFormSubmit('newsletter_club');
     } catch (error) {
       console.error("Error subscribing to Club:", error);
       setErrorMessage(error.message || 'Ocurrió un error. Intenta nuevamente más tarde.');

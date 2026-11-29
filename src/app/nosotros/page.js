@@ -5,6 +5,18 @@ export const metadata = {
   title: 'Nosotros — La Gran Colina Arquitectos',
   description:
     'Conoce a La Gran Colina Arquitectos — GCA Phygital (APONTE S.A.S., NIT 1001204714-1): estudio de arquitectura y tecnología en Colombia.',
+  alternates: {
+    canonical: 'https://lagrancolinaarquitectos.com/nosotros',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'es_CO',
+    url: 'https://lagrancolinaarquitectos.com/nosotros',
+    title: 'Nosotros — La Gran Colina Arquitectos (APONTE S.A.S.)',
+    description:
+      'Empresa colombiana (NIT 1001204714-1) creadora de placas QR/NFC, menús digitales y Soluciones Colina.',
+    images: [{ url: '/brand/umma-logo-gradient.jpg', width: 1200, height: 630 }],
+  },
 };
 
 export default function NosotrosPage() {

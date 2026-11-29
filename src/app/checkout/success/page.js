@@ -6,6 +6,7 @@ import { db } from '../../../utils/firebase';
 import { doc, getDoc, updateDoc } from 'firebase/firestore';
 import { CheckCircle, Loader2, ArrowRight, Download } from 'lucide-react';
 import Link from 'next/link';
+import { trackPurchase } from '../../../utils/analytics-events';
 
 function SuccessContent() {
   const searchParams = useSearchParams();
@@ -51,6 +52,11 @@ function SuccessContent() {
         if (orderSnap.exists()) {
           const orderData = orderSnap.data();
           setOrder(orderData);
+          trackPurchase({
+            orderId,
+            total: orderData.total || 0,
+            items: orderData.items || [],
+          });
           // La actualización de estado, descuento de inventario y notificación a Telegram
           // AHORA se manejan de manera 100% segura en el backend mediante el Webhook de Bold
           // (/api/checkout/webhook). El cliente no puede falsificar esto nunca más.

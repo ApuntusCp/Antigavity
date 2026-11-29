@@ -2,6 +2,17 @@ export const metadata = {
   title: 'Términos, Envíos, Retracto y Licencias',
   description:
     'Términos y condiciones de compra física y digital en La Gran Colina Arquitectos (APONTE S.A.S.) conforme a la Ley 1480 de 2011.',
+  alternates: {
+    canonical: 'https://lagrancolinaarquitectos.com/terminos-de-servicio',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'es_CO',
+    url: 'https://lagrancolinaarquitectos.com/terminos-de-servicio',
+    title: 'Términos, Envíos y Licencias — APONTE S.A.S.',
+    description:
+      'Condiciones de producción, envío nacional, retracto (Ley 1480 de 2011) y facturación electrónica DIAN.',
+  },
 };
 
 export default function TermsPage() {

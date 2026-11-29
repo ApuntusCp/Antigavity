@@ -30,13 +30,21 @@ export async function generateMetadata({ params }) {
     return { title: 'Pieza No Encontrada' };
   }
 
+  const productUrl = `https://lagrancolinaarquitectos.com/product/${encodeURIComponent(product.sku)}`;
+  const ogImage = product.images?.[0] || '/brand/umma-logo-gradient.jpg';
+
   return {
     title: `${product.name || product.title}`,
     description: product.description,
+    alternates: {
+      canonical: productUrl,
+    },
     openGraph: {
+      url: productUrl,
+      locale: 'es_CO',
       title: `${product.name || product.title} — La Gran Colina Arquitectos`,
       description: product.description,
-      images: product.images?.[0] ? [{ url: product.images[0], width: 1200, height: 1200 }] : [],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: product.name || product.title }],
       type: 'website',
     },
   };
@@ -87,11 +95,30 @@ export default async function ProductPage({ params }) {
     },
   };
 
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://lagrancolinaarquitectos.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Tienda', item: 'https://lagrancolinaarquitectos.com/shop' },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: product.name || product.title,
+        item: `https://lagrancolinaarquitectos.com/product/${encodeURIComponent(product.sku)}`,
+      },
+    ],
+  };
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <PosterProductClient product={product} />
     </>

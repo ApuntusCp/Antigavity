@@ -4,6 +4,7 @@ import { useCart } from "./CartContext";
 import Image from "next/image";
 import Link from "next/link";
 import { X, Plus, Minus, Trash2, ShoppingBag, MessageCircle, Layers, Cpu, Sparkles } from "lucide-react";
+import { trackBeginCheckout, trackWhatsAppClick } from "../utils/analytics-events";
 
 const formatCOP = (value) =>
   new Intl.NumberFormat('es-CO', {
@@ -213,7 +214,14 @@ export default function CartDrawer() {
             </p>
 
             <div className="space-y-2.5">
-              <Link href="/checkout" onClick={() => setIsCartOpen(false)} className="block">
+              <Link
+                href="/checkout"
+                onClick={() => {
+                  trackBeginCheckout(cart, cartTotal);
+                  setIsCartOpen(false);
+                }}
+                className="block"
+              >
                 <button
                   type="button"
                   className="gca-magnetic-btn gca-font-editorial w-full rounded-full bg-[var(--lima)] py-3.5 text-xs font-bold uppercase tracking-widest text-[var(--tinta)] hover:bg-[var(--oro)]"
@@ -226,6 +234,7 @@ export default function CartDrawer() {
                 href={`https://wa.me/573027697935?text=${whatsappText}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick('cart_drawer', 'pedido_carrito')}
                 className="gca-font-editorial flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-black/40 py-3 text-xs font-bold uppercase tracking-widest text-[var(--blanco)] hover:border-[var(--lima)] hover:text-[var(--lima)]"
               >
                 <MessageCircle size={15} />

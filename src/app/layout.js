@@ -89,18 +89,23 @@ export const metadata = {
 
 const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": ["Organization", "LocalBusiness"],
   "name": "La Gran Colina Arquitectos — GCA Phygital",
   "legalName": "APONTE S.A.S.",
   "taxID": "1001204714-1",
   "url": "https://lagrancolinaarquitectos.com",
   "logo": "https://lagrancolinaarquitectos.com/brand/gca-logo-horizontal.png",
+  "image": "https://lagrancolinaarquitectos.com/brand/umma-logo-gradient.jpg",
   "description":
-    "Firma de arquitectura contemporánea y estudio phygital en Colombia. Proyectos arquitectónicos, placas inteligentes NFC/QR, menús digitales y productos digitales.",
+    "Soluciones digitales y tarjetas QR/NFC para negocios en Bogotá, menús digitales, visibilidad en Google y facturación electrónica con Soluciones Colina. Arquitectura y tienda en Colombia.",
   "email": "GCA@lagrancolinaarquitectos.com",
+  "telephone": "+57 302 769 7935",
+  "priceRange": "$$",
+  "areaServed": "Bogotá D.C., Colombia",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Bogotá D.C.",
+    "addressRegion": "Cundinamarca",
     "addressCountry": "CO"
   }
 };

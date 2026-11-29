@@ -4,7 +4,7 @@ export default function robots() {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/checkout', '/login', '/registro', '/admin', '/prototipo'],
+        disallow: ['/api/', '/checkout', '/login', '/registro', '/admin', '/GCA-Admin/', '/GC-Admin/', '/prototipo'],
       },
     ],
     sitemap: 'https://lagrancolinaarquitectos.com/sitemap.xml',

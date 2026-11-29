@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { trackWhatsAppClick } from '@/utils/analytics-events';
 import {
   MessageCircle,
   QrCode,
@@ -301,6 +302,7 @@ export default function NegociosLandingClient({ cmsContent = null }) {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackWhatsAppClick('negocios_package', pkg.name)}
                     className={`flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-bold uppercase tracking-wider transition-colors ${
                       highlight
                         ? 'bg-[var(--lima)] text-[var(--tinta)] hover:bg-[var(--oro)]'

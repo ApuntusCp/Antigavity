@@ -4,7 +4,19 @@ import DynamicContact from '../../components/DynamicContact';
 export const metadata = {
   title: 'Contacto & WhatsApp',
   description:
-    'Comunícate con La Gran Colina Arquitectos — GCA Phygital en Colombia vía WhatsApp, correo o formulario directo.',
+    'Comunícate con La Gran Colina Arquitectos en Colombia vía WhatsApp (+57 302 769 7935) o correo GCA@lagrancolinaarquitectos.com.',
+  alternates: {
+    canonical: 'https://lagrancolinaarquitectos.com/contacto',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'es_CO',
+    url: 'https://lagrancolinaarquitectos.com/contacto',
+    title: 'Contacto & WhatsApp — La Gran Colina Arquitectos',
+    description:
+      'Cotiza tu vitrina QR, menú digital o sistema de cobro con facturación electrónica por WhatsApp.',
+    images: [{ url: '/brand/umma-logo-gradient.jpg', width: 1200, height: 630 }],
+  },
 };
 
 export default function ContactPage() {

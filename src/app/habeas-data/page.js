@@ -4,6 +4,17 @@ export const metadata = {
   title: 'Política de Privacidad y Habeas Data',
   description:
     'Política de tratamiento de datos personales de La Gran Colina Arquitectos (APONTE S.A.S.) bajo la Ley 1581 de 2012 en Colombia.',
+  alternates: {
+    canonical: 'https://lagrancolinaarquitectos.com/habeas-data',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'es_CO',
+    url: 'https://lagrancolinaarquitectos.com/habeas-data',
+    title: 'Política de Privacidad y Habeas Data — APONTE S.A.S.',
+    description:
+      'Tratamiento de datos personales y consentimiento de analítica conforme a la Ley 1581 de 2012.',
+  },
 };
 
 export default function PrivacyPage() {
