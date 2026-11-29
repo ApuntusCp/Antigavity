@@ -44,9 +44,9 @@ export default function Header() {
         compact ? 'py-2' : 'py-3'
       }`}
     >
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Solo Logo GCA con animación */}
-        <Link href="/" aria-label="Inicio — GCA" className="shrink-0 group">
+        <Link href="/" aria-label="Inicio — GCA" className="relative z-20 shrink-0 group">
           <motion.div
             whileHover={{ scale: 1.07 }}
             whileTap={{ scale: 0.96 }}
@@ -56,20 +56,20 @@ export default function Header() {
             <Image
               src="/brand/gca-logo-horizontal.png"
               alt="Logo GCA"
-              width={118}
-              height={36}
+              width={108}
+              height={34}
               priority
               className={`w-auto object-contain transition-all duration-300 ${
-                compact ? 'h-7' : 'h-8 sm:h-9'
+                compact ? 'h-7' : 'h-8'
               }`}
             />
           </motion.div>
         </Link>
 
-        {/* Navegación Desktop Interactiva (sin recortes) */}
+        {/* Navegación Desktop Interactiva (sin solapamientos ni cortes) */}
         <nav
           aria-label="Navegación principal"
-          className="hidden lg:flex min-w-0 items-center justify-center gap-1 xl:gap-2"
+          className="hidden lg:flex flex-1 items-center justify-center gap-0.5 xl:gap-1.5"
         >
           {NAV_LINKS.map((item) => {
             const active =
@@ -81,7 +81,7 @@ export default function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="relative whitespace-nowrap rounded-full px-2.5 xl:px-3 py-2 text-[11px] font-semibold uppercase tracking-wide transition-colors"
+                className="relative shrink-0 whitespace-nowrap rounded-full px-2 xl:px-2.5 py-2 text-[10.5px] xl:text-[11px] font-semibold uppercase tracking-wide transition-colors"
               >
                 {active && (
                   <motion.span

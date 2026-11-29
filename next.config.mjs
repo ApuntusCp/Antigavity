@@ -130,6 +130,10 @@ const nextConfig = {
         destination: '/GC-Admin/index.html',
       },
       {
+        source: '/admin',
+        destination: '/GCA-Admin/index.html',
+      },
+      {
         source: '/GCA-Admin',
         destination: '/GCA-Admin/index.html',
       },
