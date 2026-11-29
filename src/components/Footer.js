@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ShieldCheck, Lock, Mail, MapPin, MessageCircle } from 'lucide-react';
+import { Lock, Mail, MapPin, MessageCircle } from 'lucide-react';
+import { ArchNorthIcon, ArchCompassIcon, ArchScaleBar } from './gca/ArchSymbols';
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -43,9 +44,9 @@ export default function Footer() {
               </span>
               <span
                 style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--glass-border)' }}
-                className="inline-flex items-center gap-1.5 rounded-none border px-3 py-1.5"
+                className="inline-flex items-center gap-1.5 rounded-none border-2 px-3 py-1.5 font-mono"
               >
-                <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent-gold)]" />
+                <ArchCompassIcon className="h-3.5 w-3.5 text-[var(--accent-gold)]" />
                 APONTE S.A.S. · NIT 1001204714-1
               </span>
             </div>
@@ -111,10 +112,13 @@ export default function Footer() {
 
         <div
           style={{ borderColor: 'var(--glass-border)' }}
-          className="flex flex-col gap-3 border-t pt-6 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-3 border-t-2 pt-6 font-mono text-[11px] text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between"
         >
-          <p>© {year} La Gran Colina Arquitectos — APONTE S.A.S. Todos los derechos reservados.</p>
-          <p>lagrancolinaarquitectos.com · Precios en COP</p>
+          <p className="inline-flex items-center gap-2">
+            <ArchNorthIcon className="h-4 w-4 text-[var(--accent-gold)]" />
+            <span>© {year} La Gran Colina Arquitectos — APONTE S.A.S. · Todos los derechos reservados.</span>
+          </p>
+          <ArchScaleBar label="BOGOTÁ D.C. · PRECIOS EN COP" />
         </div>
       </div>
     </footer>

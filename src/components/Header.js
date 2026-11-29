@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useCart } from './CartContext';
 import { ShoppingBag, Menu, X } from 'lucide-react';
 import ThemeToggle from './gca/ThemeToggle';
+import { ArchNorthIcon } from './gca/ArchSymbols';
 
 const NAV_LINKS = [
   { href: '/', label: 'Inicio' },
@@ -47,8 +48,9 @@ export default function Header() {
             whileHover={{ x: -2, y: -2 }}
             whileTap={{ x: 2, y: 2 }}
             transition={{ type: 'spring', stiffness: 500, damping: 25 }}
-            className="flex items-center border-2 border-[var(--accent-gold)] bg-[#0E140B] px-2.5 py-1 shadow-[4px_4px_0px_0px_var(--accent-gold)] transition-shadow group-hover:shadow-[5px_5px_0px_0px_var(--lima)] group-hover:border-[var(--lima)]"
+            className="flex items-center gap-1.5 border-2 border-[var(--accent-gold)] bg-[#0E140B] px-2.5 py-1 shadow-[4px_4px_0px_0px_var(--accent-gold)] transition-shadow group-hover:shadow-[5px_5px_0px_0px_var(--lima)] group-hover:border-[var(--lima)]"
           >
+            <ArchNorthIcon className="h-4 w-4 text-[var(--lima)] shrink-0" />
             <Image
               src="/brand/gca-logo-horizontal.png"
               alt="Logo GCA"

@@ -3,8 +3,9 @@
 import { useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUpRight, Sparkles, Layers, Cpu, ShoppingBag } from 'lucide-react';
+import { ArrowUpRight, ShoppingBag } from 'lucide-react';
 import { useCart } from '@/components/CartContext';
+import { ArchSetSquareIcon, ArchPlanIcon, ArchCompassIcon } from './ArchSymbols';
 
 const formatCOP = (val) =>
   new Intl.NumberFormat('es-CO', {
@@ -48,7 +49,7 @@ export default function PhygitalProductCard({ product, featured = false }) {
         borderRadius: 'var(--radius-card)',
         boxShadow: 'var(--glass-shadow)',
       }}
-      className={`gca-card-tilt group relative flex flex-col justify-between overflow-hidden border backdrop-blur-xl hover:border-[var(--accent-gold)] ${
+      className={`gca-card-tilt gca-arch-cota group relative flex flex-col justify-between overflow-hidden border-2 backdrop-blur-xl hover:border-[var(--accent-gold)] ${
         featured ? 'sm:col-span-2' : ''
       }`}
     >
@@ -94,11 +95,11 @@ export default function PhygitalProductCard({ product, featured = false }) {
           <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
             <span
               style={{ backgroundColor: 'var(--accent-gold)', color: 'var(--text-on-accent)' }}
-              className="inline-flex items-center gap-1 rounded-none px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider"
+              className="inline-flex items-center gap-1 rounded-none px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider"
             >
-              {universe === 'Físico' && <Layers className="h-3 w-3" />}
-              {universe === 'Digital' && <Cpu className="h-3 w-3" />}
-              {universe === 'Pack' && <Sparkles className="h-3 w-3" />}
+              {universe === 'Físico' && <ArchSetSquareIcon className="h-3 w-3" />}
+              {universe === 'Digital' && <ArchPlanIcon className="h-3 w-3" />}
+              {universe === 'Pack' && <ArchCompassIcon className="h-3 w-3" />}
               {universe}
             </span>
             <span
