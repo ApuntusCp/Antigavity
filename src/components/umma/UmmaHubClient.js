@@ -308,7 +308,7 @@ export default function UmmaHubClient({ cmsData }) {
         }}
         className="sticky top-[56px] z-30 border-b backdrop-blur-xl"
       >
-        <div className="no-scrollbar mx-auto flex max-w-7xl items-center justify-start lg:justify-center gap-1.5 overflow-x-auto px-4 py-2 sm:px-8">
+        <div className="no-scrollbar mx-auto flex max-w-7xl flex-wrap items-center justify-start lg:justify-center gap-1.5 px-4 py-2 sm:px-8">
           {NAV_ANCHORS.map((item) => {
             const isActive = activeNav === item.id;
             return (
@@ -318,9 +318,9 @@ export default function UmmaHubClient({ cmsData }) {
                 style={
                   isActive
                     ? { backgroundColor: 'var(--web-cta-bg)', color: 'var(--web-cta-text)' }
-                    : { color: 'var(--text-secondary)', backgroundColor: 'transparent' }
+                    : { color: 'var(--text-primary)', backgroundColor: 'var(--moss)' }
                 }
-                className="shrink-0 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider transition-all hover:text-[var(--accent-gold)]"
+                className="shrink-0 rounded-none border border-[var(--glass-border)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider transition-all hover:border-[var(--accent-gold)]"
               >
                 {item.label}
               </a>

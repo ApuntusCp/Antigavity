@@ -36,8 +36,8 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 border-b-[3px] border-[var(--lima)] bg-[#070907] text-[var(--blanco)] transition-all duration-200 ${
-        compact ? 'py-2 shadow-[0_4px_0_0_var(--oro)]' : 'py-2.5'
+      className={`fixed top-0 left-0 right-0 z-40 border-b-[3px] border-[var(--accent-gold)] bg-[var(--bg-base)] text-[var(--text-primary)] transition-all duration-200 ${
+        compact ? 'py-2 shadow-[0_4px_0_0_var(--accent-gold)]' : 'py-2.5'
       }`}
     >
       <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-2 sm:gap-3 px-3 sm:px-5 lg:px-6">
@@ -47,7 +47,7 @@ export default function Header() {
             whileHover={{ x: -2, y: -2 }}
             whileTap={{ x: 2, y: 2 }}
             transition={{ type: 'spring', stiffness: 500, damping: 25 }}
-            className="flex items-center border-2 border-[var(--oro)] bg-[#0E140B] px-2.5 py-1 shadow-[4px_4px_0px_0px_var(--oro)] transition-shadow group-hover:shadow-[5px_5px_0px_0px_var(--lima)] group-hover:border-[var(--lima)]"
+            className="flex items-center border-2 border-[var(--accent-gold)] bg-[#0E140B] px-2.5 py-1 shadow-[4px_4px_0px_0px_var(--accent-gold)] transition-shadow group-hover:shadow-[5px_5px_0px_0px_var(--lima)] group-hover:border-[var(--lima)]"
           >
             <Image
               src="/brand/gca-logo-horizontal.png"
@@ -82,8 +82,8 @@ export default function Header() {
                   whileTap={{ y: 1 }}
                   className={`inline-flex items-center border-2 px-2 xl:px-2.5 py-1.5 font-mono text-[10.5px] xl:text-[11px] font-bold uppercase tracking-wider transition-colors ${
                     active
-                      ? 'border-[#070907] bg-[var(--lima)] text-[#070907] shadow-[3px_3px_0px_0px_var(--oro)]'
-                      : 'border-white/20 bg-[#0E140B] text-[var(--blanco)] hover:border-[var(--lima)] hover:text-[var(--lima)] hover:shadow-[3px_3px_0px_0px_var(--lima)]'
+                      ? 'border-[#070907] bg-[var(--lima)] text-[#070907] shadow-[3px_3px_0px_0px_var(--accent-gold)]'
+                      : 'border-[var(--glass-border)] bg-[var(--moss)] text-[var(--text-primary)] hover:border-[var(--accent-gold)] hover:shadow-[3px_3px_0px_0px_var(--accent-gold)]'
                   }`}
                 >
                   {item.label}
@@ -103,7 +103,7 @@ export default function Header() {
             whileTap={{ x: 2, y: 2 }}
             onClick={() => setIsCartOpen(true)}
             aria-label={`Abrir carrito (${cartItemCount} productos)`}
-            className={`relative inline-flex min-h-[42px] items-center gap-2 border-2 border-[#070907] bg-[var(--oro)] px-3 sm:px-3.5 py-1.5 font-mono text-xs font-black uppercase tracking-wider text-[#070907] shadow-[4px_4px_0px_0px_var(--lima)] transition-shadow hover:bg-[var(--lima)] hover:shadow-[4px_4px_0px_0px_var(--oro)] ${
+            className={`relative inline-flex min-h-[42px] items-center gap-2 border-2 border-[#070907] bg-[var(--lima)] px-3 sm:px-3.5 py-1.5 font-mono text-xs font-black uppercase tracking-wider text-[#070907] shadow-[4px_4px_0px_0px_var(--accent-gold)] transition-shadow hover:shadow-[5px_5px_0px_0px_var(--accent-gold)] ${
               cartItemCount > 0 ? 'gca-pulse' : ''
             }`}
           >
@@ -113,7 +113,7 @@ export default function Header() {
               key={cartItemCount}
               initial={{ scale: 0.75 }}
               animate={{ scale: 1 }}
-              className="inline-flex h-5 min-w-5 items-center justify-center border border-[var(--oro)] bg-[#070907] px-1.5 text-[11px] font-bold text-[var(--lima)]"
+              className="inline-flex h-5 min-w-5 items-center justify-center border border-[var(--accent-gold)] bg-[#070907] px-1.5 text-[11px] font-bold text-[var(--lima)]"
             >
               {cartItemCount}
             </motion.span>
@@ -125,7 +125,7 @@ export default function Header() {
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-11 w-11 items-center justify-center border-2 border-[var(--lima)] bg-[#0E140B] text-[var(--lima)] shadow-[3px_3px_0px_0px_var(--oro)] lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center border-2 border-[var(--accent-gold)] bg-[var(--moss)] text-[var(--text-primary)] shadow-[3px_3px_0px_0px_var(--accent-gold)] lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </motion.button>
@@ -141,7 +141,7 @@ export default function Header() {
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.18 }}
             aria-label="Navegación móvil"
-            className="overflow-hidden border-t-2 border-[var(--lima)] bg-[#070907] px-4 py-4 lg:hidden"
+            className="overflow-hidden border-t-2 border-[var(--accent-gold)] bg-[var(--bg-base)] px-4 py-4 lg:hidden"
           >
             <ul className="grid grid-cols-2 gap-2">
               {NAV_LINKS.map((item) => {
@@ -156,8 +156,8 @@ export default function Header() {
                       onClick={() => setMobileOpen(false)}
                       className={`flex min-h-[44px] items-center justify-center border-2 px-3 font-mono text-xs font-bold uppercase tracking-wider ${
                         active
-                          ? 'border-[#070907] bg-[var(--lima)] text-[#070907] shadow-[3px_3px_0px_0px_var(--oro)]'
-                          : 'border-white/25 bg-[#0E140B] text-[var(--blanco)] hover:border-[var(--lima)]'
+                          ? 'border-[#070907] bg-[var(--lima)] text-[#070907] shadow-[3px_3px_0px_0px_var(--accent-gold)]'
+                          : 'border-[var(--glass-border)] bg-[var(--moss)] text-[var(--text-primary)] hover:border-[var(--accent-gold)]'
                       }`}
                     >
                       {item.label}
