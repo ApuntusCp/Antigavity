@@ -2,6 +2,11 @@ import { NextResponse } from 'next/server';
 import { adminDb } from '@/utils/firebase-admin';
 import { authenticateRequest } from '@/utils/auth-server';
 import { checkRateLimit, getClientIp } from '@/utils/rate-limit';
+import {
+  NegociosConfigSchema,
+  migrateNegociosConfig,
+  validateNegociosPublish,
+} from '@/utils/negocios-schema';
 
 async function requireAdmin(request) {
   const ip = getClientIp(request);
@@ -66,12 +71,17 @@ async function applyPublishPayload({
   }
 
   if (negociosConfig && typeof negociosConfig === 'object') {
+    const normalizedNegocios = migrateNegociosConfig(negociosConfig);
+    const parsedNeg = NegociosConfigSchema.safeParse(normalizedNegocios);
+    if (!parsedNeg.success) {
+      throw new Error('Esquema de negociosConfig inválido.');
+    }
     await adminDb.collection('cms_pages').doc(`negocios_${docSuffix}`).set(
       {
-        blocks: [{ type: 'negocios_landing', content: negociosConfig }],
+        blocks: [{ type: 'negocios_landing', content: { ...parsedNeg.data, status, publishedAt: nowIso } }],
         status,
         publishedAt: nowIso,
-        version: '1.0',
+        version: String(parsedNeg.data.schemaVersion || 1),
       },
       { merge: true }
     );
@@ -265,6 +275,21 @@ export async function POST(request) {
       deleteSku,
       publishMode = 'published',
     } = body || {};
+
+    if (negociosConfig && typeof negociosConfig === 'object' && publishMode !== 'draft') {
+      const normalized = migrateNegociosConfig(negociosConfig);
+      const pubCheck = validateNegociosPublish(normalized);
+      if (!pubCheck.valid) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error: pubCheck.errors[0]?.message || 'La configuración de /negocios tiene campos inválidos o incompletos.',
+            validationErrors: pubCheck.errors,
+          },
+          { status: 422 }
+        );
+      }
+    }
 
     const targets = await applyPublishPayload({
       homeConfig,
