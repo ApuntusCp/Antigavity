@@ -203,8 +203,13 @@ export default function HeroProduct3D({ products = [], initialHeroSku = 'placa-n
     >
       <div
         ref={mountRef}
-        className="h-[320px] w-full sm:h-[400px] transition-transform duration-300 group-hover:scale-[1.03]"
+        className="h-[320px] w-full sm:h-[380px] transition-transform duration-300 group-hover:scale-[1.03]"
       />
+      <div className="mt-2 text-center">
+        <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/50 px-4 py-1.5 text-xs font-semibold text-[var(--blanco)] group-hover:border-[var(--lima)] group-hover:text-[var(--lima)]">
+          {activeProduct.name || activeProduct.title}
+        </span>
+      </div>
     </Link>
   );
 }
