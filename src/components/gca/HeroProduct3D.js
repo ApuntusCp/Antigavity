@@ -103,7 +103,11 @@ export default function HeroProduct3D({ products = [], initialHeroSku = 'placa-n
     coreMesh.position.z = isDigital ? 0.09 : 0.14;
     group.add(coreMesh);
 
-    // Acentos QR / NFC en neón lima y oro
+    const coreBackMesh = new THREE.Mesh(coreGeo, coreMat);
+    coreBackMesh.position.z = isDigital ? -0.09 : -0.14;
+    group.add(coreBackMesh);
+
+    // Acentos QR / NFC en neón lima y oro (doble cara)
     const dotGeo = new THREE.BoxGeometry(0.24, 0.24, 0.04);
     const limaMat = new THREE.MeshStandardMaterial({
       color: 0xc8ff2e,
@@ -126,6 +130,9 @@ export default function HeroProduct3D({ products = [], initialHeroSku = 'placa-n
       const m = new THREE.Mesh(dotGeo, mat);
       m.position.set(x, y, isDigital ? 0.12 : 0.17);
       group.add(m);
+      const mBack = new THREE.Mesh(dotGeo, mat);
+      mBack.position.set(x, y, isDigital ? -0.12 : -0.17);
+      group.add(mBack);
     });
 
     // Anillo orbital NFC
@@ -206,7 +213,7 @@ export default function HeroProduct3D({ products = [], initialHeroSku = 'placa-n
         className="h-[320px] w-full sm:h-[380px] transition-transform duration-300 group-hover:scale-[1.03]"
       />
       <div className="mt-2 text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/50 px-4 py-1.5 text-xs font-semibold text-[var(--blanco)] group-hover:border-[var(--lima)] group-hover:text-[var(--lima)]">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#C8FF2E]/40 bg-black/75 px-4 py-1.5 text-xs font-semibold text-[#F6F4EA] group-hover:border-[#C8FF2E] group-hover:text-[#C8FF2E]">
           {activeProduct.name || activeProduct.title}
         </span>
       </div>

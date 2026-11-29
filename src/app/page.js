@@ -43,16 +43,16 @@ export default async function HomePage() {
     console.error('[Home] Error cargando datos:', error);
   }
 
-  const heroBadge = homeCms.badge || 'La Gran Colina Arquitectos · GCA Phygital';
-  const heroTitleTop = homeCms.titleTop || 'ESPACIOS QUE';
-  const heroTitleGold = homeCms.titleGold || 'SE CONECTAN';
+  const heroBadge = homeCms.badge || 'La Gran Colina Arquitectos · Soluciones para Negocios';
+  const heroTitleTop = homeCms.titleTop || 'TU NEGOCIO';
+  const heroTitleGold = homeCms.titleGold || 'EN EL CELULAR';
   const heroSubtitle =
     homeCms.subtitle ||
-    'Portafolio arquitectónico contemporáneo y tienda phygital en Colombia: placas inteligentes NFC/QR en madera y acrílico, menús digitales, planos, plantillas y software.';
+    'Tarjetas QR y NFC para tu mostrador o mesas, menús y catálogos digitales, más clientes desde Google y sistema de pago con facturación electrónica (Soluciones Colina).';
   const heroSku = homeCms.heroSku || products[0]?.sku || 'placa-nfc-teca';
   const marqueeText =
     homeCms.marqueeText ||
-    '● PLACAS INTELIGENTES NFC + QR TECA Y ACRÍLICO ● MENÚS DIGITALES INSTANTÁNEOS ● PLANOS ARQUITECTÓNICOS & BIM ● PRECIOS EN COP · ENVÍOS A TODA COLOMBIA';
+    '● TARJETAS QR Y NFC PARA TU NEGOCIO ● MENÚS Y CATÁLOGOS DIGITALES ● VISIBILIDAD EN GOOGLE ● COBRA Y FACTURA CON SOLUCIONES COLINA ● ENVÍOS EN COLOMBIA';
 
   return (
     <div className="bg-[var(--bg)] text-[var(--blanco)]">
@@ -85,32 +85,30 @@ export default async function HomePage() {
 
         <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <span className="gca-font-accent block text-xl sm:text-2xl text-[var(--accent-gold)]">
+            <span className="gca-font-accent block text-xl sm:text-2xl text-[#E8B931]">
               {heroBadge}
             </span>
 
-            <h1 className="gca-font-display mt-3 text-[clamp(2.4rem,5.2vw,4.6rem)] text-[var(--text-primary)]">
+            <h1 className="gca-font-display mt-3 text-[clamp(2.4rem,5.2vw,4.6rem)] text-[#F6F4EA]">
               {heroTitleTop} <br />
-              <span className="text-[var(--accent-gold)]">{heroTitleGold}</span>
+              <span className="text-[#E8B931]">{heroTitleGold}</span>
             </h1>
 
-            <p className="mt-4 max-w-lg text-sm sm:text-base text-[var(--text-secondary)]">
+            <p className="mt-4 max-w-lg text-sm sm:text-base text-[#CBD3C6]">
               {heroSubtitle}
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3.5">
               <Link
                 href="/negocios"
-                style={{ backgroundColor: 'var(--web-cta-bg)', color: 'var(--web-cta-text)' }}
-                className="gca-magnetic-btn inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg"
+                className="gca-magnetic-btn inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#C8FF2E] px-6 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#070907] shadow-[0_8px_24px_rgba(200,255,46,0.28)] hover:bg-[#E8B931]"
               >
                 <Sparkles className="h-4 w-4" />
                 <span>Soluciones para tu negocio</span>
               </Link>
               <Link
                 href="/shop"
-                style={{ borderColor: 'var(--glass-border)', color: 'var(--text-primary)' }}
-                className="inline-flex items-center gap-2 rounded-full border bg-[var(--glass-surface)] px-6 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)]"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#F6F4EA] hover:border-[#E8B931] hover:text-[#E8B931]"
               >
                 <ShoppingBag className="h-4 w-4" />
                 <span>Ver tienda</span>
@@ -124,8 +122,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 2. CINTA DE NOVEDADES (LIMA PLENO CON --TINTA) */}
-      <div className="gca-marquee-wrapper overflow-hidden bg-[var(--lima)] py-4 text-[var(--tinta)]">
+      {/* 2. CINTA DE NOVEDADES (LIMA PLENO CON TEXTO OSCURO NÍTIDO) */}
+      <div className="gca-marquee-wrapper overflow-hidden bg-[#C8FF2E] py-4 text-[#070907]">
         <div className="gca-marquee-track gca-font-display text-2xl sm:text-3xl tracking-wide">
           <span className="mx-6">{marqueeText}</span>
           <span className="mx-6">{marqueeText}</span>
