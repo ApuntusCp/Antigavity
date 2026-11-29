@@ -361,7 +361,7 @@ export default function CheckoutPage() {
 
               <div className="space-y-2">
                 <label htmlFor="checkout-phone" className="text-[10px] font-bold tracking-widest uppercase text-gray-500">Teléfono / Celular</label>
-                <input id="checkout-phone" required name="phone" value={formData.phone} onChange={handleChange} type="tel" className="w-full bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 p-4 rounded-sm outline-none focus:border-brand-gold transition-colors text-sm" placeholder="300 000 0000" />
+                <input id="checkout-phone" required name="phone" value={formData.phone} onChange={handleChange} type="tel" className="w-full bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 p-4 rounded-sm outline-none focus:border-brand-gold transition-colors text-sm" placeholder="302 000 0000" />
               </div>
 
               <div className="space-y-2">

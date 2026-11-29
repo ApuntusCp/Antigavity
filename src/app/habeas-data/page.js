@@ -7,12 +7,16 @@ export const metadata = {
 };
 
 export default function PrivacyPage() {
+  const isTestEnv = process.env.NODE_ENV !== 'production' || process.env.VERCEL_ENV === 'preview';
+
   return (
     <div className="min-h-screen bg-[var(--bg)] px-5 pt-28 pb-24 text-[var(--blanco)] sm:px-10">
       <article className="mx-auto max-w-3xl space-y-6">
-        <div className="rounded-2xl border border-[var(--oro)] bg-[var(--oro)]/15 px-4 py-3 text-xs font-bold uppercase tracking-widest text-[var(--oro)]">
-          BORRADOR — REVISAR CON ABOGADO ANTES DE PUBLICACIÓN DEFINITIVA
-        </div>
+        {isTestEnv && (
+          <div className="rounded-2xl border border-[var(--oro)] bg-[var(--oro)]/15 px-4 py-3 text-xs font-bold uppercase tracking-widest text-[var(--oro)]">
+            BORRADOR — REVISAR CON ABOGADO ANTES DE PUBLICACIÓN DEFINITIVA
+          </div>
+        )}
 
         <h1 className="gca-font-display text-4xl sm:text-6xl text-[var(--blanco)]">
           POLÍTICA DE PRIVACIDAD & <span className="text-[var(--lima)]">HABEAS DATA</span>
@@ -26,10 +30,10 @@ export default function PrivacyPage() {
             1. Responsable del Tratamiento
           </h2>
           <p>
-            <strong className="text-[var(--blanco)]">APONTE S.A.S.</strong> (NIT <strong className="text-[var(--blanco)]">100120471-4</strong>),
+            <strong className="text-[var(--blanco)]">APONTE S.A.S.</strong> (NIT <strong className="text-[var(--blanco)]">1001204714-1</strong>),
             operadora de <strong className="text-[var(--blanco)]">La Gran Colina Arquitectos — GCA Phygital</strong> (lagrancolinaarquitectos.com),
             con domicilio en Bogotá D.C., Colombia y correo de contacto{' '}
-            <span className="text-[var(--blanco)]">contacto@lagrancolinaarquitectos.com</span>.
+            <span className="text-[var(--blanco)]">GCA@lagrancolinaarquitectos.com</span>.
           </p>
         </section>
 
@@ -50,7 +54,7 @@ export default function PrivacyPage() {
           </h2>
           <p>
             Puedes conocer, actualizar, rectificar o solicitar la supresión de tus datos personales en
-            cualquier momento escribiendo a contacto@lagrancolinaarquitectos.com o mediante nuestra sección{' '}
+            cualquier momento escribiendo a GCA@lagrancolinaarquitectos.com o mediante nuestra sección{' '}
             <Link href="/contacto" className="text-[var(--lima)] underline">/contacto</Link>.
           </p>
         </section>

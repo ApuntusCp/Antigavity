@@ -867,7 +867,7 @@ export default function UmmaHubClient({ cmsData }) {
               Canal oficial de soporte técnico para instalación, licencias y reportes sin envío de claves privadas.
             </p>
             <p className="mt-4 text-xs text-[var(--text-muted)]">
-              Correo: contacto@lagrancolinaarquitectos.com · Horario de atención pendiente de confirmar desde Módulo 16.
+              Correo: {cmsData?.supportEmail || 'GCA@lagrancolinaarquitectos.com'} · WhatsApp: +57 302 769 7935
             </p>
           </div>
           <form onSubmit={handleSupportSubmit} className="space-y-3 rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-base)] p-6">

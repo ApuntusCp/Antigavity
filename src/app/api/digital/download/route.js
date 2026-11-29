@@ -58,7 +58,7 @@ export async function GET(request) {
       `SKU: ${decoded.sku}`,
       `Titular: ${order.customer?.name || 'Cliente GCA'}`,
       `Correo: ${order.customer?.email || 'N/A'}`,
-      `Licencia: Uso comercial para 1 proyecto / sede (APONTE S.A.S. - NIT 100120471-4)`,
+      `Licencia: Uso comercial para 1 proyecto / sede (APONTE S.A.S. - NIT 1001204714-1)`,
       `Soporte y archivos fuente: https://lagrancolinaarquitectos.com/contacto`,
     ];
 

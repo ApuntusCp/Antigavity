@@ -4,7 +4,7 @@ import { ArrowUpRight, ShieldCheck } from 'lucide-react';
 export const metadata = {
   title: 'Nosotros — La Gran Colina Arquitectos',
   description:
-    'Conoce a La Gran Colina Arquitectos — GCA Phygital (APONTE S.A.S., NIT 100120471-4): estudio de arquitectura y tecnología en Colombia.',
+    'Conoce a La Gran Colina Arquitectos — GCA Phygital (APONTE S.A.S., NIT 1001204714-1): estudio de arquitectura y tecnología en Colombia.',
 };
 
 export default function NosotrosPage() {
@@ -19,7 +19,7 @@ export default function NosotrosPage() {
             ARQUITECTURA + <span className="text-[var(--oro)]">PHYGITAL</span>
           </h1>
           <p className="text-lg text-[var(--muted)]">
-            La Gran Colina Arquitectos (GCA Phygital), operada por <strong className="text-[var(--blanco)]">APONTE S.A.S.</strong> (NIT 100120471-4),
+            La Gran Colina Arquitectos (GCA Phygital), operada por <strong className="text-[var(--blanco)]">APONTE S.A.S.</strong> (NIT 1001204714-1),
             une el diseño espacial contemporáneo con hardware NFC/QR y software a la medida.
           </p>
         </header>

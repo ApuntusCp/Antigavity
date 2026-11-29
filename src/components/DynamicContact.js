@@ -7,8 +7,8 @@ import { doc, getDoc } from 'firebase/firestore';
 
 export default function DynamicContact() {
   const [contactInfo, setContactInfo] = useState({
-    email: 'soporte@grancolinos.com',
-    phone: '+57 300 000 0000',
+    email: 'GCA@lagrancolinaarquitectos.com',
+    phone: '+57 302 769 7935',
     address: 'Bogotá, Colombia\n(Operación Nacional)'
   });
   const [loading, setLoading] = useState(true);
@@ -22,8 +22,8 @@ export default function DynamicContact() {
         if (docSnap.exists()) {
           const data = docSnap.data();
           setContactInfo({
-            email: data.email || 'soporte@grancolinos.com',
-            phone: data.phone || '+57 300 000 0000',
+            email: data.email || 'GCA@lagrancolinaarquitectos.com',
+            phone: data.phone || '+57 302 769 7935',
             address: data.address || 'Bogotá, Colombia\n(Operación Nacional)'
           });
         }

@@ -39,7 +39,7 @@ export default function ContactPage() {
           <div className="rounded-3xl border border-white/15 bg-[var(--bg-2)] p-6">
             <Mail className="h-6 w-6 text-[var(--oro)]" />
             <h2 className="gca-font-display mt-4 text-2xl text-[var(--blanco)]">CORREO</h2>
-            <p className="mt-1 text-sm text-[var(--muted)] break-all">contacto@lagrancolinaarquitectos.com</p>
+            <p className="mt-1 text-sm text-[var(--muted)] break-all">GCA@lagrancolinaarquitectos.com</p>
           </div>
 
           <div className="rounded-3xl border border-white/15 bg-[var(--bg-2)] p-6">

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ShieldCheck, Lock, Mail, MapPin } from 'lucide-react';
+import { ShieldCheck, Lock, Mail, MapPin, MessageCircle } from 'lucide-react';
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -46,7 +46,7 @@ export default function Footer() {
                 className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5"
               >
                 <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent-gold)]" />
-                APONTE S.A.S. · NIT 100120471-4
+                APONTE S.A.S. · NIT 1001204714-1
               </span>
             </div>
           </div>
@@ -82,9 +82,22 @@ export default function Footer() {
                 Contacto
               </h3>
               <ul className="space-y-2.5 text-[var(--text-secondary)]">
+                <li>
+                  <a
+                    href="https://wa.me/573027697935"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 hover:text-[var(--text-primary)]"
+                  >
+                    <MessageCircle className="h-4 w-4 text-[var(--lima)] shrink-0" />
+                    <span>+57 302 769 7935</span>
+                  </a>
+                </li>
                 <li className="flex items-center gap-2">
                   <Mail className="h-4 w-4 text-[var(--accent-gold)] shrink-0" />
-                  <span className="truncate">contacto@lagrancolinaarquitectos.com</span>
+                  <a href="mailto:GCA@lagrancolinaarquitectos.com" className="truncate hover:text-[var(--text-primary)]">
+                    GCA@lagrancolinaarquitectos.com
+                  </a>
                 </li>
                 <li className="flex items-center gap-2">
                   <MapPin className="h-4 w-4 text-[var(--accent-gold)] shrink-0" />

@@ -92,12 +92,12 @@ const organizationSchema = {
   "@type": "Organization",
   "name": "La Gran Colina Arquitectos — GCA Phygital",
   "legalName": "APONTE S.A.S.",
-  "taxID": "100120471-4",
+  "taxID": "1001204714-1",
   "url": "https://lagrancolinaarquitectos.com",
   "logo": "https://lagrancolinaarquitectos.com/brand/gca-logo-horizontal.png",
   "description":
     "Firma de arquitectura contemporánea y estudio phygital en Colombia. Proyectos arquitectónicos, placas inteligentes NFC/QR, menús digitales y productos digitales.",
-  "email": "contacto@lagrancolinaarquitectos.com",
+  "email": "GCA@lagrancolinaarquitectos.com",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Bogotá D.C.",

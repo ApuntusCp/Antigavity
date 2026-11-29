@@ -63,7 +63,7 @@ export default function GCAClient() {
 
   const [contact, setContact] = useState({
     phone: '+57 302 769 7935',
-    email: 'contacto@grancolinos.com',
+    email: 'GCA@lagrancolinaarquitectos.com',
     whatsappMessage: 'Hola Gran Colina Arquitectos, me gustaría agendar una consultoría privada de diseño.'
   });
 
