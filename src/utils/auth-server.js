@@ -1,4 +1,4 @@
-﻿import { adminAuth } from './firebase-admin';
+﻿import { adminAuth, adminDb } from './firebase-admin';
 
 /**
  * Valida la autorización de una solicitud Next.js.
@@ -18,16 +18,34 @@ export async function authenticateRequest(request) {
     // 1. Validar si es la clave de administración interna
     const adminSecret = process.env.ADMIN_SECRET_KEY;
     if (adminSecret && token === adminSecret) {
-      return { uid: 'admin', email: 'admin@grancolinos.com', isAdmin: true };
+      return { uid: 'admin', email: 'GCA@lagrancolinaarquitectos.com', isAdmin: true };
     }
 
     // 2. Validar como token de usuario de Firebase Auth
     try {
       const decoded = await adminAuth.verifyIdToken(token);
+      let isAdmin = !!decoded.admin;
+
+      if (!isAdmin && adminDb) {
+        try {
+          const [clientSnap, userSnap] = await Promise.all([
+            adminDb.collection('clients').doc(decoded.uid).get(),
+            adminDb.collection('users').doc(decoded.uid).get(),
+          ]);
+          const clientData = clientSnap.exists ? clientSnap.data() : null;
+          const userData = userSnap.exists ? userSnap.data() : null;
+          isAdmin =
+            clientData?.role === 'admin' ||
+            clientData?.isAdmin === true ||
+            userData?.role === 'admin' ||
+            userData?.isAdmin === true;
+        } catch {}
+      }
+
       return {
         uid: decoded.uid,
         email: decoded.email || null,
-        isAdmin: !!decoded.admin,
+        isAdmin,
       };
     } catch (_) {
       return null;
