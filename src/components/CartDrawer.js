@@ -70,7 +70,7 @@ export default function CartDrawer() {
             type="button"
             onClick={() => setIsCartOpen(false)}
             aria-label="Cerrar carrito"
-            className="rounded-full border border-white/15 p-2 text-[var(--blanco)] transition-colors hover:border-[var(--lima)] hover:text-[var(--lima)]"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-white/15 p-2 text-[var(--blanco)] transition-colors hover:border-[var(--lima)] hover:text-[var(--lima)]"
           >
             <X size={18} />
           </button>
@@ -120,6 +120,8 @@ export default function CartDrawer() {
                           src={item.images[0]}
                           alt={item.title || item.name || 'Producto GCA'}
                           fill
+                          sizes="80px"
+                          loading="lazy"
                           className="object-cover"
                         />
                       ) : (
@@ -157,7 +159,7 @@ export default function CartDrawer() {
                           type="button"
                           onClick={() => removeFromCart(key)}
                           aria-label={`Eliminar ${item.title || item.name || 'producto'} del carrito`}
-                          className="p-1 text-[var(--muted)] transition-colors hover:text-red-400"
+                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center p-2 text-[var(--muted)] transition-colors hover:text-red-400"
                         >
                           <Trash2 size={15} />
                         </button>
@@ -169,7 +171,7 @@ export default function CartDrawer() {
                             type="button"
                             onClick={() => updateQuantity(key, item.quantity - 1)}
                             aria-label="Disminuir cantidad"
-                            className="px-2.5 py-1 text-[var(--muted)] hover:text-[var(--lima)]"
+                            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-[var(--muted)] hover:text-[var(--lima)]"
                           >
                             <Minus size={13} />
                           </button>
@@ -178,7 +180,7 @@ export default function CartDrawer() {
                             type="button"
                             onClick={() => updateQuantity(key, item.quantity + 1)}
                             aria-label="Aumentar cantidad"
-                            className="px-2.5 py-1 text-[var(--muted)] hover:text-[var(--lima)]"
+                            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-[var(--muted)] hover:text-[var(--lima)]"
                           >
                             <Plus size={13} />
                           </button>

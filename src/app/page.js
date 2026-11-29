@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Sparkles, ShoppingBag, Compass, ArrowUpRight, BookOpen } from 'lucide-react';
 import { fetchProducts } from '../utils/firebase';
 import ShopBentoClient from '../components/gca/ShopBentoClient';
-import HeroProduct3D from '../components/gca/HeroProduct3D';
+import HeroProduct3DLoader from '../components/gca/HeroProduct3DLoader';
 
 export const revalidate = 60;
 
@@ -102,7 +102,7 @@ export default async function HomePage() {
           </div>
 
           <div className="lg:col-span-5">
-            <HeroProduct3D products={products} initialHeroSku={products[0]?.sku || 'placa-nfc-teca'} />
+            <HeroProduct3DLoader products={products} initialHeroSku={products[0]?.sku || 'placa-nfc-teca'} />
           </div>
         </div>
       </section>

@@ -98,7 +98,7 @@ export default function Header() {
               background: 'var(--accent-gold-gradient)',
               color: 'var(--text-on-accent)',
             }}
-            className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider transition-transform hover:scale-[1.02] ${
+            className={`relative inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider transition-transform hover:scale-[1.02] ${
               cartItemCount > 0 ? 'gca-pulse' : ''
             }`}
           >
@@ -115,7 +115,7 @@ export default function Header() {
             aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={mobileOpen}
             style={{ borderColor: 'var(--glass-border)', color: 'var(--text-primary)' }}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

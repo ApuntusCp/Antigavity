@@ -174,7 +174,14 @@ export default function PosterProductClient({ product }) {
 
               {hasImage && !isCustomizable ? (
                 <div className="relative h-72 w-72 sm:h-96 sm:w-96 overflow-hidden rounded-2xl">
-                  <Image src={product.images[0]} alt={product.name || product.title} fill className="object-contain" priority />
+                  <Image
+                    src={product.images[0]}
+                    alt={product.name || product.title}
+                    fill
+                    sizes="(max-width: 768px) 288px, 384px"
+                    className="object-contain"
+                    priority
+                  />
                 </div>
               ) : isCustomizable ? (
                 <div className="flex h-72 w-72 sm:h-80 sm:w-80 flex-col items-center justify-between rounded-3xl border-2 border-[var(--lima)]/80 bg-gradient-to-br from-[#141d0f] via-[#0c1109] to-[#070907] p-6 text-center shadow-[0_0_50px_rgba(200,255,46,0.14)]">

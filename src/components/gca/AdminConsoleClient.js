@@ -281,6 +281,29 @@ export default function AdminConsoleClient({ initialProducts = [], initialModule
                   className="w-full rounded-xl border border-white/15 bg-[var(--bg)] px-4 py-3 text-sm text-[var(--blanco)]"
                 />
               </label>
+
+              <label className="space-y-1.5 text-xs font-bold uppercase tracking-wider text-[var(--muted)] md:col-span-3">
+                <span>Imagen, GIF o Video de muestra (Imágenes/GIF máx. 2 MB · Video máx. 15 MB)</span>
+                <input
+                  type="file"
+                  accept="image/*,video/mp4,video/webm"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    const isVideo = file.type.startsWith('video/');
+                    const limitMb = isVideo ? 15 : 2;
+                    if (file.size > limitMb * 1024 * 1024) {
+                      setStatusMsg(
+                        `Aviso: "${file.name}" pesa ${(file.size / (1024 * 1024)).toFixed(1)} MB. Para que la tienda cargue rápido en móvil, usa máximo ${limitMb} MB.`
+                      );
+                      e.target.value = '';
+                      return;
+                    }
+                    setStatusMsg(`Archivo "${file.name}" validado (${(file.size / 1024).toFixed(0)} KB).`);
+                  }}
+                  className="block w-full text-xs text-[var(--muted)] file:mr-3 file:rounded-full file:border-0 file:bg-white/10 file:px-4 file:py-2.5 file:text-xs file:font-bold file:text-[var(--blanco)]"
+                />
+              </label>
             </div>
 
             <button

@@ -402,7 +402,14 @@ export default function CheckoutPage() {
                   <div key={item.cartItemKey || `${item.sku}-${idx}`} className="flex items-start gap-4">
                     <div className="w-16 h-16 bg-gray-100 dark:bg-gray-800 relative rounded-sm overflow-hidden border border-white/5 shrink-0">
                       {item.images?.[0] && (
-                        <Image src={item.images[0]} alt={item.title || item.name} fill className="object-cover" />
+                        <Image
+                          src={item.images[0]}
+                          alt={item.title || item.name}
+                          fill
+                          sizes="64px"
+                          loading="lazy"
+                          className="object-cover"
+                        />
                       )}
                       <div className="absolute -top-2 -right-2 bg-brand-gold text-brand-dark w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold z-10">
                         {item.quantity}

@@ -4,7 +4,14 @@ import { adminDb } from '@/utils/firebase-admin';
 export async function POST(request) {
   let body;
   try {
-    body = await request.json();
+    const rawText = await request.text();
+    if (Buffer.byteLength(rawText, 'utf8') > 2 * 1024 * 1024) {
+      return NextResponse.json(
+        { ok: false, error: 'El paquete excede el límite de 2 MB. Optimiza tus imágenes o GIFs antes de publicar.' },
+        { status: 413 }
+      );
+    }
+    body = JSON.parse(rawText);
   } catch {
     return NextResponse.json({ ok: false, error: 'JSON inválido.' }, { status: 400 });
   }
