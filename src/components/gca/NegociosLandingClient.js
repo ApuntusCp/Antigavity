@@ -74,7 +74,7 @@ export default function NegociosLandingClient({ cmsContent = null }) {
           }}
         />
         <div className="relative z-10 mx-auto max-w-6xl space-y-6">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[var(--lima)]/40 bg-[var(--bg-2)] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[var(--lima)]">
+          <span className="inline-flex items-center gap-2 rounded-none border border-[var(--lima)]/40 bg-[var(--bg-2)] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[var(--lima)]">
             <Store className="h-3.5 w-3.5" />
             <span>{content.badge}</span>
           </span>
@@ -92,7 +92,7 @@ export default function NegociosLandingClient({ cmsContent = null }) {
               href={buildWhatsAppUrl('Hola, quiero que me ayuden con mi negocio (Vitrina QR / Menú / Soluciones Colina).')}
               target="_blank"
               rel="noopener noreferrer"
-              className="gca-magnetic-btn inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--lima)] px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-[var(--tinta)] shadow-lg hover:bg-[var(--oro)]"
+              className="gca-magnetic-btn inline-flex min-h-[44px] items-center gap-2 rounded-none bg-[var(--lima)] px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-[var(--tinta)] shadow-lg hover:bg-[var(--oro)]"
             >
               <MessageCircle className="h-4 w-4" />
               <span>{content.heroCtaText}</span>
@@ -100,7 +100,7 @@ export default function NegociosLandingClient({ cmsContent = null }) {
 
             <a
               href="#paquetes"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/20 bg-[var(--bg-2)] px-6 py-3.5 text-sm font-bold uppercase tracking-wider text-[var(--blanco)] hover:border-[var(--oro)] hover:text-[var(--oro)]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-none border border-white/20 bg-[var(--bg-2)] px-6 py-3.5 text-sm font-bold uppercase tracking-wider text-[var(--blanco)] hover:border-[var(--oro)] hover:text-[var(--oro)]"
             >
               <span>Ver los 3 paquetes</span>
               <ArrowRight className="h-4 w-4" />
@@ -149,11 +149,11 @@ export default function NegociosLandingClient({ cmsContent = null }) {
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-black/50 text-[var(--lima)]">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-none bg-black/50 text-[var(--lima)]">
                       <Icon className="h-5 w-5" />
                     </span>
                     {pkg.tag && (
-                      <span className="rounded-full border border-[var(--oro)]/40 bg-[var(--oro)]/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--oro)]">
+                      <span className="rounded-none border border-[var(--oro)]/40 bg-[var(--oro)]/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[var(--oro)]">
                         {pkg.tag}
                       </span>
                     )}
@@ -191,7 +191,7 @@ export default function NegociosLandingClient({ cmsContent = null }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackWhatsAppClick('negocios_package', pkg.name)}
-                    className={`flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-bold uppercase tracking-wider transition-colors ${
+                    className={`flex min-h-[44px] w-full items-center justify-center gap-2 rounded-none px-5 py-3 text-xs font-bold uppercase tracking-wider transition-colors ${
                       highlight
                         ? 'bg-[var(--lima)] text-[var(--tinta)] hover:bg-[var(--oro)]'
                         : 'border border-white/25 bg-black/40 text-[var(--blanco)] hover:border-[var(--lima)] hover:text-[var(--lima)]'
@@ -226,7 +226,7 @@ export default function NegociosLandingClient({ cmsContent = null }) {
             {googleSteps.map((item, idx) => {
               const Icon = idx === 0 ? Search : idx === 1 ? MapPin : Star;
               return (
-                <div key={item.step} className="rounded-2xl border border-white/10 bg-black/35 p-6 space-y-3">
+                <div key={item.step} className="rounded-none border border-white/10 bg-black/35 p-6 space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="gca-font-display text-3xl text-[var(--oro)]">0{item.step}</span>
                     <Icon className="h-5 w-5 text-[var(--lima)]" />
@@ -258,7 +258,7 @@ export default function NegociosLandingClient({ cmsContent = null }) {
               <button
                 type="button"
                 onClick={() => setDemoTab('vitrina')}
-                className={`min-h-[44px] rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors ${
+                className={`min-h-[44px] rounded-none px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors ${
                   demoTab === 'vitrina'
                     ? 'bg-[var(--lima)] text-[var(--tinta)]'
                     : 'border border-white/20 bg-[var(--bg-2)] text-[var(--blanco)]'
@@ -269,7 +269,7 @@ export default function NegociosLandingClient({ cmsContent = null }) {
               <button
                 type="button"
                 onClick={() => setDemoTab('menu')}
-                className={`min-h-[44px] rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors ${
+                className={`min-h-[44px] rounded-none px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors ${
                   demoTab === 'menu'
                     ? 'bg-[var(--oro)] text-[var(--tinta)]'
                     : 'border border-white/20 bg-[var(--bg-2)] text-[var(--blanco)]'
@@ -284,7 +284,7 @@ export default function NegociosLandingClient({ cmsContent = null }) {
             <div className="w-full max-w-sm rounded-[2rem] border-2 border-white/20 bg-[#0a0e09] p-5 shadow-2xl">
               {demoTab === 'vitrina' ? (
                 <div className="space-y-4 text-center">
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--lima)]/15 text-[var(--lima)]">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-none bg-[var(--lima)]/15 text-[var(--lima)]">
                     <Store className="h-7 w-7" />
                   </div>
                   <div>
@@ -303,17 +303,17 @@ export default function NegociosLandingClient({ cmsContent = null }) {
                     <button
                       type="button"
                       onClick={() => setDemoTab('menu')}
-                      className="w-full min-h-[44px] rounded-xl bg-[var(--lima)] py-2.5 text-xs font-bold uppercase tracking-wider text-[var(--tinta)]"
+                      className="w-full min-h-[44px] rounded-none bg-[var(--lima)] py-2.5 text-xs font-bold uppercase tracking-wider text-[var(--tinta)]"
                     >
                       Ver carta y precios de hoy
                     </button>
-                    <div className="w-full rounded-xl border border-white/15 bg-white/5 py-2.5 text-xs font-semibold text-[var(--blanco)]">
+                    <div className="w-full rounded-none border border-white/15 bg-white/5 py-2.5 text-xs font-semibold text-[var(--blanco)]">
                       Pedir domicilio por WhatsApp
                     </div>
-                    <div className="w-full rounded-xl border border-white/15 bg-white/5 py-2.5 text-xs font-semibold text-[var(--blanco)]">
+                    <div className="w-full rounded-none border border-white/15 bg-white/5 py-2.5 text-xs font-semibold text-[var(--blanco)]">
                       Cómo llegar en Google Maps
                     </div>
-                    <div className="w-full rounded-xl border border-white/15 bg-white/5 py-2.5 text-xs font-semibold text-[var(--oro)]">
+                    <div className="w-full rounded-none border border-white/15 bg-white/5 py-2.5 text-xs font-semibold text-[var(--oro)]">
                       ★ Déjanos tu reseña en Google
                     </div>
                   </div>
@@ -334,7 +334,7 @@ export default function NegociosLandingClient({ cmsContent = null }) {
                         key={cat}
                         type="button"
                         onClick={() => setDemoCategory(cat)}
-                        className={`rounded-full px-3 py-1 text-[11px] font-bold ${
+                        className={`rounded-none px-3 py-1 text-[11px] font-bold ${
                           demoCategory === cat
                             ? 'bg-[var(--lima)] text-[var(--tinta)]'
                             : 'bg-white/10 text-[var(--muted)]'
@@ -349,7 +349,7 @@ export default function NegociosLandingClient({ cmsContent = null }) {
                     {filteredDemoMenu.map((item) => (
                       <div
                         key={item.name}
-                        className="flex items-center justify-between rounded-xl border border-white/10 bg-black/40 px-3.5 py-2.5 text-xs"
+                        className="flex items-center justify-between rounded-none border border-white/10 bg-black/40 px-3.5 py-2.5 text-xs"
                       >
                         <div>
                           <p className="font-semibold text-[var(--blanco)]">{item.name}</p>
@@ -410,7 +410,7 @@ export default function NegociosLandingClient({ cmsContent = null }) {
             return (
               <div
                 key={faq.q}
-                className="rounded-2xl border border-white/15 bg-[var(--bg-2)] overflow-hidden"
+                className="rounded-none border border-white/15 bg-[var(--bg-2)] overflow-hidden"
               >
                 <button
                   type="button"
@@ -447,14 +447,14 @@ export default function NegociosLandingClient({ cmsContent = null }) {
               href={buildWhatsAppUrl('Hola, quiero asesoría para mi negocio en Bogotá.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--lima)] px-7 py-3 text-xs font-bold uppercase tracking-wider text-[var(--tinta)] hover:bg-[var(--oro)]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-none bg-[var(--lima)] px-7 py-3 text-xs font-bold uppercase tracking-wider text-[var(--tinta)] hover:bg-[var(--oro)]"
             >
               <MessageCircle className="h-4 w-4" />
               <span>Escribir por WhatsApp</span>
             </a>
             <Link
               href="/shop"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-xs font-bold uppercase tracking-wider text-[var(--blanco)] hover:border-[var(--lima)]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-none border border-white/25 px-6 py-3 text-xs font-bold uppercase tracking-wider text-[var(--blanco)] hover:border-[var(--lima)]"
             >
               <span>Ver placas en la tienda</span>
             </Link>
@@ -468,7 +468,7 @@ export default function NegociosLandingClient({ cmsContent = null }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Cotizar por WhatsApp"
-        className="fixed bottom-4 right-4 z-40 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[var(--lima)] px-5 py-3 text-xs font-bold uppercase tracking-wider text-[var(--tinta)] shadow-2xl md:hidden"
+        className="fixed bottom-4 right-4 z-40 inline-flex min-h-[48px] items-center gap-2 rounded-none bg-[var(--lima)] px-5 py-3 text-xs font-bold uppercase tracking-wider text-[var(--tinta)] shadow-2xl md:hidden"
       >
         <MessageCircle className="h-4 w-4" />
         <span>WhatsApp</span>

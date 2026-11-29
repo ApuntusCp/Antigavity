@@ -341,7 +341,7 @@ export default function UmmaHubClient({ cmsData }) {
         />
         <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3.5 py-1.5 text-xs">
+            <div className="inline-flex flex-wrap items-center gap-2 rounded-none border border-[var(--glass-border)] bg-[var(--glass-surface)] px-3.5 py-1.5 text-xs">
               <Sparkles className="h-3.5 w-3.5 text-[var(--accent-gold)]" />
               <span className="font-semibold text-[var(--text-primary)]">
                 Blender 4.2 LTS (v{versionBlender}) · Autodesk Fusion (v{versionFusion})
@@ -360,7 +360,7 @@ export default function UmmaHubClient({ cmsData }) {
               <a
                 href="#planes"
                 style={{ backgroundColor: 'var(--web-cta-bg)', color: 'var(--web-cta-text)' }}
-                className="inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg transition-transform hover:scale-[1.02]"
+                className="inline-flex items-center gap-2 rounded-none px-6 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg transition-transform hover:scale-[1.02]"
               >
                 <span>Obtener licencia</span>
                 <ArrowUpRight className="h-4 w-4" />
@@ -368,7 +368,7 @@ export default function UmmaHubClient({ cmsData }) {
               <a
                 href="#demo"
                 style={{ borderColor: 'var(--glass-border)', color: 'var(--text-primary)' }}
-                className="inline-flex items-center gap-2 rounded-full border bg-[var(--glass-surface)] px-6 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider hover:border-[var(--accent-gold)]"
+                className="inline-flex items-center gap-2 rounded-none border bg-[var(--glass-surface)] px-6 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider hover:border-[var(--accent-gold)]"
               >
                 <Play className="h-4 w-4 text-[var(--accent-gold)]" />
                 <span>Ver demo</span>
@@ -376,15 +376,15 @@ export default function UmmaHubClient({ cmsData }) {
             </div>
 
             <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
-              <div className="rounded-xl border border-[var(--glass-border)] bg-[var(--glass-surface)] p-3.5">
+              <div className="rounded-none border border-[var(--glass-border)] bg-[var(--glass-surface)] p-3.5">
                 <p className="gca-tabular-nums text-xl font-bold text-[var(--accent-gold)]">57 / 57</p>
                 <p className="text-xs text-[var(--text-secondary)]">Pruebas verificadas en Blender 4.2.16 LTS</p>
               </div>
-              <div className="rounded-xl border border-[var(--glass-border)] bg-[var(--glass-surface)] p-3.5">
+              <div className="rounded-none border border-[var(--glass-border)] bg-[var(--glass-surface)] p-3.5">
                 <p className="gca-tabular-nums text-xl font-bold text-[var(--accent-gold)]">0 tokens</p>
                 <p className="text-xs text-[var(--text-secondary)]">Al editar PARAMS en Editor 3D</p>
               </div>
-              <div className="col-span-2 sm:col-span-1 rounded-xl border border-[var(--glass-border)] bg-[var(--glass-surface)] p-3.5">
+              <div className="col-span-2 sm:col-span-1 rounded-none border border-[var(--glass-border)] bg-[var(--glass-surface)] p-3.5">
                 <p className="gca-tabular-nums text-xl font-bold text-[var(--accent-gold)]">7 días</p>
                 <p className="text-xs text-[var(--text-secondary)]">Gracia offline en licencia comercial</p>
               </div>
@@ -395,14 +395,14 @@ export default function UmmaHubClient({ cmsData }) {
           <div className="lg:col-span-5">
             <div
               style={{ backgroundColor: 'var(--moss)', borderColor: 'var(--glass-border)' }}
-              className="rounded-2xl border p-5 shadow-2xl"
+              className="rounded-none border p-5 shadow-2xl"
             >
               <div className="flex items-center justify-between border-b border-[var(--glass-border)] pb-3">
                 <div className="flex items-center gap-2">
-                  <Image src="/brand/umma-logo-gradient.jpg" alt="Umma Arquitecta" width={28} height={28} className="rounded-md" />
+                  <Image src="/brand/umma-logo-gradient.jpg" alt="Umma Arquitecta" width={28} height={28} className="rounded-none" />
                   <span className="text-xs font-bold uppercase tracking-wider">Umma Arquitecta · Panel</span>
                 </div>
-                <span className="rounded-full bg-[var(--canopy)] px-2.5 py-0.5 text-[10px] font-bold uppercase text-[var(--accent-gold)]">
+                <span className="rounded-none bg-[var(--canopy)] px-2.5 py-0.5 text-[10px] font-bold uppercase text-[var(--accent-gold)]">
                   Demostración ilustrativa
                 </span>
               </div>
@@ -416,9 +416,9 @@ export default function UmmaHubClient({ cmsData }) {
                   type="text"
                   value={demoPrompt}
                   onChange={(e) => setDemoPrompt(e.target.value)}
-                  className="w-full rounded-lg border border-[var(--glass-border)] bg-[var(--bg-base)] px-3 py-2 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent-gold)]"
+                  className="w-full rounded-none border border-[var(--glass-border)] bg-[var(--bg-base)] px-3 py-2 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent-gold)]"
                 />
-                <div className="rounded-lg border border-[var(--glass-border)] bg-[var(--bg-base)] p-3 font-mono text-[11px] text-[var(--text-secondary)]">
+                <div className="rounded-none border border-[var(--glass-border)] bg-[var(--bg-base)] p-3 font-mono text-[11px] text-[var(--text-secondary)]">
                   <p className="text-[var(--status-ok)]">✓ Validador AST: APROBADO (allowlist segura)</p>
                   <p className="mt-1 text-[var(--accent-gold)]">PARAMS = &#123;&quot;w&quot;: 80.0, &quot;d&quot;: 60.0, &quot;h&quot;: 40.0, &quot;t&quot;: 5.0&#125;</p>
                   <p className="mt-1">def build(ctx, P): ...</p>
@@ -447,7 +447,7 @@ export default function UmmaHubClient({ cmsData }) {
               { title: 'Diseño Industrial', desc: 'Piezas paramétricas en mm (pernos, soportes, carcasas, bridas) modificables sin regenerar todo desde cero.' },
               { title: 'Makers y Estudiantes', desc: 'Prototipado rápido para impresión 3D (STL/3MF) y modo Local sin consumir tokens de API.' },
             ].map((card) => (
-              <div key={card.title} className="rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-base)] p-6">
+              <div key={card.title} className="rounded-none border border-[var(--glass-border)] bg-[var(--bg-base)] p-6">
                 <h3 className="text-lg font-bold text-[var(--accent-gold)]">{card.title}</h3>
                 <p className="mt-2 text-sm text-[var(--text-secondary)]">{card.desc}</p>
               </div>
@@ -468,7 +468,7 @@ export default function UmmaHubClient({ cmsData }) {
               { step: '03', title: 'Refina (0 tokens)', text: 'Ajusta cualquier medida en PARAMS desde el Editor 3D sin gastar tokens.' },
               { step: '04', title: 'Exporta', text: 'Genera OBJ, STL, 3MF, DXF o F3Z/STEP con verificación automática de archivo.' },
             ].map((s) => (
-              <div key={s.step} className="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-surface)] p-6">
+              <div key={s.step} className="rounded-none border border-[var(--glass-border)] bg-[var(--glass-surface)] p-6">
                 <span className="font-mono text-xs font-bold text-[var(--lima)]">{s.step}</span>
                 <h3 className="mt-2 text-lg font-bold">{s.title}</h3>
                 <p className="mt-2 text-sm text-[var(--text-secondary)]">{s.text}</p>
@@ -483,14 +483,14 @@ export default function UmmaHubClient({ cmsData }) {
         <div className="mx-auto max-w-5xl">
           <span className="gca-font-accent text-lg text-[var(--accent-gold)]">Demostración</span>
           <h2 className="gca-font-display mt-2 text-3xl sm:text-4xl">VIDEO DEMO (60 SEGUNDOS)</h2>
-          <div className="mt-6 overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-base)]">
+          <div className="mt-6 overflow-hidden rounded-none border border-[var(--glass-border)] bg-[var(--bg-base)]">
             {!videoLoaded ? (
               <div className="flex min-h-[300px] flex-col items-center justify-center p-8 text-center">
                 <button
                   type="button"
                   onClick={() => setVideoLoaded(true)}
                   style={{ backgroundColor: 'var(--web-cta-bg)', color: 'var(--web-cta-text)' }}
-                  className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-bold uppercase tracking-wider"
+                  className="inline-flex items-center gap-2 rounded-none px-6 py-3 text-xs font-bold uppercase tracking-wider"
                 >
                   <Play className="h-4 w-4" />
                   <span>Cargar demostración real</span>
@@ -524,13 +524,13 @@ export default function UmmaHubClient({ cmsData }) {
                 key={m.id}
                 type="button"
                 onClick={() => setLightboxItem(m)}
-                className="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-surface)] p-5 text-left transition hover:border-[var(--accent-gold)]"
+                className="rounded-none border border-[var(--glass-border)] bg-[var(--glass-surface)] p-5 text-left transition hover:border-[var(--accent-gold)]"
               >
-                <div className="flex h-36 items-center justify-center overflow-hidden rounded-xl border border-dashed border-[var(--glass-border)] bg-[var(--bg-base)] p-3 text-center">
+                <div className="flex h-36 items-center justify-center overflow-hidden rounded-none border border-dashed border-[var(--glass-border)] bg-[var(--bg-base)] p-3 text-center">
                   {(m.kind === 'image' || m.kind === 'gif') && m.url ? (
-                    <img src={m.url} alt={m.title || m.name} className="h-full w-full object-cover rounded-lg" />
+                    <img src={m.url} alt={m.title || m.name} className="h-full w-full object-cover rounded-none" />
                   ) : m.kind === 'video' && m.url ? (
-                    <video src={m.url} muted playsInline className="h-full w-full object-cover rounded-lg" />
+                    <video src={m.url} muted playsInline className="h-full w-full object-cover rounded-none" />
                   ) : (
                     <span className="text-xs text-[var(--text-muted)]">{m.note || 'Modelo 3D adjunto'}</span>
                   )}
@@ -546,7 +546,7 @@ export default function UmmaHubClient({ cmsData }) {
 
       {lightboxItem && (
         <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-          <div className="max-w-lg rounded-2xl border border-[var(--glass-border)] bg-[var(--moss)] p-6">
+          <div className="max-w-lg rounded-none border border-[var(--glass-border)] bg-[var(--moss)] p-6">
             <div className="flex items-start justify-between gap-4">
               <h3 className="text-xl font-bold text-[var(--accent-gold)]">{lightboxItem.name}</h3>
               <button type="button" onClick={() => setLightboxItem(null)} aria-label="Cerrar detalle">
@@ -581,7 +581,7 @@ export default function UmmaHubClient({ cmsData }) {
                       ? { backgroundColor: 'var(--web-cta-bg)', color: 'var(--web-cta-text)' }
                       : { borderColor: 'var(--glass-border)', backgroundColor: 'var(--bg-base)' }
                   }
-                  className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-wider"
+                  className="inline-flex items-center gap-2 rounded-none border px-4 py-2 text-xs font-bold uppercase tracking-wider"
                 >
                   <Icon className="h-4 w-4" />
                   <span>{t.title}</span>
@@ -590,12 +590,12 @@ export default function UmmaHubClient({ cmsData }) {
             })}
           </div>
 
-          <div className="mt-6 rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-base)] p-6 sm:p-8">
+          <div className="mt-6 rounded-none border border-[var(--glass-border)] bg-[var(--bg-base)] p-6 sm:p-8">
             <h3 className="text-2xl font-bold text-[var(--accent-gold)]">{currentTab.title}</h3>
             <p className="mt-2 text-sm sm:text-base text-[var(--text-secondary)]">{currentTab.summary}</p>
             <div className="mt-4 flex flex-wrap gap-2">
               {currentTab.commands.map((cmd) => (
-                <span key={cmd} className="rounded-md border border-[var(--glass-border)] bg-[var(--moss)] px-2.5 py-1 font-mono text-xs text-[var(--text-primary)]">
+                <span key={cmd} className="rounded-none border border-[var(--glass-border)] bg-[var(--moss)] px-2.5 py-1 font-mono text-xs text-[var(--text-primary)]">
                   {cmd}
                 </span>
               ))}
@@ -618,7 +618,7 @@ export default function UmmaHubClient({ cmsData }) {
           <span className="gca-font-accent text-lg text-[var(--accent-gold)]">Entornos Soportados</span>
           <h2 className="gca-font-display mt-2 text-3xl sm:text-4xl">PROGRAMAS Y FORMATOS</h2>
 
-          <div className="mt-8 overflow-x-auto rounded-2xl border border-[var(--glass-border)]">
+          <div className="mt-8 overflow-x-auto rounded-none border border-[var(--glass-border)]">
             <table className="w-full text-left text-sm">
               <thead className="bg-[var(--moss)] text-xs uppercase text-[var(--accent-gold)]">
                 <tr>
@@ -648,7 +648,7 @@ export default function UmmaHubClient({ cmsData }) {
             </table>
           </div>
 
-          <div className="mt-8 rounded-2xl border border-[var(--glass-border)] bg-[var(--moss)] p-6">
+          <div className="mt-8 rounded-none border border-[var(--glass-border)] bg-[var(--moss)] p-6">
             <h3 className="text-lg font-bold text-[var(--accent-gold)]">Próximamente: más plataformas</h3>
             <p className="mt-1 text-sm text-[var(--text-secondary)]">
               Déjanos tu correo para enterarte cuando anunciemos compatibilidad verificada con nuevos entornos CAD/BIM.
@@ -660,7 +660,7 @@ export default function UmmaHubClient({ cmsData }) {
                 value={notifyEmail}
                 onChange={(e) => setNotifyEmail(e.target.value)}
                 placeholder="tu@correo.com"
-                className="rounded-full border border-[var(--glass-border)] bg-[var(--bg-base)] px-4 py-2.5 text-sm outline-none focus:border-[var(--accent-gold)]"
+                className="rounded-none border border-[var(--glass-border)] bg-[var(--bg-base)] px-4 py-2.5 text-sm outline-none focus:border-[var(--accent-gold)]"
               />
               <label className="inline-flex items-center gap-2 text-xs text-[var(--text-secondary)]">
                 <input type="checkbox" checked={notifyConsent} onChange={(e) => setNotifyConsent(e.target.checked)} />
@@ -669,7 +669,7 @@ export default function UmmaHubClient({ cmsData }) {
               <button
                 type="submit"
                 style={{ backgroundColor: 'var(--web-cta-bg)', color: 'var(--web-cta-text)' }}
-                className="rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider"
+                className="rounded-none px-5 py-2.5 text-xs font-bold uppercase tracking-wider"
               >
                 Avisarme
               </button>
@@ -682,7 +682,7 @@ export default function UmmaHubClient({ cmsData }) {
       {/* 8 y 9. MOTORES DE IA, CONSUMO, SEGURIDAD Y PRIVACIDAD */}
       <section id="seguridad" className="border-t border-[var(--glass-border)] bg-[var(--moss)] px-5 py-16 sm:px-10">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 lg:grid-cols-2">
-          <div className="rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-base)] p-6">
+          <div className="rounded-none border border-[var(--glass-border)] bg-[var(--bg-base)] p-6">
             <Cpu className="h-6 w-6 text-[var(--accent-gold)]" />
             <h2 className="gca-font-display mt-3 text-2xl">MOTORES DE IA Y CONSUMO</h2>
             <p className="mt-2 text-sm text-[var(--text-secondary)]">
@@ -693,7 +693,7 @@ export default function UmmaHubClient({ cmsData }) {
               Nota honesta: al usar modo remoto, el prompt y un resumen ligero en mm viajan por HTTPS al proveedor que elijas. Las capas gratuitas de ciertos proveedores pueden usar prompts para entrenamiento.
             </p>
           </div>
-          <div className="rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-base)] p-6">
+          <div className="rounded-none border border-[var(--glass-border)] bg-[var(--bg-base)] p-6">
             <ShieldCheck className="h-6 w-6 text-[var(--status-ok)]" />
             <h2 className="gca-font-display mt-3 text-2xl">SEGURIDAD Y PRIVACIDAD</h2>
             <ul className="mt-3 space-y-2 text-sm text-[var(--text-secondary)]">
@@ -712,21 +712,21 @@ export default function UmmaHubClient({ cmsData }) {
           <h2 className="gca-font-display mt-2 text-3xl sm:text-4xl">PLANES Y PRECIOS</h2>
 
           {/* Mini-selector Elige tu plan */}
-          <div className="mt-6 rounded-2xl border border-[var(--glass-border)] bg-[var(--moss)] p-6">
+          <div className="mt-6 rounded-none border border-[var(--glass-border)] bg-[var(--moss)] p-6">
             <h3 className="text-sm font-bold uppercase tracking-wider text-[var(--accent-gold)]">
               Elige tu plan en 3 pasos
             </h3>
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <select value={quizFreq} onChange={(e) => setQuizFreq(e.target.value)} aria-label="Frecuencia de uso" className="rounded-lg border border-[var(--glass-border)] bg-[var(--bg-base)] p-2.5 text-sm">
+              <select value={quizFreq} onChange={(e) => setQuizFreq(e.target.value)} aria-label="Frecuencia de uso" className="rounded-none border border-[var(--glass-border)] bg-[var(--bg-base)] p-2.5 text-sm">
                 <option value="diario">Uso diario / profesional</option>
                 <option value="semanal">Uso semanal</option>
                 <option value="ocasional">Uso ocasional</option>
               </select>
-              <select value={quizTeam} onChange={(e) => setQuizTeam(e.target.value)} aria-label="Tipo de equipo" className="rounded-lg border border-[var(--glass-border)] bg-[var(--bg-base)] p-2.5 text-sm">
+              <select value={quizTeam} onChange={(e) => setQuizTeam(e.target.value)} aria-label="Tipo de equipo" className="rounded-none border border-[var(--glass-border)] bg-[var(--bg-base)] p-2.5 text-sm">
                 <option value="individual">1 diseñador / arquitecto</option>
                 <option value="estudio">Estudio / varios equipos</option>
               </select>
-              <select value={quizAi} onChange={(e) => setQuizAi(e.target.value)} aria-label="Preferencia de IA" className="rounded-lg border border-[var(--glass-border)] bg-[var(--bg-base)] p-2.5 text-sm">
+              <select value={quizAi} onChange={(e) => setQuizAi(e.target.value)} aria-label="Preferencia de IA" className="rounded-none border border-[var(--glass-border)] bg-[var(--bg-base)] p-2.5 text-sm">
                 <option value="creditos">Prefiero créditos incluidos</option>
                 <option value="byok">Tengo mi propia clave API (BYOK)</option>
               </select>
@@ -740,14 +740,14 @@ export default function UmmaHubClient({ cmsData }) {
             <button
               type="button"
               onClick={() => setBillingCycle('monthly')}
-              className={`rounded-full px-4 py-1.5 text-xs font-bold uppercase ${billingCycle === 'monthly' ? 'bg-[var(--accent-gold)] text-[var(--text-on-accent)]' : 'border border-[var(--glass-border)]'}`}
+              className={`rounded-none px-4 py-1.5 text-xs font-bold uppercase ${billingCycle === 'monthly' ? 'bg-[var(--accent-gold)] text-[var(--text-on-accent)]' : 'border border-[var(--glass-border)]'}`}
             >
               Mensual
             </button>
             <button
               type="button"
               onClick={() => setBillingCycle('annual')}
-              className={`rounded-full px-4 py-1.5 text-xs font-bold uppercase ${billingCycle === 'annual' ? 'bg-[var(--lima)] text-[var(--text-on-accent)]' : 'border border-[var(--glass-border)]'}`}
+              className={`rounded-none px-4 py-1.5 text-xs font-bold uppercase ${billingCycle === 'annual' ? 'bg-[var(--lima)] text-[var(--text-on-accent)]' : 'border border-[var(--glass-border)]'}`}
             >
               Anual (Comparador)
             </button>
@@ -762,7 +762,7 @@ export default function UmmaHubClient({ cmsData }) {
               <div
                 key={plan.name}
                 style={plan.highlight ? { borderColor: 'var(--lima)' } : { borderColor: 'var(--glass-border)' }}
-                className="flex flex-col justify-between rounded-2xl border bg-[var(--glass-surface)] p-6"
+                className="flex flex-col justify-between rounded-none border bg-[var(--glass-surface)] p-6"
               >
                 <div>
                   <h3 className="text-xl font-bold">{plan.name}</h3>
@@ -772,7 +772,7 @@ export default function UmmaHubClient({ cmsData }) {
                 <Link
                   href="/shop"
                   style={{ backgroundColor: 'var(--web-cta-bg)', color: 'var(--web-cta-text)' }}
-                  className="mt-6 inline-flex items-center justify-center rounded-full px-5 py-3 text-xs font-bold uppercase tracking-wider"
+                  className="mt-6 inline-flex items-center justify-center rounded-none px-5 py-3 text-xs font-bold uppercase tracking-wider"
                 >
                   Consultar / Adquirir
                 </Link>
@@ -791,10 +791,10 @@ export default function UmmaHubClient({ cmsData }) {
           <div>
             <h2 className="gca-font-display text-3xl">INSTALACIÓN LIMPIA</h2>
             <div className="mt-4 flex gap-2">
-              <button type="button" onClick={() => setInstallTab('blender')} className={`rounded-full px-4 py-1.5 text-xs font-bold uppercase ${installTab === 'blender' ? 'bg-[var(--accent-gold)] text-[var(--text-on-accent)]' : 'border border-[var(--glass-border)]'}`}>
+              <button type="button" onClick={() => setInstallTab('blender')} className={`rounded-none px-4 py-1.5 text-xs font-bold uppercase ${installTab === 'blender' ? 'bg-[var(--accent-gold)] text-[var(--text-on-accent)]' : 'border border-[var(--glass-border)]'}`}>
                 Blender 4.2 LTS
               </button>
-              <button type="button" onClick={() => setInstallTab('fusion')} className={`rounded-full px-4 py-1.5 text-xs font-bold uppercase ${installTab === 'fusion' ? 'bg-[var(--accent-gold)] text-[var(--text-on-accent)]' : 'border border-[var(--glass-border)]'}`}>
+              <button type="button" onClick={() => setInstallTab('fusion')} className={`rounded-none px-4 py-1.5 text-xs font-bold uppercase ${installTab === 'fusion' ? 'bg-[var(--accent-gold)] text-[var(--text-on-accent)]' : 'border border-[var(--glass-border)]'}`}>
                 Autodesk Fusion
               </button>
             </div>
@@ -813,7 +813,7 @@ export default function UmmaHubClient({ cmsData }) {
             )}
           </div>
 
-          <div id="descargas" className="rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-base)] p-6">
+          <div id="descargas" className="rounded-none border border-[var(--glass-border)] bg-[var(--bg-base)] p-6">
             <h2 className="gca-font-display text-3xl">DESCARGAS Y SHA-256</h2>
             <p className="mt-2 text-sm text-[var(--text-secondary)]">
               Versión verificada: <strong>Blender v{versionBlender}</strong> · <strong>Fusion v{versionFusion}</strong>
@@ -827,7 +827,7 @@ export default function UmmaHubClient({ cmsData }) {
             <Link
               href="/login"
               style={{ borderColor: 'var(--glass-border)' }}
-              className="mt-4 inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-bold uppercase tracking-wider hover:border-[var(--accent-gold)]"
+              className="mt-4 inline-flex items-center gap-2 rounded-none border px-5 py-2.5 text-xs font-bold uppercase tracking-wider hover:border-[var(--accent-gold)]"
             >
               <Lock className="h-4 w-4 text-[var(--accent-gold)]" />
               <span>Acceder como licenciado</span>
@@ -842,7 +842,7 @@ export default function UmmaHubClient({ cmsData }) {
           <h2 className="gca-font-display text-3xl sm:text-4xl">PREGUNTAS FRECUENTES</h2>
           <div className="mt-6 space-y-3">
             {FAQS.map((item, idx) => (
-              <div key={item.q} className="rounded-xl border border-[var(--glass-border)] bg-[var(--glass-surface)]">
+              <div key={item.q} className="rounded-none border border-[var(--glass-border)] bg-[var(--glass-surface)]">
                 <button
                   type="button"
                   onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
@@ -870,12 +870,12 @@ export default function UmmaHubClient({ cmsData }) {
               Correo: {cmsData?.supportEmail || 'GCA@lagrancolinaarquitectos.com'} · WhatsApp: +57 302 769 7935
             </p>
           </div>
-          <form onSubmit={handleSupportSubmit} className="space-y-3 rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-base)] p-6">
+          <form onSubmit={handleSupportSubmit} className="space-y-3 rounded-none border border-[var(--glass-border)] bg-[var(--bg-base)] p-6">
             <input type="text" name="website" value={supportForm.website} onChange={(e) => setSupportForm({ ...supportForm, website: e.target.value })} className="hidden" tabIndex={-1} autoComplete="off" />
-            <input type="text" required placeholder="Tu nombre" value={supportForm.name} onChange={(e) => setSupportForm({ ...supportForm, name: e.target.value })} className="w-full rounded-lg border border-[var(--glass-border)] bg-[var(--moss)] p-2.5 text-sm" />
-            <input type="email" required placeholder="Correo electrónico" value={supportForm.email} onChange={(e) => setSupportForm({ ...supportForm, email: e.target.value })} className="w-full rounded-lg border border-[var(--glass-border)] bg-[var(--moss)] p-2.5 text-sm" />
-            <textarea required rows={3} placeholder="Describe tu consulta o caso..." value={supportForm.message} onChange={(e) => setSupportForm({ ...supportForm, message: e.target.value })} className="w-full rounded-lg border border-[var(--glass-border)] bg-[var(--moss)] p-2.5 text-sm" />
-            <button type="submit" disabled={supportLoading} style={{ backgroundColor: 'var(--web-cta-bg)', color: 'var(--web-cta-text)' }} className="w-full rounded-full py-2.5 text-xs font-bold uppercase tracking-wider">
+            <input type="text" required placeholder="Tu nombre" value={supportForm.name} onChange={(e) => setSupportForm({ ...supportForm, name: e.target.value })} className="w-full rounded-none border border-[var(--glass-border)] bg-[var(--moss)] p-2.5 text-sm" />
+            <input type="email" required placeholder="Correo electrónico" value={supportForm.email} onChange={(e) => setSupportForm({ ...supportForm, email: e.target.value })} className="w-full rounded-none border border-[var(--glass-border)] bg-[var(--moss)] p-2.5 text-sm" />
+            <textarea required rows={3} placeholder="Describe tu consulta o caso..." value={supportForm.message} onChange={(e) => setSupportForm({ ...supportForm, message: e.target.value })} className="w-full rounded-none border border-[var(--glass-border)] bg-[var(--moss)] p-2.5 text-sm" />
+            <button type="submit" disabled={supportLoading} style={{ backgroundColor: 'var(--web-cta-bg)', color: 'var(--web-cta-text)' }} className="w-full rounded-none py-2.5 text-xs font-bold uppercase tracking-wider">
               {supportLoading ? 'Enviando...' : 'Enviar solicitud'}
             </button>
             {supportStatus && <p className="text-xs text-[var(--accent-gold)]">{supportStatus}</p>}
@@ -886,7 +886,7 @@ export default function UmmaHubClient({ cmsData }) {
       {/* 15 y 16. DESCARGOS LEGALES + CIERRE GCA PHYGITAL */}
       <section className="px-5 py-16 sm:px-10">
         <div className="mx-auto max-w-7xl space-y-10">
-          <div className="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-surface)] p-6 text-xs text-[var(--text-secondary)]">
+          <div className="rounded-none border border-[var(--glass-border)] bg-[var(--glass-surface)] p-6 text-xs text-[var(--text-secondary)]">
             <p className="font-bold text-[var(--text-primary)]">Descargos Legales y de No Afiliación</p>
             <p className="mt-2">
               Umma Arquitecta es un producto independiente de <strong>APONTE S.A.S.</strong> No está afiliado ni respaldado por Autodesk ni por la Blender Foundation. Los modelos y scripts generados por IA pueden contener errores y no sustituyen el criterio profesional ni son aptos para construcción o fabricación sin verificación por un profesional competente.
@@ -897,18 +897,18 @@ export default function UmmaHubClient({ cmsData }) {
             </div>
           </div>
 
-          <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-[var(--glass-border)] bg-[var(--moss)] p-8 sm:flex-row sm:items-center">
+          <div className="flex flex-col items-start justify-between gap-6 rounded-none border border-[var(--glass-border)] bg-[var(--moss)] p-8 sm:flex-row sm:items-center">
             <div>
               <span className="gca-font-accent text-lg text-[var(--accent-gold)]">Ecosistema Completo</span>
               <h2 className="gca-font-display mt-1 text-2xl sm:text-3xl">TAMBIÉN EN GCA PHYGITAL</h2>
               <p className="mt-1 text-sm text-[var(--text-secondary)]">Explora nuestras placas NFC/QR, menús digitales y portafolio arquitectónico.</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link href="/shop" style={{ backgroundColor: 'var(--web-cta-bg)', color: 'var(--web-cta-text)' }} className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider">
+              <Link href="/shop" style={{ backgroundColor: 'var(--web-cta-bg)', color: 'var(--web-cta-text)' }} className="inline-flex items-center gap-2 rounded-none px-5 py-2.5 text-xs font-bold uppercase tracking-wider">
                 <ShoppingBag className="h-4 w-4" />
                 <span>Ir a la Tienda</span>
               </Link>
-              <Link href="/proyectos" style={{ borderColor: 'var(--glass-border)' }} className="inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-bold uppercase tracking-wider">
+              <Link href="/proyectos" style={{ borderColor: 'var(--glass-border)' }} className="inline-flex items-center gap-2 rounded-none border px-5 py-2.5 text-xs font-bold uppercase tracking-wider">
                 <Compass className="h-4 w-4" />
                 <span>Ver Proyectos</span>
               </Link>

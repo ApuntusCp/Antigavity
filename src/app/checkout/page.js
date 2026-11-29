@@ -356,37 +356,37 @@ export default function CheckoutPage() {
               <div className="grid grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label htmlFor="checkout-firstName" className="text-[10px] font-bold tracking-widest uppercase text-gray-500">Nombre</label>
-                  <input id="checkout-firstName" required name="firstName" value={formData.firstName} onChange={handleChange} type="text" className="w-full bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 p-4 rounded-sm outline-none focus:border-brand-gold transition-colors text-sm" placeholder="Tu nombre" />
+                  <input id="checkout-firstName" required name="firstName" value={formData.firstName} onChange={handleChange} type="text" className="w-full bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 p-4 rounded-none outline-none focus:border-brand-gold transition-colors text-sm" placeholder="Tu nombre" />
                 </div>
                 <div className="space-y-2">
                   <label htmlFor="checkout-lastName" className="text-[10px] font-bold tracking-widest uppercase text-gray-500">Apellido</label>
-                  <input id="checkout-lastName" required name="lastName" value={formData.lastName} onChange={handleChange} type="text" className="w-full bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 p-4 rounded-sm outline-none focus:border-brand-gold transition-colors text-sm" placeholder="Tu apellido" />
+                  <input id="checkout-lastName" required name="lastName" value={formData.lastName} onChange={handleChange} type="text" className="w-full bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 p-4 rounded-none outline-none focus:border-brand-gold transition-colors text-sm" placeholder="Tu apellido" />
                 </div>
               </div>
 
               <div className="space-y-2">
                 <label htmlFor="checkout-email" className="text-[10px] font-bold tracking-widest uppercase text-gray-500">Correo Electrónico</label>
-                <input id="checkout-email" required name="email" value={formData.email} onChange={handleChange} type="email" readOnly={!!user} className={`w-full bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 p-4 rounded-sm outline-none focus:border-brand-gold transition-colors text-sm ${user ? 'opacity-70 cursor-not-allowed' : ''}`} placeholder="correo@ejemplo.com" />
+                <input id="checkout-email" required name="email" value={formData.email} onChange={handleChange} type="email" readOnly={!!user} className={`w-full bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 p-4 rounded-none outline-none focus:border-brand-gold transition-colors text-sm ${user ? 'opacity-70 cursor-not-allowed' : ''}`} placeholder="correo@ejemplo.com" />
               </div>
 
               <div className="space-y-2">
                 <label htmlFor="checkout-phone" className="text-[10px] font-bold tracking-widest uppercase text-gray-500">Teléfono / Celular</label>
-                <input id="checkout-phone" required name="phone" value={formData.phone} onChange={handleChange} type="tel" className="w-full bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 p-4 rounded-sm outline-none focus:border-brand-gold transition-colors text-sm" placeholder="302 000 0000" />
+                <input id="checkout-phone" required name="phone" value={formData.phone} onChange={handleChange} type="tel" className="w-full bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 p-4 rounded-none outline-none focus:border-brand-gold transition-colors text-sm" placeholder="302 000 0000" />
               </div>
 
               <div className="space-y-2">
                 <label htmlFor="checkout-address" className="text-[10px] font-bold tracking-widest uppercase text-gray-500">Dirección de Entrega</label>
-                <input id="checkout-address" required name="address" value={formData.address} onChange={handleChange} type="text" className="w-full bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 p-4 rounded-sm outline-none focus:border-brand-gold transition-colors text-sm" placeholder="Calle, Carrera, Apto, Barrio" />
+                <input id="checkout-address" required name="address" value={formData.address} onChange={handleChange} type="text" className="w-full bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 p-4 rounded-none outline-none focus:border-brand-gold transition-colors text-sm" placeholder="Calle, Carrera, Apto, Barrio" />
               </div>
 
               <div className="grid grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label htmlFor="checkout-city" className="text-[10px] font-bold tracking-widest uppercase text-gray-500">Ciudad</label>
-                  <input id="checkout-city" required name="city" value={formData.city} onChange={handleChange} type="text" className="w-full bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 p-4 rounded-sm outline-none focus:border-brand-gold transition-colors text-sm" placeholder="Ej: Bogotá" />
+                  <input id="checkout-city" required name="city" value={formData.city} onChange={handleChange} type="text" className="w-full bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 p-4 rounded-none outline-none focus:border-brand-gold transition-colors text-sm" placeholder="Ej: Bogotá" />
                 </div>
                 <div className="space-y-2">
                   <label htmlFor="checkout-department" className="text-[10px] font-bold tracking-widest uppercase text-gray-500">Departamento</label>
-                  <input id="checkout-department" required name="department" value={formData.department} onChange={handleChange} type="text" className="w-full bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 p-4 rounded-sm outline-none focus:border-brand-gold transition-colors text-sm" placeholder="Ej: Cundinamarca" />
+                  <input id="checkout-department" required name="department" value={formData.department} onChange={handleChange} type="text" className="w-full bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 p-4 rounded-none outline-none focus:border-brand-gold transition-colors text-sm" placeholder="Ej: Cundinamarca" />
                 </div>
               </div>
             </form>
@@ -394,13 +394,13 @@ export default function CheckoutPage() {
 
           {/* Resumen de Orden */}
           <div className="w-full lg:w-2/5">
-            <div className="bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 p-8 rounded-sm sticky top-32">
+            <div className="bg-white dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 p-8 rounded-none sticky top-32">
               <h2 className="font-tussilago text-2xl mb-6">Resumen del Pedido</h2>
               
               <div className="space-y-4 mb-6">
                 {cart.map((item, idx) => (
                   <div key={item.cartItemKey || `${item.sku}-${idx}`} className="flex items-start gap-4">
-                    <div className="w-16 h-16 bg-gray-100 dark:bg-gray-800 relative rounded-sm overflow-hidden border border-white/5 shrink-0">
+                    <div className="w-16 h-16 bg-gray-100 dark:bg-gray-800 relative rounded-none overflow-hidden border border-white/5 shrink-0">
                       {item.images?.[0] && (
                         <Image
                           src={item.images[0]}
@@ -411,7 +411,7 @@ export default function CheckoutPage() {
                           className="object-cover"
                         />
                       )}
-                      <div className="absolute -top-2 -right-2 bg-brand-gold text-brand-dark w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold z-10">
+                      <div className="absolute -top-2 -right-2 bg-brand-gold text-brand-dark w-5 h-5 rounded-none flex items-center justify-center text-[10px] font-bold z-10">
                         {item.quantity}
                       </div>
                     </div>
@@ -450,12 +450,12 @@ export default function CheckoutPage() {
                       onChange={(e) => setCouponCode(e.target.value)}
                       placeholder="Ej: GRANCOLINOS10"
                       aria-label="Código de cupón de descuento"
-                      className="flex-1 bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 p-3 rounded-sm outline-none focus:border-brand-gold text-sm uppercase"
+                      className="flex-1 bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 p-3 rounded-none outline-none focus:border-brand-gold text-sm uppercase"
                     />
                     <button 
                       type="button"
                       onClick={handleApplyCoupon}
-                      className="px-4 bg-brand-dark dark:bg-white text-white dark:text-brand-dark text-xs font-bold uppercase tracking-widest rounded-sm hover:opacity-80 transition-opacity"
+                      className="px-4 bg-brand-dark dark:bg-white text-white dark:text-brand-dark text-xs font-bold uppercase tracking-widest rounded-none hover:opacity-80 transition-opacity"
                     >
                       Aplicar
                     </button>
@@ -500,7 +500,7 @@ export default function CheckoutPage() {
                 form="checkout-form"
                 type="submit"
                 disabled={loading}
-                className="w-full py-5 bg-brand-gold text-brand-dark text-sm font-bold uppercase tracking-widest hover:bg-white transition-all rounded-sm shadow-[0_0_30px_rgba(212,175,55,0.2)] mt-8 flex items-center justify-center gap-2"
+                className="w-full py-5 bg-brand-gold text-brand-dark text-sm font-bold uppercase tracking-widest hover:bg-white transition-all rounded-none shadow-[0_0_30px_rgba(212,175,55,0.2)] mt-8 flex items-center justify-center gap-2"
               >
                 {loading ? 'Procesando...' : (
                   <>
@@ -537,7 +537,7 @@ export default function CheckoutPage() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
               transition={{ type: "spring", duration: 0.6 }}
-              className="relative w-full max-w-lg bg-[#0a0a0a] border border-white/10 rounded-2xl shadow-[0_0_50px_rgba(212,175,55,0.15)] overflow-hidden"
+              className="relative w-full max-w-lg bg-[#0a0a0a] border border-white/10 rounded-none shadow-[0_0_50px_rgba(212,175,55,0.15)] overflow-hidden"
             >
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-brand-gold to-transparent" />
               <button 
@@ -569,7 +569,7 @@ export default function CheckoutPage() {
                         type={showAuthPassword ? "text" : "password"} 
                         value={authPassword}
                         onChange={(e) => setAuthPassword(e.target.value)}
-                        className="w-full bg-white/5 border border-white/10 p-4 pl-12 rounded-lg outline-none focus:border-brand-gold focus:bg-white/10 transition-all text-white text-sm"
+                        className="w-full bg-white/5 border border-white/10 p-4 pl-12 rounded-none outline-none focus:border-brand-gold focus:bg-white/10 transition-all text-white text-sm"
                         placeholder="Crea una contraseña segura"
                       />
                       <button 
@@ -589,7 +589,7 @@ export default function CheckoutPage() {
                     type="button" 
                     onClick={handleRegisterAndCheckout}
                     disabled={registering || !authPassword}
-                    className="w-full py-4 bg-brand-gold text-black font-bold uppercase tracking-widest text-xs rounded-lg hover:bg-white transition-all flex items-center justify-center shadow-[0_0_20px_rgba(212,175,55,0.3)] hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-brand-gold"
+                    className="w-full py-4 bg-brand-gold text-black font-bold uppercase tracking-widest text-xs rounded-none hover:bg-white transition-all flex items-center justify-center shadow-[0_0_20px_rgba(212,175,55,0.3)] hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-brand-gold"
                   >
                     {registering ? 'Procesando...' : (isLoginMode ? 'Ingresar y Pagar' : 'Registrarme y Pagar')}
                   </button>
@@ -611,7 +611,7 @@ export default function CheckoutPage() {
                   <button 
                     type="button" 
                     onClick={handleGuestCheckout}
-                    className="w-full py-4 bg-transparent border border-white/10 text-gray-400 hover:text-white font-bold uppercase tracking-widest text-xs rounded-lg hover:bg-white/5 transition-colors"
+                    className="w-full py-4 bg-transparent border border-white/10 text-gray-400 hover:text-white font-bold uppercase tracking-widest text-xs rounded-none hover:bg-white/5 transition-colors"
                   >
                     Pagar como Invitado (Envío ${new Intl.NumberFormat('es-CO').format(baseShippingCost)})
                   </button>

@@ -36,14 +36,14 @@ export default function Footer() {
             <div className="flex flex-wrap gap-3 pt-2 text-xs text-[var(--text-secondary)]">
               <span
                 style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--glass-border)' }}
-                className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5"
+                className="inline-flex items-center gap-1.5 rounded-none border px-3 py-1.5"
               >
                 <Lock className="h-3.5 w-3.5 text-[var(--status-ok)]" />
                 Pagos seguros Bold (COP)
               </span>
               <span
                 style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--glass-border)' }}
-                className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5"
+                className="inline-flex items-center gap-1.5 rounded-none border px-3 py-1.5"
               >
                 <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent-gold)]" />
                 APONTE S.A.S. · NIT 1001204714-1

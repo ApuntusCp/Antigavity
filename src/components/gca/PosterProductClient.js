@@ -145,7 +145,7 @@ export default function PosterProductClient({ product }) {
           <span>Volver a la tienda</span>
         </Link>
         <span
-          className={`rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider ${
+          className={`rounded-none px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider ${
             isDigital ? 'bg-[var(--oro)] text-[var(--tinta)]' : 'bg-[var(--lima)] text-[var(--tinta)]'
           }`}
         >
@@ -161,7 +161,7 @@ export default function PosterProductClient({ product }) {
               type="button"
               onClick={() => setZoomed((z) => !z)}
               aria-label={zoomed ? 'Reducir zoom' : 'Ampliar zoom'}
-              className="absolute top-4 right-4 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/65 px-3.5 py-1.5 text-xs font-semibold text-[var(--blanco)] hover:border-[var(--lima)]"
+              className="absolute top-4 right-4 z-20 inline-flex items-center gap-1.5 rounded-none border border-white/20 bg-black/65 px-3.5 py-1.5 text-xs font-semibold text-[var(--blanco)] hover:border-[var(--lima)]"
             >
               <ZoomIn className="h-3.5 w-3.5" />
               <span>{zoomed ? '100%' : 'Zoom'}</span>
@@ -169,11 +169,11 @@ export default function PosterProductClient({ product }) {
 
             <div className={`relative transition-transform duration-500 ${zoomed ? 'scale-125' : 'scale-100'}`}>
               {nfcTriggered && (
-                <span aria-hidden="true" className="gca-nfc-wave absolute inset-0 rounded-full border-2 border-[var(--lima)]" />
+                <span aria-hidden="true" className="gca-nfc-wave absolute inset-0 rounded-none border-2 border-[var(--lima)]" />
               )}
 
               {hasImage && !isCustomizable ? (
-                <div className="relative h-72 w-72 sm:h-96 sm:w-96 overflow-hidden rounded-2xl">
+                <div className="relative h-72 w-72 sm:h-96 sm:w-96 overflow-hidden rounded-none">
                   <Image
                     src={product.images[0]}
                     alt={product.name || product.title}
@@ -195,10 +195,10 @@ export default function PosterProductClient({ product }) {
                       <img
                         src={logoPreview}
                         alt={`Logo de ${previewLabel}`}
-                        className="h-12 w-12 rounded-lg object-contain bg-white/10 p-1"
+                        className="h-12 w-12 rounded-none object-contain bg-white/10 p-1"
                       />
                     ) : (
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-dashed border-white/25 text-[10px] text-[var(--muted)]">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-none border border-dashed border-white/25 text-[10px] text-[var(--muted)]">
                         LOGO
                       </div>
                     )}
@@ -208,7 +208,7 @@ export default function PosterProductClient({ product }) {
                   </div>
 
                   <div className="flex flex-col items-center gap-1.5">
-                    <div className="flex h-20 w-20 items-center justify-center rounded-xl border border-white/30 bg-white p-2">
+                    <div className="flex h-20 w-20 items-center justify-center rounded-none border border-white/30 bg-white p-2">
                       <div className="grid h-full w-full grid-cols-3 gap-1">
                         <span className="bg-black rounded-xs" />
                         <span className="bg-transparent" />
@@ -258,7 +258,7 @@ export default function PosterProductClient({ product }) {
                 <button
                   type="button"
                   onClick={() => setNfcTriggered((v) => !v)}
-                  className="gca-magnetic-btn gca-font-editorial inline-flex items-center gap-2 rounded-full border border-[var(--lima)] bg-black/70 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[var(--lima)] hover:bg-[var(--lima)] hover:text-[var(--tinta)]"
+                  className="gca-magnetic-btn gca-font-editorial inline-flex items-center gap-2 rounded-none border border-[var(--lima)] bg-black/70 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[var(--lima)] hover:bg-[var(--lima)] hover:text-[var(--tinta)]"
                 >
                   <Smartphone className="h-4 w-4" />
                   <span>{nfcTriggered ? 'Menú / Portafolio abierto ✓' : 'Simular acercar celular (NFC/QR)'}</span>
@@ -303,7 +303,7 @@ export default function PosterProductClient({ product }) {
                         key={variant.id}
                         type="button"
                         onClick={() => setSelectedVariant(variant)}
-                        className={`rounded-2xl border p-4 text-left transition-colors ${
+                        className={`rounded-none border p-4 text-left transition-colors ${
                           active
                             ? 'border-[var(--lima)] bg-[var(--lima)]/10'
                             : 'border-white/15 bg-[var(--bg-2)] hover:border-white/35'
@@ -320,7 +320,7 @@ export default function PosterProductClient({ product }) {
 
             {/* Personalización de placa */}
             {isCustomizable && (
-              <div className="mt-7 rounded-2xl border border-[var(--lima)]/35 bg-[var(--bg-2)] p-5 space-y-4">
+              <div className="mt-7 rounded-none border border-[var(--lima)]/35 bg-[var(--bg-2)] p-5 space-y-4">
                 <div>
                   <h2 className="gca-font-editorial text-xs font-bold uppercase tracking-widest text-[var(--lima)]">
                     Personaliza tu placa
@@ -344,7 +344,7 @@ export default function PosterProductClient({ product }) {
                       if (formErrors.businessName) setFormErrors((p) => ({ ...p, businessName: '' }));
                     }}
                     placeholder="Ej: Panadería La Esquina"
-                    className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm text-[var(--blanco)] outline-none focus:border-[var(--lima)]"
+                    className="w-full rounded-none border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm text-[var(--blanco)] outline-none focus:border-[var(--lima)]"
                   />
                   {formErrors.businessName && (
                     <p className="flex items-center gap-1 text-xs text-red-400">
@@ -368,7 +368,7 @@ export default function PosterProductClient({ product }) {
                       if (formErrors.targetUrl) setFormErrors((p) => ({ ...p, targetUrl: '' }));
                     }}
                     placeholder="https://wa.me/573027697935"
-                    className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm text-[var(--blanco)] outline-none focus:border-[var(--lima)]"
+                    className="w-full rounded-none border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm text-[var(--blanco)] outline-none focus:border-[var(--lima)]"
                   />
                   {formErrors.targetUrl && (
                     <p className="flex items-center gap-1 text-xs text-red-400">
@@ -388,7 +388,7 @@ export default function PosterProductClient({ product }) {
                     type="file"
                     accept="image/png,image/jpeg,image/webp,image/svg+xml"
                     onChange={handleLogoChange}
-                    className="block w-full text-xs text-[var(--muted)] file:mr-3 file:rounded-full file:border-0 file:bg-white/10 file:px-3.5 file:py-2 file:text-xs file:font-semibold file:text-[var(--blanco)] hover:file:bg-[var(--lima)] hover:file:text-[var(--tinta)]"
+                    className="block w-full text-xs text-[var(--muted)] file:mr-3 file:rounded-none file:border-0 file:bg-white/10 file:px-3.5 file:py-2 file:text-xs file:font-semibold file:text-[var(--blanco)] hover:file:bg-[var(--lima)] hover:file:text-[var(--tinta)]"
                   />
                   {logoName && <p className="text-xs text-[var(--lima)]">Archivo cargado: {logoName}</p>}
                   {formErrors.logo && (
@@ -402,7 +402,7 @@ export default function PosterProductClient({ product }) {
             )}
 
             {/* Bloque de entrega transparente */}
-            <div className="mt-7 rounded-2xl border border-white/15 bg-[var(--bg-2)] p-5 space-y-2.5">
+            <div className="mt-7 rounded-none border border-white/15 bg-[var(--bg-2)] p-5 space-y-2.5">
               <div className="flex items-center gap-2 text-sm font-bold text-[var(--blanco)]">
                 {isDigital ? <Download className="h-4 w-4 text-[var(--oro)]" /> : <Truck className="h-4 w-4 text-[var(--lima)]" />}
                 <span>{isDigital ? 'Descarga digital inmediata protegida' : 'Producción y envío en Colombia'}</span>
@@ -444,7 +444,7 @@ export default function PosterProductClient({ product }) {
             <button
               type="button"
               onClick={handleAdd}
-              className="gca-magnetic-btn gca-font-editorial flex w-full items-center justify-center gap-2 rounded-full bg-[var(--lima)] py-4 text-sm font-bold uppercase tracking-widest text-[var(--tinta)] hover:bg-[var(--oro)]"
+              className="gca-magnetic-btn gca-font-editorial flex w-full items-center justify-center gap-2 rounded-none bg-[var(--lima)] py-4 text-sm font-bold uppercase tracking-widest text-[var(--tinta)] hover:bg-[var(--oro)]"
             >
               <ShoppingBag className="h-4 w-4" />
               <span>Añadir al carrito · {formatCOP(activePrice)}</span>

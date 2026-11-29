@@ -56,7 +56,7 @@ export default function NosotrosPage() {
           </div>
           <Link
             href="/contacto"
-            className="gca-font-editorial inline-flex items-center gap-2 rounded-full bg-[var(--lima)] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[var(--tinta)]"
+            className="gca-font-editorial inline-flex items-center gap-2 rounded-none bg-[var(--lima)] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[var(--tinta)]"
           >
             <span>Contáctanos</span>
             <ArrowUpRight className="h-4 w-4" />

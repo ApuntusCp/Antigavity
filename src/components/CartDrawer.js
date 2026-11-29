@@ -53,7 +53,7 @@ export default function CartDrawer() {
         {/* Header */}
         <div className="flex items-center justify-between border-b border-white/10 bg-[var(--bg-2)] px-6 py-5 shrink-0">
           <div className="flex items-center gap-3">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--lima)] text-[var(--tinta)]">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-none bg-[var(--lima)] text-[var(--tinta)]">
               <ShoppingBag size={18} />
             </span>
             <div>
@@ -92,7 +92,7 @@ export default function CartDrawer() {
               <Link
                 href="/shop"
                 onClick={() => setIsCartOpen(false)}
-                className="gca-font-editorial rounded-full bg-[var(--lima)] px-7 py-3 text-xs font-bold uppercase tracking-widest text-[var(--tinta)] hover:bg-[var(--oro)]"
+                className="gca-font-editorial rounded-none bg-[var(--lima)] px-7 py-3 text-xs font-bold uppercase tracking-widest text-[var(--tinta)] hover:bg-[var(--oro)]"
               >
                 Ir a la tienda
               </Link>
@@ -112,9 +112,9 @@ export default function CartDrawer() {
                 return (
                   <div
                     key={key}
-                    className="flex gap-4 rounded-2xl border border-white/10 bg-[var(--bg-2)] p-4 transition-colors hover:border-[var(--lima)]/40"
+                    className="flex gap-4 rounded-none border border-white/10 bg-[var(--bg-2)] p-4 transition-colors hover:border-[var(--lima)]/40"
                   >
-                    <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-black/50 flex items-center justify-center">
+                    <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-none border border-white/10 bg-black/50 flex items-center justify-center">
                       {item.images && item.images.length > 0 ? (
                         <Image
                           src={item.images[0]}
@@ -134,7 +134,7 @@ export default function CartDrawer() {
                     <div className="flex flex-1 flex-col justify-between">
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <span className="inline-block rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--lima)]">
+                          <span className="inline-block rounded-none bg-white/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--lima)]">
                             {typeLabel}
                           </span>
                           <h3 className="mt-1 text-sm font-bold text-[var(--blanco)] line-clamp-1">
@@ -144,7 +144,7 @@ export default function CartDrawer() {
                             <p className="text-xs text-[var(--muted)]">{item.variantName}</p>
                           )}
                           {item.customization?.businessName && (
-                            <div className="mt-1.5 space-y-0.5 rounded-lg border border-white/10 bg-black/30 px-2.5 py-1.5 text-[11px] text-[var(--muted)]">
+                            <div className="mt-1.5 space-y-0.5 rounded-none border border-white/10 bg-black/30 px-2.5 py-1.5 text-[11px] text-[var(--muted)]">
                               <p className="text-[var(--blanco)] font-medium truncate">
                                 Negocio: {item.customization.businessName}
                               </p>
@@ -166,7 +166,7 @@ export default function CartDrawer() {
                       </div>
 
                       <div className="mt-3 flex items-center justify-between gap-3">
-                        <div className="inline-flex items-center rounded-full border border-white/15 bg-black/40">
+                        <div className="inline-flex items-center rounded-none border border-white/15 bg-black/40">
                           <button
                             type="button"
                             onClick={() => updateQuantity(key, item.quantity - 1)}
@@ -226,7 +226,7 @@ export default function CartDrawer() {
               >
                 <button
                   type="button"
-                  className="gca-magnetic-btn gca-font-editorial w-full rounded-full bg-[var(--lima)] py-3.5 text-xs font-bold uppercase tracking-widest text-[var(--tinta)] hover:bg-[var(--oro)]"
+                  className="gca-magnetic-btn gca-font-editorial w-full rounded-none bg-[var(--lima)] py-3.5 text-xs font-bold uppercase tracking-widest text-[var(--tinta)] hover:bg-[var(--oro)]"
                 >
                   Finalizar compra en línea
                 </button>
@@ -237,7 +237,7 @@ export default function CartDrawer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackWhatsAppClick('cart_drawer', 'pedido_carrito')}
-                className="gca-font-editorial flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-black/40 py-3 text-xs font-bold uppercase tracking-widest text-[var(--blanco)] hover:border-[var(--lima)] hover:text-[var(--lima)]"
+                className="gca-font-editorial flex w-full items-center justify-center gap-2 rounded-none border border-white/20 bg-black/40 py-3 text-xs font-bold uppercase tracking-widest text-[var(--blanco)] hover:border-[var(--lima)] hover:text-[var(--lima)]"
               >
                 <MessageCircle size={15} />
                 <span>Pedir por WhatsApp</span>

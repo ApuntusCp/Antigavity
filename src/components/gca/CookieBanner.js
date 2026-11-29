@@ -50,14 +50,14 @@ export default function CookieBanner() {
         <button
           type="button"
           onClick={() => handleChoice('essential')}
-          className="rounded-full border border-white/25 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[var(--blanco)] hover:border-[var(--oro)]"
+          className="rounded-none border border-white/25 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[var(--blanco)] hover:border-[var(--oro)]"
         >
           Solo esenciales
         </button>
         <button
           type="button"
           onClick={() => handleChoice('accepted')}
-          className="rounded-full bg-[var(--lima)] px-5 py-2 text-xs font-bold uppercase tracking-wider text-[var(--tinta)] hover:bg-[var(--oro)]"
+          className="rounded-none bg-[var(--lima)] px-5 py-2 text-xs font-bold uppercase tracking-wider text-[var(--tinta)] hover:bg-[var(--oro)]"
         >
           Aceptar analítica
         </button>

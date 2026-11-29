@@ -97,7 +97,7 @@ function SuccessContent() {
 
   return (
     <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-6">
-      <div className="w-24 h-24 bg-green-500/20 rounded-full flex items-center justify-center mb-8 border border-green-500/50 shadow-[0_0_50px_rgba(34,197,94,0.3)]">
+      <div className="w-24 h-24 bg-green-500/20 rounded-none flex items-center justify-center mb-8 border border-green-500/50 shadow-[0_0_50px_rgba(34,197,94,0.3)]">
         <CheckCircle size={48} className="text-green-500" />
       </div>
       
@@ -109,7 +109,7 @@ function SuccessContent() {
       </p>
 
       {order?.status === 'paid' && Array.isArray(order?.items) && order.items.some((i) => i.productType === 'digital' || i.productType === 'pack') && (
-        <div className="mb-10 w-full max-w-lg rounded-2xl border border-[var(--lima)]/40 bg-[var(--bg-2)] p-6 text-left">
+        <div className="mb-10 w-full max-w-lg rounded-none border border-[var(--lima)]/40 bg-[var(--bg-2)] p-6 text-left">
           <p className="gca-font-editorial text-xs font-bold uppercase tracking-widest text-[var(--lima)] mb-3">
             Descargas digitales protegidas (enlace temporal 15 min)
           </p>
@@ -125,7 +125,7 @@ function SuccessContent() {
                       type="button"
                       onClick={() => handleDigitalDownload(sku)}
                       disabled={downloadingSku === sku}
-                      className="inline-flex items-center gap-2 rounded-full bg-[var(--lima)] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[var(--tinta)] hover:bg-[var(--oro)] disabled:opacity-50"
+                      className="inline-flex items-center gap-2 rounded-none bg-[var(--lima)] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[var(--tinta)] hover:bg-[var(--oro)] disabled:opacity-50"
                     >
                       <Download size={14} />
                       <span>{downloadingSku === sku ? 'Generando...' : 'Descargar'}</span>
@@ -138,10 +138,10 @@ function SuccessContent() {
       )}
 
       <div className="flex flex-wrap justify-center gap-4">
-        <Link href="/shop" className="px-8 py-4 rounded-full bg-[var(--lima)] text-[var(--tinta)] font-bold uppercase tracking-widest text-xs hover:bg-[var(--oro)] transition-all">
+        <Link href="/shop" className="px-8 py-4 rounded-none bg-[var(--lima)] text-[var(--tinta)] font-bold uppercase tracking-widest text-xs hover:bg-[var(--oro)] transition-all">
           Seguir Comprando
         </Link>
-        <Link href="/" className="px-8 py-4 rounded-full bg-transparent border border-white/25 text-white font-bold uppercase tracking-widest text-xs hover:border-[var(--lima)] transition-all flex items-center gap-2">
+        <Link href="/" className="px-8 py-4 rounded-none bg-transparent border border-white/25 text-white font-bold uppercase tracking-widest text-xs hover:border-[var(--lima)] transition-all flex items-center gap-2">
           Volver al Inicio <ArrowRight size={14} />
         </Link>
       </div>

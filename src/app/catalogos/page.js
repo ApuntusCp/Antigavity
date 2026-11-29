@@ -53,7 +53,7 @@ export default async function CatalogosPage() {
     <div className="min-h-screen bg-[var(--bg)] px-5 pt-28 pb-24 text-[var(--blanco)] sm:px-10">
       <div className="mx-auto max-w-7xl space-y-14">
         <header className="max-w-3xl space-y-4">
-          <span className="gca-font-editorial inline-flex items-center gap-2 rounded-full border border-[var(--oro)]/40 bg-[var(--bg-2)] px-4 py-1 text-xs font-bold uppercase tracking-[0.25em] text-[var(--oro)]">
+          <span className="gca-font-editorial inline-flex items-center gap-2 rounded-none border border-[var(--oro)]/40 bg-[var(--bg-2)] px-4 py-1 text-xs font-bold uppercase tracking-[0.25em] text-[var(--oro)]">
             <BookOpen className="h-3.5 w-3.5" />
             <span>Biblioteca de Catálogos</span>
           </span>
@@ -90,7 +90,7 @@ export default async function CatalogosPage() {
                   </div>
                   <Link
                     href="/shop"
-                    className="gca-font-editorial inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[var(--blanco)] hover:border-[var(--lima)] hover:text-[var(--lima)]"
+                    className="gca-font-editorial inline-flex items-center gap-2 rounded-none border border-white/20 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[var(--blanco)] hover:border-[var(--lima)] hover:text-[var(--lima)]"
                   >
                     <span>Ver todos en tienda</span>
                     <ArrowUpRight className="h-4 w-4" />
@@ -102,7 +102,7 @@ export default async function CatalogosPage() {
                     <Link
                       key={item.sku}
                       href={`/product/${encodeURIComponent(item.sku)}`}
-                      className="group flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/40 p-5 transition-colors hover:border-[var(--lima)]"
+                      className="group flex items-center justify-between gap-4 rounded-none border border-white/10 bg-black/40 p-5 transition-colors hover:border-[var(--lima)]"
                     >
                       <div className="flex items-start gap-3">
                         <span className="mt-1 text-[var(--lima)]">

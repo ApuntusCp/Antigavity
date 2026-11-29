@@ -24,7 +24,7 @@ export default function PrivacyPage() {
     <div className="min-h-screen bg-[var(--bg)] px-5 pt-28 pb-24 text-[var(--blanco)] sm:px-10">
       <article className="mx-auto max-w-3xl space-y-6">
         {isTestEnv && (
-          <div className="rounded-2xl border border-[var(--oro)] bg-[var(--oro)]/15 px-4 py-3 text-xs font-bold uppercase tracking-widest text-[var(--oro)]">
+          <div className="rounded-none border border-[var(--oro)] bg-[var(--oro)]/15 px-4 py-3 text-xs font-bold uppercase tracking-widest text-[var(--oro)]">
             BORRADOR — REVISAR CON ABOGADO ANTES DE PUBLICACIÓN DEFINITIVA
           </div>
         )}
