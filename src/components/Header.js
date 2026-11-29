@@ -11,7 +11,7 @@ import ThemeToggle from './gca/ThemeToggle';
 
 const NAV_LINKS = [
   { href: '/', label: 'Inicio' },
-  { href: '/negocios', label: 'Para Negocios' },
+  { href: '/negocios', label: 'Negocios' },
   { href: '/Umma_Arquitecta/', label: 'Umma' },
   { href: '/proyectos', label: 'Proyectos' },
   { href: '/shop', label: 'Tienda' },
@@ -36,40 +36,34 @@ export default function Header() {
 
   return (
     <header
-      style={{
-        backgroundColor: compact ? 'var(--glass-elevated)' : 'var(--glass-surface)',
-        borderColor: 'var(--glass-border)',
-      }}
-      className={`fixed top-0 left-0 right-0 z-40 border-b backdrop-blur-xl transition-all duration-300 ${
-        compact ? 'py-2' : 'py-3'
+      className={`fixed top-0 left-0 right-0 z-40 border-b-[3px] border-[var(--lima)] bg-[#070907] text-[var(--blanco)] transition-all duration-200 ${
+        compact ? 'py-2 shadow-[0_4px_0_0_var(--oro)]' : 'py-2.5'
       }`}
     >
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        {/* Solo Logo GCA con animación */}
+      <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-2 sm:gap-3 px-3 sm:px-5 lg:px-6">
+        {/* Solo Logo GCA — Bloque Brutalista */}
         <Link href="/" aria-label="Inicio — GCA" className="relative z-20 shrink-0 group">
           <motion.div
-            whileHover={{ scale: 1.07 }}
-            whileTap={{ scale: 0.96 }}
-            transition={{ type: 'spring', stiffness: 400, damping: 24 }}
-            className="relative flex items-center rounded-xl px-1.5 py-1 transition-shadow duration-300 group-hover:drop-shadow-[0_0_14px_rgba(232,185,49,0.45)]"
+            whileHover={{ x: -2, y: -2 }}
+            whileTap={{ x: 2, y: 2 }}
+            transition={{ type: 'spring', stiffness: 500, damping: 25 }}
+            className="flex items-center border-2 border-[var(--oro)] bg-[#0E140B] px-2.5 py-1 shadow-[4px_4px_0px_0px_var(--oro)] transition-shadow group-hover:shadow-[5px_5px_0px_0px_var(--lima)] group-hover:border-[var(--lima)]"
           >
             <Image
               src="/brand/gca-logo-horizontal.png"
               alt="Logo GCA"
-              width={108}
-              height={34}
+              width={96}
+              height={30}
               priority
-              className={`w-auto object-contain transition-all duration-300 ${
-                compact ? 'h-7' : 'h-8'
-              }`}
+              className="h-7 w-auto object-contain"
             />
           </motion.div>
         </Link>
 
-        {/* Navegación Desktop Interactiva (sin solapamientos ni cortes) */}
+        {/* Navegación Desktop Brutalista */}
         <nav
           aria-label="Navegación principal"
-          className="hidden lg:flex flex-1 items-center justify-center gap-0.5 xl:gap-1.5"
+          className="hidden lg:flex flex-1 items-center justify-center gap-1 xl:gap-1.5"
         >
           {NAV_LINKS.map((item) => {
             const active =
@@ -81,22 +75,15 @@ export default function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="relative shrink-0 whitespace-nowrap rounded-full px-2 xl:px-2.5 py-2 text-[10.5px] xl:text-[11px] font-semibold uppercase tracking-wide transition-colors"
+                className="relative shrink-0 whitespace-nowrap"
               >
-                {active && (
-                  <motion.span
-                    layoutId="header-active-pill"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    className="absolute inset-0 rounded-full border border-[var(--accent-gold)]/45 bg-[var(--accent-gold)]/12"
-                  />
-                )}
                 <motion.span
-                  whileHover={{ y: -1 }}
-                  whileTap={{ scale: 0.96 }}
-                  className={`relative z-10 inline-block transition-colors duration-200 ${
+                  whileHover={{ y: -2 }}
+                  whileTap={{ y: 1 }}
+                  className={`inline-flex items-center border-2 px-2 xl:px-2.5 py-1.5 font-mono text-[10.5px] xl:text-[11px] font-bold uppercase tracking-wider transition-colors ${
                     active
-                      ? 'text-[var(--accent-gold)]'
-                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                      ? 'border-[#070907] bg-[var(--lima)] text-[#070907] shadow-[3px_3px_0px_0px_var(--oro)]'
+                      : 'border-white/20 bg-[#0E140B] text-[var(--blanco)] hover:border-[var(--lima)] hover:text-[var(--lima)] hover:shadow-[3px_3px_0px_0px_var(--lima)]'
                   }`}
                 >
                   {item.label}
@@ -106,21 +93,17 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Acciones animadas */}
-        <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+        {/* Acciones Brutalistas (con margen limpio a la derecha) */}
+        <div className="flex shrink-0 items-center gap-2 pr-1">
           <ThemeToggle />
 
           <motion.button
             type="button"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ x: -2, y: -2 }}
+            whileTap={{ x: 2, y: 2 }}
             onClick={() => setIsCartOpen(true)}
             aria-label={`Abrir carrito (${cartItemCount} productos)`}
-            style={{
-              background: 'var(--accent-gold-gradient)',
-              color: 'var(--text-on-accent)',
-            }}
-            className={`relative inline-flex min-h-[44px] items-center gap-2 rounded-full px-3.5 sm:px-4 py-2 text-xs font-bold uppercase tracking-wider shadow-md transition-shadow hover:shadow-[0_0_20px_rgba(232,185,49,0.4)] ${
+            className={`relative inline-flex min-h-[42px] items-center gap-2 border-2 border-[#070907] bg-[var(--oro)] px-3 sm:px-3.5 py-1.5 font-mono text-xs font-black uppercase tracking-wider text-[#070907] shadow-[4px_4px_0px_0px_var(--lima)] transition-shadow hover:bg-[var(--lima)] hover:shadow-[4px_4px_0px_0px_var(--oro)] ${
               cartItemCount > 0 ? 'gca-pulse' : ''
             }`}
           >
@@ -130,7 +113,7 @@ export default function Header() {
               key={cartItemCount}
               initial={{ scale: 0.75 }}
               animate={{ scale: 1 }}
-              className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--bg-base)] px-1.5 text-[11px] font-bold text-[var(--accent-gold)]"
+              className="inline-flex h-5 min-w-5 items-center justify-center border border-[var(--oro)] bg-[#070907] px-1.5 text-[11px] font-bold text-[var(--lima)]"
             >
               {cartItemCount}
             </motion.span>
@@ -142,27 +125,25 @@ export default function Header() {
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={mobileOpen}
-            style={{ borderColor: 'var(--glass-border)', color: 'var(--text-primary)' }}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center border-2 border-[var(--lima)] bg-[#0E140B] text-[var(--lima)] shadow-[3px_3px_0px_0px_var(--oro)] lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </motion.button>
         </div>
       </div>
 
-      {/* Menú Móvil Animado */}
+      {/* Menú Móvil Brutalista */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.nav
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.22 }}
+            transition={{ duration: 0.18 }}
             aria-label="Navegación móvil"
-            style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--glass-border)' }}
-            className="overflow-hidden border-t px-5 py-4 lg:hidden"
+            className="overflow-hidden border-t-2 border-[var(--lima)] bg-[#070907] px-4 py-4 lg:hidden"
           >
-            <ul className="space-y-1.5">
+            <ul className="grid grid-cols-2 gap-2">
               {NAV_LINKS.map((item) => {
                 const active =
                   item.href === '/'
@@ -173,10 +154,10 @@ export default function Header() {
                     <Link
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className={`flex min-h-[44px] items-center rounded-xl px-3 text-sm font-bold uppercase tracking-widest transition-colors ${
+                      className={`flex min-h-[44px] items-center justify-center border-2 px-3 font-mono text-xs font-bold uppercase tracking-wider ${
                         active
-                          ? 'bg-[var(--accent-gold)]/15 text-[var(--accent-gold)]'
-                          : 'text-[var(--text-primary)] hover:bg-white/5 hover:text-[var(--accent-gold)]'
+                          ? 'border-[#070907] bg-[var(--lima)] text-[#070907] shadow-[3px_3px_0px_0px_var(--oro)]'
+                          : 'border-white/25 bg-[#0E140B] text-[var(--blanco)] hover:border-[var(--lima)]'
                       }`}
                     >
                       {item.label}
