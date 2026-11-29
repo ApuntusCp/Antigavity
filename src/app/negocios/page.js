@@ -1,5 +1,6 @@
 import { fetchCMSPage } from '../../utils/firebase';
-import NegociosLandingClient, { DEFAULT_NEGOCIOS_CONTENT } from '../../components/gca/NegociosLandingClient';
+import { DEFAULT_NEGOCIOS_CONTENT } from '../../utils/negocios-defaults';
+import NegociosLandingClient from '../../components/gca/NegociosLandingClient';
 
 export const revalidate = 60;
 
