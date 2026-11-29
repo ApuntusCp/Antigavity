@@ -1,0 +1,189 @@
+/* ── SISTEMA DE DISEÑO: TRÓPICO NEÓN EDITORIAL (GCA PHYGITAL v2) ─────────── */
+:root {
+  --bg: #070907;
+  --bg-2: #0E140B;
+  --lima: #C8FF2E;
+  --lima-glow: rgba(200, 255, 46, 0.35);
+  --oro: #E8B931;
+  --blanco: #FFFFFF;
+  --tinta: #0A0F06;
+  --muted: #B6C2B2;
+}
+
+@property --gca-glow-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.gca-proto-root {
+  background-color: var(--bg);
+  color: var(--blanco);
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+.gca-font-display {
+  font-family: var(--font-anton), Impact, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+}
+
+.gca-font-editorial {
+  font-family: var(--font-space), system-ui, sans-serif;
+}
+
+/* Foco visible obligatorio para accesibilidad por teclado */
+.gca-proto-root :is(a, button, input, select):focus-visible {
+  outline: 2px solid var(--lima);
+  outline-offset: 3px;
+}
+
+/* Cortes diagonales editoriales */
+.gca-cut-diagonal-top {
+  clip-path: polygon(0 4vw, 100% 0, 100% 100%, 0 100%);
+}
+
+.gca-cut-diagonal-both {
+  clip-path: polygon(0 3vw, 100% 0, 100% calc(100% - 3vw), 0 100%);
+}
+
+/* Barra de progreso de lectura guiada por scroll */
+.gca-scroll-progress {
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+@supports (animation-timeline: scroll()) {
+  .gca-scroll-progress {
+    animation: gcaProgress linear both;
+    animation-timeline: scroll(root block);
+  }
+
+  .gca-parallax-bg {
+    animation: gcaParallaxBg linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0vh 100vh;
+  }
+
+  .gca-parallax-mid {
+    animation: gcaParallaxMid linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0vh 100vh;
+  }
+
+  .gca-parallax-fg {
+    animation: gcaParallaxFg linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0vh 100vh;
+  }
+
+  .gca-reveal-view {
+    animation: gcaRevealUp linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 32%;
+  }
+}
+
+@keyframes gcaProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes gcaParallaxBg {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(0, 14vh, 0) scale(1.06); }
+}
+
+@keyframes gcaParallaxMid {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, 7vh, 0); }
+}
+
+@keyframes gcaParallaxFg {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -6vh, 0); }
+}
+
+@keyframes gcaRevealUp {
+  from { opacity: 0; transform: translate3d(0, 28px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Marquesina infinita GPU-only */
+@keyframes gcaMarqueeTrack {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.gca-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: gcaMarqueeTrack 26s linear infinite;
+}
+
+.gca-marquee-wrapper:hover .gca-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Borde animado @property */
+@keyframes gcaSpinAngle {
+  to { --gca-glow-angle: 360deg; }
+}
+
+.gca-neon-ring {
+  background: conic-gradient(from var(--gca-glow-angle), var(--lima), var(--oro), var(--bg-2), var(--lima));
+  animation: gcaSpinAngle 7s linear infinite;
+}
+
+/* Tilt 3D y botón magnético SOLO en puntero fino */
+@media (hover: hover) and (pointer: fine) {
+  .gca-card-tilt {
+    transform-style: preserve-3d;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .gca-magnetic-btn {
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+  }
+
+  .gca-magnetic-btn:hover {
+    box-shadow: 0 0 32px var(--lima-glow);
+  }
+}
+
+/* Animación NFC "Acercar celular" */
+@keyframes gcaNfcPulse {
+  0% { transform: scale(0.85); opacity: 0.9; }
+  70% { transform: scale(1.45); opacity: 0; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+.gca-nfc-wave {
+  animation: gcaNfcPulse 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* ── OBLIGATORIO: prefers-reduced-motion ──────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .gca-parallax-bg,
+  .gca-parallax-mid,
+  .gca-parallax-fg,
+  .gca-reveal-view,
+  .gca-marquee-track,
+  .gca-neon-ring,
+  .gca-nfc-wave {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .gca-card-tilt,
+  .gca-magnetic-btn {
+    transition: none !important;
+    transform: none !important;
+  }
+}
