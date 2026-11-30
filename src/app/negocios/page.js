@@ -7,7 +7,7 @@ export const revalidate = 60;
 
 const bigShoulders = Big_Shoulders({
   subsets: ['latin', 'latin-ext'],
-  weight: ['700', '800', '900'],
+  weight: 'variable',
   variable: '--font-negocios-display',
   display: 'swap',
 });

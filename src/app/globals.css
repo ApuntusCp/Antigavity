@@ -35,6 +35,43 @@ html {
   background-size: 48px 48px;
 }
 
+[data-theme="light"] .gca-arch-grid {
+  background-color: #f6f1e4;
+  background-image:
+    linear-gradient(to right, rgba(154, 118, 28, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(154, 118, 28, 0.11) 1px, transparent 1px),
+    radial-gradient(at 15% 12%, rgba(200, 255, 46, 0.14), transparent 45%),
+    radial-gradient(at 85% 22%, rgba(232, 185, 49, 0.18), transparent 50%),
+    linear-gradient(180deg, #faf7ef 0%, #efe8d8 100%);
+  background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%, 100% 100%;
+}
+
+.gca-portfolio-band {
+  background-color: var(--oro);
+  color: var(--tinta);
+}
+
+[data-theme="light"] .gca-portfolio-band {
+  background: linear-gradient(135deg, #efe6ce 0%, #e5d6b2 100%);
+  color: #141712;
+  border-top: 2px solid #b58d24;
+  box-shadow: inset 0 18px 40px rgba(122, 92, 18, 0.08);
+}
+
+[data-theme="light"] .gca-marquee-wrapper {
+  background-color: #141712;
+  color: #c8ff2e;
+  border-color: #9a761c;
+}
+
+.gca-card-tilt {
+  transition: transform 260ms var(--ease-atelier), box-shadow 260ms var(--ease-atelier);
+}
+
+.gca-card-tilt:hover {
+  transform: translate3d(0, -4px, 0) perspective(900px) rotateX(1.2deg);
+}
+
 .gca-arch-cota {
   position: relative;
 }

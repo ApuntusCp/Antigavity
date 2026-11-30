@@ -4,6 +4,7 @@ import { fetchProducts, fetchCMSPage } from '../utils/firebase';
 import { migrateLegacyHomeToInicioConfig } from '../utils/inicio-schema';
 import ShopBentoClient from '../components/gca/ShopBentoClient';
 import HeroProduct3DLoader from '../components/gca/HeroProduct3DLoader';
+import { RevealOnScroll, BlueprintLineDraw } from '../components/gca/MotionPrimitives';
 import {
   ArchNorthIcon,
   ArchCompassIcon,
@@ -55,6 +56,8 @@ export default async function HomePage() {
 
   const inicioConfig = migrateLegacyHomeToInicioConfig(homeCms);
   const { hero, marquee, laminaNegocios, catalogoVivo, portafolio } = inicioConfig.blocks;
+  const animIntensity =
+    inicioConfig.animations?.preset === 'off' ? 'off' : inicioConfig.animations?.intensity || 'soft';
   const heroBadge = hero.badge;
   const heroTitleTop = hero.titleTop;
   const heroTitleGold = hero.titleGold;
@@ -160,7 +163,8 @@ export default async function HomePage() {
       {/* 2B. BLOQUE DESTACADO PARA NEGOCIOS DE BARRIO Y EMPRESARIOS */}
       {laminaNegocios.visibleWeb && (
       <section className="mx-auto max-w-7xl px-5 pt-14 sm:px-10">
-        <div className="gca-arch-cota flex flex-col justify-between gap-6 rounded-3xl border-2 border-[var(--glass-border)] bg-[var(--bg-2)] p-7 sm:p-10 lg:flex-row lg:items-center">
+        <RevealOnScroll intensity={animIntensity}>
+        <div className="gca-arch-cota gca-card-tilt flex flex-col justify-between gap-6 rounded-3xl border-2 border-[var(--glass-border)] bg-[var(--bg-2)] p-7 shadow-[var(--glass-shadow)] sm:p-10 lg:flex-row lg:items-center">
           <div className="max-w-2xl space-y-2.5">
             <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.22em] text-[var(--accent-gold)]">
               <ArchSectionCutIcon className="h-4 w-4" />
@@ -183,13 +187,15 @@ export default async function HomePage() {
             </Link>
           </div>
         </div>
+        </RevealOnScroll>
       </section>
       )}
 
       {/* 3. TIENDA EDITORIAL EN HOME */}
       {catalogoVivo.visibleWeb && (
       <section className="mx-auto max-w-7xl px-5 py-14 sm:px-10">
-        <div className="mb-8 flex flex-col gap-3 border-b-2 border-[var(--glass-border)] pb-5 md:flex-row md:items-end md:justify-between">
+        <RevealOnScroll intensity={animIntensity}>
+        <div className="mb-8 flex flex-col gap-3 pb-5 md:flex-row md:items-end md:justify-between">
           <div>
             <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent-gold)]">
               <ArchSetSquareIcon className="h-4 w-4" />
@@ -208,14 +214,16 @@ export default async function HomePage() {
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
+        <BlueprintLineDraw className="mb-8" intensity={animIntensity} />
 
         <ShopBentoClient products={products} />
+        </RevealOnScroll>
       </section>
       )}
 
       {/* 4. BLOQUE EDITORIAL ORO PLENO: PORTAFOLIO */}
       {portafolio.visibleWeb && (
-      <section className="gca-cut-diagonal-top bg-[var(--oro)] px-5 pb-24 pt-28 text-[var(--tinta)] sm:px-10">
+      <section className="gca-cut-diagonal-top gca-portfolio-band px-5 pb-24 pt-28 sm:px-10">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
             <span className="gca-font-editorial text-xs font-bold uppercase tracking-[0.3em]">
