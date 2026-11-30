@@ -32,15 +32,15 @@ export default function CookieBanner() {
     <aside
       role="dialog"
       aria-label="Preferencias de cookies y analítica"
-      className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-4xl rounded-3xl border border-[var(--lima)]/40 bg-[var(--bg-2)] p-5 text-[var(--blanco)] shadow-2xl backdrop-blur-xl sm:flex sm:items-center sm:justify-between sm:gap-6"
+      className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-4xl rounded-none border-2 border-[var(--accent-gold)] bg-[var(--moss)] p-5 text-[var(--text-primary)] shadow-2xl sm:flex sm:items-center sm:justify-between sm:gap-6"
     >
       <div className="space-y-1 text-xs sm:text-sm">
-        <p className="font-bold text-[var(--lima)] uppercase tracking-wider">
+        <p className="font-bold text-[var(--accent-gold)] uppercase tracking-wider">
           Privacidad y Cookies (Ley 1581 de 2012)
         </p>
-        <p className="text-[var(--muted)]">
+        <p className="text-[var(--text-secondary)]">
           Usamos cookies esenciales para el carrito y, solo con tu permiso, analítica (GA4 / Meta). Consulta nuestra{' '}
-          <Link href="/habeas-data" className="underline text-[var(--blanco)] hover:text-[var(--lima)]">
+          <Link href="/habeas-data" className="underline text-[var(--text-primary)] hover:text-[var(--accent-gold)]">
             Política de Habeas Data
           </Link>.
         </p>
@@ -50,14 +50,14 @@ export default function CookieBanner() {
         <button
           type="button"
           onClick={() => handleChoice('essential')}
-          className="rounded-none border border-white/25 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[var(--blanco)] hover:border-[var(--oro)]"
+          className="rounded-none border-2 border-[var(--glass-border)] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[var(--text-primary)] hover:border-[var(--accent-gold)]"
         >
           Solo esenciales
         </button>
         <button
           type="button"
           onClick={() => handleChoice('accepted')}
-          className="rounded-none bg-[var(--lima)] px-5 py-2 text-xs font-bold uppercase tracking-wider text-[var(--tinta)] hover:bg-[var(--oro)]"
+          className="rounded-none border-2 border-[#070907] bg-[#C8FF2E] px-5 py-2 text-xs font-bold uppercase tracking-wider text-[#070907] hover:bg-[#E8B931]"
         >
           Aceptar analítica
         </button>

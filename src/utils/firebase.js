@@ -323,7 +323,7 @@ export const fetchBlogPosts = cache(async (category = null) => {
       constraints.push(where('category', '==', category));
     }
     const q = query(collection(db, 'blog_posts'), ...constraints);
-    const snapshot = await withTimeout(getDocs(q), 400);
+    const snapshot = await withTimeout(getDocs(q), 3500);
     
     const posts = snapshot.docs.map(doc => {
       const data = doc.data();
@@ -364,7 +364,7 @@ export const fetchClientTestimonials = cache(async () => {
 
   try {
     const q = query(collection(db, 'community_messages'), where('isPublished', '==', true));
-    const snapshot = await withTimeout(getDocs(q), 400);
+    const snapshot = await withTimeout(getDocs(q), 3500);
     const result = snapshot.docs.map(doc => {
       const data = doc.data();
       return {
