@@ -323,9 +323,9 @@ export function migrateLegacyHomeToInicioConfig(legacyHome = {}, legacyGlobal = 
   const h = legacyHome && typeof legacyHome === 'object' ? legacyHome : {};
   const g = legacyGlobal && typeof legacyGlobal === 'object' ? legacyGlobal : {};
 
-  // Si ya viene en formato v1 completo, validamos y normalizamos
+  // Si ya viene en formato v1 completo, validamos y normalizamos sin lanzar en borradores parciales
   if (h.schemaVersion === INICIO_SCHEMA_VERSION && h.blocks) {
-    return InicioConfigSchema.parse({
+    const merged = {
       ...base,
       ...h,
       blocks: {
@@ -337,7 +337,9 @@ export function migrateLegacyHomeToInicioConfig(legacyHome = {}, legacyGlobal = 
         portafolio: { ...base.blocks.portafolio, ...(h.blocks.portafolio || {}) },
         footer: { ...base.blocks.footer, ...(h.blocks.footer || {}) },
       },
-    });
+    };
+    const parsed = InicioConfigSchema.safeParse(merged);
+    return parsed.success ? parsed.data : merged;
   }
 
   return InicioConfigSchema.parse({
