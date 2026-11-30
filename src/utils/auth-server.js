@@ -1,5 +1,11 @@
 ﻿import { adminAuth, adminDb } from './firebase-admin';
 
+const ROOT_ADMIN_EMAILS = new Set([
+  'brayan.aponte1502@gmail.com',
+]);
+
+const ADMIN_ROLES = new Set(['admin', 'ceo', 'admin_raiz', 'director']);
+
 /**
  * Valida la autorización de una solicitud Next.js.
  * Acepta tokens de Firebase Auth ID Token o ADMIN_SECRET_KEY del servidor.
@@ -18,13 +24,14 @@ export async function authenticateRequest(request) {
     // 1. Validar si es la clave de administración interna
     const adminSecret = process.env.ADMIN_SECRET_KEY;
     if (adminSecret && token === adminSecret) {
-      return { uid: 'admin', email: 'GCA@lagrancolinaarquitectos.com', isAdmin: true };
+      return { uid: 'admin', email: 'brayan.aponte1502@gmail.com', isAdmin: true };
     }
 
     // 2. Validar como token de usuario de Firebase Auth
     try {
       const decoded = await adminAuth.verifyIdToken(token);
-      let isAdmin = !!decoded.admin;
+      const emailLower = String(decoded.email || '').trim().toLowerCase();
+      let isAdmin = Boolean(decoded.admin) || ROOT_ADMIN_EMAILS.has(emailLower);
 
       if (!isAdmin && adminDb) {
         try {
@@ -34,10 +41,12 @@ export async function authenticateRequest(request) {
           ]);
           const clientData = clientSnap.exists ? clientSnap.data() : null;
           const userData = userSnap.exists ? userSnap.data() : null;
+          const clientRole = String(clientData?.role || '').toLowerCase();
+          const userRole = String(userData?.role || '').toLowerCase();
           isAdmin =
-            clientData?.role === 'admin' ||
+            ADMIN_ROLES.has(clientRole) ||
             clientData?.isAdmin === true ||
-            userData?.role === 'admin' ||
+            ADMIN_ROLES.has(userRole) ||
             userData?.isAdmin === true;
         } catch {}
       }
