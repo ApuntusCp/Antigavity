@@ -44,6 +44,8 @@ export const metadata = {
 export default async function HomePage({ searchParams }) {
   const sp = await searchParams;
   const previewToken = typeof sp?.preview === 'string' ? sp.preview : null;
+  const lightDirection =
+    sp?.lightDir === 'taller-dorado' ? 'taller-dorado' : sp?.lightDir === 'plano-vivo' ? 'plano-vivo' : null;
   if (previewToken) {
     noStore();
   }
@@ -89,7 +91,10 @@ export default async function HomePage({ searchParams }) {
     .sort((a, b) => a.orden - b.orden);
 
   return (
-    <div className="gca-arch-grid flex flex-col bg-[var(--bg)] text-[var(--blanco)]">
+    <div
+      data-light-direction={lightDirection || undefined}
+      className="gca-arch-grid flex flex-col bg-[var(--bg)] text-[var(--blanco)]"
+    >
       {isPreview && (
         <div
           role="status"
@@ -103,21 +108,17 @@ export default async function HomePage({ searchParams }) {
         const orderStyle = { order: b.orden };
         if (b.id === 'hero') {
           return (
-      <section key="hero" data-block-id="hero" style={orderStyle} className="relative flex min-h-[82svh] flex-col justify-center overflow-hidden border-b-2 border-[#E8B931]/40 px-5 pb-12 pt-24 sm:px-10">
+      <section key="hero" data-block-id="hero" style={orderStyle} className="gca-hero-surface relative flex min-h-[82svh] flex-col justify-center overflow-hidden border-b-2 border-[#E8B931]/40 px-5 pb-12 pt-24 sm:px-10">
         <div
           aria-hidden="true"
           className="gca-parallax-bg pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(circle at 78% 22%, rgba(232,185,49,0.28), transparent 45%), radial-gradient(circle at 22% 68%, rgba(200,255,46,0.18), transparent 50%), linear-gradient(180deg, #0E140B 0%, #070907 100%)',
-          }}
         />
 
         <svg
           aria-hidden="true"
           viewBox="0 0 1440 700"
           preserveAspectRatio="xMidYMax slice"
-          className="gca-parallax-mid pointer-events-none absolute inset-0 h-full w-full opacity-55"
+          className="gca-parallax-mid gca-hero-mountains pointer-events-none absolute inset-0 h-full w-full opacity-55"
         >
           <polygon points="0,700 320,340 620,700" fill="#0E140B" stroke="#C8FF2E" strokeOpacity="0.25" strokeWidth="2" />
           <polygon points="480,700 920,210 1440,700" fill="#0A0F06" stroke="#E8B931" strokeOpacity="0.35" strokeWidth="2" />
@@ -126,17 +127,17 @@ export default async function HomePage({ searchParams }) {
 
         <div
           aria-hidden="true"
-          className="gca-parallax-fg pointer-events-none absolute -bottom-12 left-0 right-0 h-44 bg-gradient-to-t from-[var(--bg)] via-[#070907]/85 to-transparent"
+          className="gca-parallax-fg gca-hero-fg-fade pointer-events-none absolute -bottom-12 left-0 right-0 h-44 bg-gradient-to-t from-[var(--bg)] via-[#070907]/85 to-transparent"
         />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl space-y-6">
           {/* Rótulo técnico de plano */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[#CBD3C6]">
-            <span className="inline-flex items-center gap-2 text-[#C8FF2E]">
+          <div className="gca-hero-meta flex flex-wrap items-center justify-between gap-3 border-b pb-3 font-mono text-xs uppercase tracking-[0.12em]">
+            <span className="gca-hero-coord inline-flex items-center gap-2 text-[#C8FF2E]">
               <ArchNorthIcon className="h-4 w-4" />
               <span>{hero.coordinatesLabel}</span>
             </span>
-            <span className="hidden sm:inline-flex items-center gap-2 text-[#E8B931]">
+            <span className="hidden sm:inline-flex items-center gap-2 text-[var(--accent-gold)]">
               <ArchAxisCross className="h-3 w-3" />
               <ArchScaleBar label={hero.scaleLabel} />
             </span>
@@ -144,17 +145,17 @@ export default async function HomePage({ searchParams }) {
 
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <span className="gca-font-accent inline-flex items-center gap-2 text-xl sm:text-2xl text-[#E8B931]">
+              <span className="gca-font-accent inline-flex items-center gap-2 text-xl sm:text-2xl text-[var(--accent-gold)]">
                 <ArchCompassIcon className="h-5 w-5" />
                 <span>{heroBadge}</span>
               </span>
 
-              <h1 className="gca-font-display mt-3 text-[clamp(2.4rem,5.2vw,4.6rem)] text-[#F6F4EA]">
+              <h1 className="gca-font-display gca-hero-title-main mt-3 text-[clamp(2.4rem,5.2vw,4.6rem)]">
                 {heroTitleTop} <br />
-                <span className="text-[#E8B931]">{heroTitleGold}</span>
+                <span className="gca-hero-title-accent">{heroTitleGold}</span>
               </h1>
 
-              <p className="mt-4 max-w-lg text-sm sm:text-base text-[#CBD3C6]">
+              <p className="gca-hero-subtitle mt-4 max-w-lg text-base">
                 {heroSubtitle}
               </p>
 
@@ -168,7 +169,7 @@ export default async function HomePage({ searchParams }) {
                 </Link>
                 <Link
                   href={hero.secondaryCtaHref}
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#F6F4EA] hover:border-[#E8B931] hover:text-[#E8B931]"
+                  className="gca-hero-btn-secondary inline-flex min-h-[46px] items-center gap-2 rounded-full border px-6 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider hover:border-[#E8B931]"
                 >
                   <ArchPlanIcon className="h-4 w-4" />
                   <span>{hero.secondaryCtaText}</span>
@@ -198,9 +199,10 @@ export default async function HomePage({ searchParams }) {
 
         if (b.id === 'laminaNegocios') {
           return (
-      <section key="laminaNegocios" data-block-id="laminaNegocios" style={orderStyle} className="mx-auto max-w-7xl px-5 pt-14 sm:px-10">
+      <section key="laminaNegocios" data-block-id="laminaNegocios" style={orderStyle} className="gca-lamina-band w-full px-5 pt-14 pb-10 sm:px-10">
+        <div className="mx-auto max-w-7xl">
         <RevealOnScroll intensity={animIntensity}>
-        <div className="gca-arch-cota gca-card-tilt flex flex-col justify-between gap-6 rounded-3xl border-2 border-[var(--glass-border)] bg-[var(--bg-2)] p-7 shadow-[var(--glass-shadow)] sm:p-10 lg:flex-row lg:items-center">
+        <div className="gca-arch-cota gca-card-tilt gca-lamina-card flex flex-col justify-between gap-6 rounded-3xl border-2 border-[var(--glass-border)] bg-[var(--bg-2)] p-7 shadow-[var(--glass-shadow)] sm:p-10 lg:flex-row lg:items-center">
           <div className="max-w-2xl space-y-2.5">
             <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.22em] text-[var(--accent-gold)]">
               <ArchSectionCutIcon className="h-4 w-4" />
@@ -224,13 +226,15 @@ export default async function HomePage({ searchParams }) {
           </div>
         </div>
         </RevealOnScroll>
+        </div>
       </section>
           );
         }
 
         if (b.id === 'catalogoVivo') {
           return (
-      <section key="catalogoVivo" data-block-id="catalogoVivo" style={orderStyle} className="mx-auto max-w-7xl px-5 py-14 sm:px-10">
+      <section key="catalogoVivo" data-block-id="catalogoVivo" style={orderStyle} className="gca-catalogo-band w-full px-5 py-14 sm:px-10">
+        <div className="mx-auto max-w-7xl">
         <RevealOnScroll intensity={animIntensity}>
         <div className="mb-8 flex flex-col gap-3 pb-5 md:flex-row md:items-end md:justify-between">
           <div>
@@ -255,6 +259,7 @@ export default async function HomePage({ searchParams }) {
 
         <ShopBentoClient products={products} />
         </RevealOnScroll>
+        </div>
       </section>
           );
         }
@@ -318,7 +323,7 @@ export default async function HomePage({ searchParams }) {
                   <Link
                     key={proj.id || pIdx}
                     href={proj.href || '/proyectos'}
-                    className="gca-card-tilt group flex flex-col justify-between border-2 border-[#070907]/25 bg-[#0e100b]/90 p-5 text-[#f6f4ea] transition hover:border-[#070907]"
+                    className="gca-card-tilt gca-portfolio-card group flex flex-col justify-between border-2 p-5 transition hover:border-[#070907]"
                   >
                     <div className="mb-4 aspect-[16/10] w-full overflow-hidden border border-[#E8B931]/30 bg-[#141a10]">
                       {proj.imageUrl ? (

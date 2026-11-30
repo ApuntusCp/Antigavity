@@ -271,3 +271,165 @@ body {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
+
+/* ==========================================================================
+   FASE 2 — DOS DIRECCIONES VISUALES PARA MODO CLARO
+   1) plano-vivo   : papel cálido, cuadrícula 2 escalas, sombras duras, crema/arena/ocre/verde-tinta
+   2) taller-dorado: bloques sólidos con diagonales, textura grano, relieve, dorado y lima
+   ========================================================================== */
+
+.gca-hero-surface {
+  background:
+    radial-gradient(circle at 78% 22%, rgba(232, 185, 49, 0.28), transparent 45%),
+    radial-gradient(circle at 22% 68%, rgba(200, 255, 46, 0.18), transparent 50%),
+    linear-gradient(180deg, #0E140B 0%, #070907 100%);
+  color: #F6F4EA;
+}
+
+.gca-hero-title-main { color: #F6F4EA; }
+.gca-hero-title-accent { color: #E8B931; }
+.gca-hero-subtitle { color: #CBD3C6; }
+.gca-hero-meta { color: #CBD3C6; border-color: rgba(255, 255, 255, 0.15); }
+.gca-hero-btn-secondary {
+  border-color: rgba(255, 255, 255, 0.3);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #F6F4EA;
+}
+
+.gca-portfolio-card {
+  background-color: rgba(14, 16, 11, 0.92);
+  border-color: rgba(232, 185, 49, 0.35);
+  color: #F6F4EA;
+}
+
+/* ── DIRECCIÓN 1: "PLANO VIVO" ── */
+[data-theme="light"] .gca-hero-surface,
+[data-theme="light"] [data-light-direction="plano-vivo"] .gca-hero-surface {
+  background-color: #FAF7EE;
+  background-image:
+    linear-gradient(to right, rgba(122, 92, 18, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(122, 92, 18, 0.16) 1px, transparent 1px),
+    linear-gradient(to right, rgba(20, 23, 18, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 23, 18, 0.06) 1px, transparent 1px),
+    radial-gradient(circle at 82% 24%, rgba(200, 255, 46, 0.22), transparent 44%);
+  background-size: 64px 64px, 64px 64px, 16px 16px, 16px 16px, 100% 100%;
+  color: #141712;
+  border-bottom-color: #141712;
+}
+
+[data-theme="light"] .gca-hero-title-main { color: #141712; }
+[data-theme="light"] .gca-hero-title-accent { color: #7A5C12; }
+[data-theme="light"] .gca-hero-subtitle { color: #2D332B; }
+[data-theme="light"] .gca-hero-meta { color: #394036; border-color: rgba(20, 23, 18, 0.22); }
+[data-theme="light"] .gca-hero-meta .gca-hero-coord { color: #16261E; font-weight: 700; }
+[data-theme="light"] .gca-hero-btn-secondary {
+  border: 2px solid #141712;
+  background-color: #FFFFFF;
+  color: #141712;
+  box-shadow: 4px 4px 0 0 #141712;
+}
+[data-theme="light"] .gca-hero-fg-fade { display: none; }
+[data-theme="light"] .gca-hero-mountains { opacity: 0.14; }
+
+[data-theme="light"] .gca-lamina-band {
+  background-color: #EFE5CE;
+  border-top: 2px solid #141712;
+  border-bottom: 2px solid #141712;
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+
+[data-theme="light"] .gca-lamina-card {
+  background-color: #FFFFFF !important;
+  border: 2px solid #141712 !important;
+  box-shadow: 6px 6px 0 0 #141712 !important;
+  border-radius: 0px !important;
+}
+
+[data-theme="light"] .gca-catalogo-band {
+  background-color: #E6D8B8;
+  border-bottom: 2px solid #141712;
+}
+
+[data-theme="light"] .gca-catalogo-band article,
+[data-theme="light"] .gca-catalogo-band [class*="rounded-"] {
+  box-shadow: 4px 4px 0 0 #141712;
+  border-color: #141712;
+}
+
+[data-theme="light"] .gca-portfolio-band {
+  background: #16261E !important;
+  color: #FAF7EE !important;
+  border-top: 3px solid #141712;
+  box-shadow: none !important;
+}
+
+[data-theme="light"] .gca-portfolio-card {
+  background-color: #FAF7EE !important;
+  border: 2px solid #C8FF2E !important;
+  color: #141712 !important;
+  box-shadow: 5px 5px 0 0 #C8FF2E;
+}
+
+[data-theme="light"] .gca-portfolio-card h3 { color: #141712 !important; }
+[data-theme="light"] .gca-portfolio-card p { color: #6E510E !important; }
+
+/* ── DIRECCIÓN 2: "TALLER DORADO" ── */
+[data-theme="light"] [data-light-direction="taller-dorado"] .gca-hero-surface {
+  background-color: #FBF9F4;
+  background-image:
+    linear-gradient(118deg, transparent 0%, transparent 56%, #EBD69A 56.1%, #DFBA56 100%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.045'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 160px 160px;
+  color: #141712;
+  border-bottom: 3px solid #141712;
+}
+
+[data-theme="light"] [data-light-direction="taller-dorado"] .gca-hero-title-accent {
+  color: #8A6208;
+  text-decoration: underline;
+  text-decoration-color: #C8FF2E;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 6px;
+}
+
+[data-theme="light"] [data-light-direction="taller-dorado"] .gca-lamina-band {
+  background: linear-gradient(125deg, #16261E 0%, #1F342A 100%);
+  color: #FAF7EE;
+  border-top: 3px solid #141712;
+  border-bottom: 3px solid #141712;
+}
+
+[data-theme="light"] [data-light-direction="taller-dorado"] .gca-lamina-card {
+  background-color: #FAF7EE !important;
+  border: 2px solid #D4AF37 !important;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28), inset 0 2px 0 #FFFFFF !important;
+  border-radius: 16px !important;
+}
+
+[data-theme="light"] [data-light-direction="taller-dorado"] .gca-catalogo-band {
+  background-color: #FFFFFF;
+  background-image: radial-gradient(circle at 12% 18%, rgba(223, 186, 86, 0.14), transparent 42%);
+}
+
+[data-theme="light"] [data-light-direction="taller-dorado"] .gca-catalogo-band article {
+  box-shadow: 0 14px 30px rgba(20, 23, 18, 0.12), inset 0 1px 0 #FFFFFF;
+  border-color: #1C2019;
+  border-radius: 14px;
+}
+
+[data-theme="light"] [data-light-direction="taller-dorado"] .gca-portfolio-band {
+  background: linear-gradient(135deg, #E7C66B 0%, #D4AF37 100%) !important;
+  color: #141712 !important;
+  border-top: 3px solid #141712;
+}
+
+[data-theme="light"] [data-light-direction="taller-dorado"] .gca-portfolio-card {
+  background-color: #FFFFFF !important;
+  border: 2px solid #141712 !important;
+  color: #141712 !important;
+  box-shadow: 0 14px 32px rgba(20, 23, 18, 0.16), inset 0 1px 0 #FFFFFF;
+}
+
+[data-theme="light"] [data-light-direction="taller-dorado"] .gca-portfolio-card h3 { color: #141712 !important; }
+[data-theme="light"] [data-light-direction="taller-dorado"] .gca-portfolio-card p { color: #7A5C12 !important; }
