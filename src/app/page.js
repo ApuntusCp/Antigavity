@@ -222,30 +222,108 @@ export default async function HomePage() {
       )}
 
       {/* 4. BLOQUE EDITORIAL ORO PLENO: PORTAFOLIO */}
-      {portafolio.visibleWeb && (
-      <section className="gca-cut-diagonal-top gca-portfolio-band px-5 pb-24 pt-28 sm:px-10">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-          <div className="max-w-2xl">
-            <span className="gca-font-editorial text-xs font-bold uppercase tracking-[0.3em]">
-              {portafolio.eyebrow}
-            </span>
-            <h2 className="gca-font-display mt-3 text-5xl sm:text-8xl">
-              {portafolio.title}
-            </h2>
-            <p className="mt-4 text-base sm:text-lg font-medium">
-              {portafolio.subtitle}
-            </p>
-          </div>
-          <Link
-            href={portafolio.ctaHref}
-            className="gca-font-editorial inline-flex items-center gap-2 rounded-full bg-[var(--tinta)] px-7 py-4 text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--blanco)] hover:bg-[var(--bg-2)]"
-          >
-            <span>{portafolio.ctaText}</span>
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
-        </div>
-      </section>
-      )}
+      {portafolio.visibleWeb && (() => {
+        const galleryItems =
+          Array.isArray(portafolio.gallery) && portafolio.gallery.length > 0
+            ? portafolio.gallery
+            : [
+                {
+                  id: 'casa-mirador-colina',
+                  title: 'Casa Mirador Colina',
+                  category: 'Residencial · Bogotá',
+                  imageUrl: '',
+                  imageAlt: 'Casa Mirador Colina — La Gran Colina Arquitectos',
+                  href: '/proyectos/casa-mirador-colina',
+                },
+                {
+                  id: 'bistro-selva-neon',
+                  title: 'Bistró Selva Neón',
+                  category: 'Comercial Phygital',
+                  imageUrl: '',
+                  imageAlt: 'Bistró Selva Neón — La Gran Colina Arquitectos',
+                  href: '/proyectos/bistro-selva-neon',
+                },
+                {
+                  id: 'pabellon-aponte',
+                  title: 'Pabellón Aponte',
+                  category: 'Arquitectura Corporativa',
+                  imageUrl: '',
+                  imageAlt: 'Pabellón Aponte — La Gran Colina Arquitectos',
+                  href: '/proyectos/pabellon-aponte',
+                },
+              ];
+        return (
+          <section className="gca-cut-diagonal-top gca-portfolio-band px-5 pb-24 pt-28 sm:px-10">
+            <div className="mx-auto max-w-7xl space-y-10">
+              <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+                <div className="max-w-2xl">
+                  <span className="gca-font-editorial text-xs font-bold uppercase tracking-[0.3em]">
+                    {portafolio.eyebrow}
+                  </span>
+                  <h2 className="gca-font-display mt-3 text-5xl sm:text-8xl">
+                    {portafolio.title}
+                  </h2>
+                  <p className="mt-4 text-base sm:text-lg font-medium">
+                    {portafolio.subtitle}
+                  </p>
+                </div>
+                <Link
+                  href={portafolio.ctaHref}
+                  className="gca-font-editorial inline-flex items-center gap-2 rounded-full bg-[var(--tinta)] px-7 py-4 text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--blanco)] hover:bg-[var(--bg-2)]"
+                >
+                  <span>{portafolio.ctaText}</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {galleryItems.map((proj, pIdx) => (
+                  <Link
+                    key={proj.id || pIdx}
+                    href={proj.href || '/proyectos'}
+                    className="gca-card-tilt group flex flex-col justify-between border-2 border-[#070907]/25 bg-[#0e100b]/90 p-5 text-[#f6f4ea] transition hover:border-[#070907]"
+                  >
+                    <div className="mb-4 aspect-[16/10] w-full overflow-hidden border border-[#E8B931]/30 bg-[#141a10]">
+                      {proj.imageUrl ? (
+                        <img
+                          src={proj.imageUrl}
+                          alt={proj.imageAlt || proj.title}
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div
+                          className="flex h-full w-full flex-col items-center justify-center gap-2 p-4"
+                          style={{
+                            backgroundImage:
+                              'linear-gradient(to right, rgba(232,185,49,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(232,185,49,0.12) 1px, transparent 1px)',
+                            backgroundSize: '24px 24px',
+                          }}
+                        >
+                          <ArchPlanIcon className="h-7 w-7 text-[#E8B931]" />
+                          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C8FF2E]">
+                            LÁMINA 0{pIdx + 1} · PLANIMETRÍA
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex items-end justify-between gap-2">
+                      <div>
+                        <p className="font-mono text-[10px] uppercase tracking-widest text-[#E8B931]">
+                          {proj.category}
+                        </p>
+                        <h3 className="mt-1 text-lg font-bold uppercase tracking-wide text-white group-hover:text-[#C8FF2E]">
+                          {proj.title}
+                        </h3>
+                      </div>
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-[#C8FF2E]" />
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      })()}
     </div>
   );
 }

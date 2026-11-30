@@ -75,19 +75,22 @@ export default function PhygitalProductCard({ product, featured = false }) {
             </>
           ) : (
             <div
-              className="flex h-full w-full items-center justify-center"
+              className="relative flex h-full w-full flex-col items-center justify-center gap-2 overflow-hidden p-4"
               style={{
-                background:
-                  'radial-gradient(circle at 75% 25%, var(--orb-1), transparent 60%), linear-gradient(155deg, var(--canopy) 0%, var(--bg-base) 100%)',
+                backgroundColor: 'var(--canopy)',
+                backgroundImage:
+                  'linear-gradient(to right, rgba(212,175,55,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(212,175,55,0.12) 1px, transparent 1px)',
+                backgroundSize: '24px 24px',
               }}
             >
-              <Image
-                src="/brand/gca-logo-horizontal.png"
-                alt=""
-                width={150}
-                height={48}
-                className="h-10 w-auto object-contain opacity-50 transition-opacity group-hover:opacity-80"
-              />
+              <div className="flex h-12 w-12 items-center justify-center border border-[var(--accent-gold)]/50 bg-[var(--bg-base)]/80 text-[var(--accent-gold)] transition-transform duration-300 group-hover:scale-110">
+                {universe === 'Físico' && <ArchSetSquareIcon className="h-6 w-6" />}
+                {universe === 'Digital' && <ArchPlanIcon className="h-6 w-6" />}
+                {universe === 'Pack' && <ArchCompassIcon className="h-6 w-6" />}
+              </div>
+              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
+                REF · {String(product.sku || 'GCA').slice(0, 18)}
+              </span>
             </div>
           )}
 
@@ -113,7 +116,7 @@ export default function PhygitalProductCard({ product, featured = false }) {
 
         {/* Cuerpo compacto */}
         <div className="p-5 space-y-2">
-          <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent-gold)] transition-colors line-clamp-1">
+          <h3 className="text-lg sm:text-xl font-semibold leading-snug tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent-gold)] transition-colors line-clamp-2 min-h-[3.1rem]">
             {product.name || product.title}
           </h3>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)] line-clamp-2">

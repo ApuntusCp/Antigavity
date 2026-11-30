@@ -95,9 +95,12 @@ export default function Footer() {
                     <span>+57 302 769 7935</span>
                   </a>
                 </li>
-                <li className="flex items-center gap-2">
-                  <Mail className="h-4 w-4 text-[var(--accent-gold)] shrink-0" />
-                  <a href="mailto:GCA@lagrancolinaarquitectos.com" className="truncate hover:text-[var(--text-primary)]">
+                <li className="flex items-start gap-2">
+                  <Mail className="mt-0.5 h-4 w-4 text-[var(--accent-gold)] shrink-0" />
+                  <a
+                    href="mailto:GCA@lagrancolinaarquitectos.com"
+                    className="break-all sm:break-normal hover:text-[var(--text-primary)]"
+                  >
                     GCA@lagrancolinaarquitectos.com
                   </a>
                 </li>
