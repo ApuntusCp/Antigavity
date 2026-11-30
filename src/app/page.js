@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { fetchProducts, fetchCMSPage } from '../utils/firebase';
+import { unstable_noStore as noStore } from 'next/cache';
+import { fetchProducts } from '../utils/firebase';
+import { fetchCMSPage } from '../utils/cms-server-reader';
 import { migrateLegacyHomeToInicioConfig } from '../utils/inicio-schema';
 import ShopBentoClient from '../components/gca/ShopBentoClient';
 import HeroProduct3DLoader from '../components/gca/HeroProduct3DLoader';
@@ -39,12 +41,23 @@ export const metadata = {
   },
 };
 
-export default async function HomePage() {
+export default async function HomePage({ searchParams }) {
+  const sp = await searchParams;
+  const previewToken = typeof sp?.preview === 'string' ? sp.preview : null;
+  if (previewToken) {
+    noStore();
+  }
+
   let products = [];
   let homeCms = {};
+  let isPreview = false;
   try {
-    const [prods, cmsRes] = await Promise.all([fetchProducts(), fetchCMSPage('home')]);
+    const [prods, cmsRes] = await Promise.all([
+      fetchProducts(),
+      fetchCMSPage('home', { previewToken }),
+    ]);
     products = prods || [];
+    isPreview = Boolean(cmsRes?.isPreview);
     const blocks = Array.isArray(cmsRes?.blocks) ? cmsRes.blocks : [];
     const homeBlock = blocks.find((b) => b.type === 'home_hero')?.content;
     if (homeBlock && typeof homeBlock === 'object') {
@@ -65,11 +78,32 @@ export default async function HomePage() {
   const heroSku = hero.heroSku || products[0]?.sku || 'placa-nfc-teca';
   const marqueeText = marquee.text;
 
+  const orderedBlocks = [
+    { id: 'hero', orden: hero.orden ?? 1, visible: hero.visibleWeb !== false },
+    { id: 'marquee', orden: marquee.orden ?? 2, visible: marquee.visibleWeb !== false },
+    { id: 'laminaNegocios', orden: laminaNegocios.orden ?? 3, visible: laminaNegocios.visibleWeb !== false },
+    { id: 'catalogoVivo', orden: catalogoVivo.orden ?? 4, visible: catalogoVivo.visibleWeb !== false },
+    { id: 'portafolio', orden: portafolio.orden ?? 5, visible: portafolio.visibleWeb !== false },
+  ]
+    .filter((b) => b.visible)
+    .sort((a, b) => a.orden - b.orden);
+
   return (
-    <div className="gca-arch-grid bg-[var(--bg)] text-[var(--blanco)]">
-      {/* 1. PORTADA HÉROE A PANTALLA COMPLETA CON CAPAS PARALLAX Y RETÍCULA TÉCNICA */}
-      {hero.visibleWeb && (
-      <section className="relative flex min-h-[82svh] flex-col justify-center overflow-hidden border-b-2 border-[#E8B931]/40 px-5 pb-12 pt-24 sm:px-10">
+    <div className="gca-arch-grid flex flex-col bg-[var(--bg)] text-[var(--blanco)]">
+      {isPreview && (
+        <div
+          role="status"
+          data-testid="cms-preview-banner"
+          className="fixed bottom-4 left-4 z-50 border-2 border-[#C8FF2E] bg-[#070908] px-4 py-2 font-mono text-xs font-bold text-[#C8FF2E] shadow-lg"
+        >
+          VISTA PREVIA DE BORRADOR (NO PUBLICADO)
+        </div>
+      )}
+      {orderedBlocks.map((b) => {
+        const orderStyle = { order: b.orden };
+        if (b.id === 'hero') {
+          return (
+      <section key="hero" data-block-id="hero" style={orderStyle} className="relative flex min-h-[82svh] flex-col justify-center overflow-hidden border-b-2 border-[#E8B931]/40 px-5 pb-12 pt-24 sm:px-10">
         <div
           aria-hidden="true"
           className="gca-parallax-bg pointer-events-none absolute inset-0"
@@ -148,21 +182,23 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-      )}
+          );
+        }
 
-      {/* 2. CINTA DE NOVEDADES (LIMA PLENO CON TEXTO OSCURO NÍTIDO) */}
-      {marquee.visibleWeb && (
-      <div className="gca-marquee-wrapper overflow-hidden border-b-2 border-[#070907] bg-[#C8FF2E] py-4 text-[#070907]">
+        if (b.id === 'marquee') {
+          return (
+      <div key="marquee" data-block-id="marquee" style={orderStyle} className="gca-marquee-wrapper overflow-hidden border-b-2 border-[#070907] bg-[#C8FF2E] py-4 text-[#070907]">
         <div className="gca-marquee-track gca-font-display text-2xl sm:text-3xl tracking-wide">
           <span className="mx-6">{marqueeText}</span>
           <span className="mx-6">{marqueeText}</span>
         </div>
       </div>
-      )}
+          );
+        }
 
-      {/* 2B. BLOQUE DESTACADO PARA NEGOCIOS DE BARRIO Y EMPRESARIOS */}
-      {laminaNegocios.visibleWeb && (
-      <section className="mx-auto max-w-7xl px-5 pt-14 sm:px-10">
+        if (b.id === 'laminaNegocios') {
+          return (
+      <section key="laminaNegocios" data-block-id="laminaNegocios" style={orderStyle} className="mx-auto max-w-7xl px-5 pt-14 sm:px-10">
         <RevealOnScroll intensity={animIntensity}>
         <div className="gca-arch-cota gca-card-tilt flex flex-col justify-between gap-6 rounded-3xl border-2 border-[var(--glass-border)] bg-[var(--bg-2)] p-7 shadow-[var(--glass-shadow)] sm:p-10 lg:flex-row lg:items-center">
           <div className="max-w-2xl space-y-2.5">
@@ -189,11 +225,12 @@ export default async function HomePage() {
         </div>
         </RevealOnScroll>
       </section>
-      )}
+          );
+        }
 
-      {/* 3. TIENDA EDITORIAL EN HOME */}
-      {catalogoVivo.visibleWeb && (
-      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-10">
+        if (b.id === 'catalogoVivo') {
+          return (
+      <section key="catalogoVivo" data-block-id="catalogoVivo" style={orderStyle} className="mx-auto max-w-7xl px-5 py-14 sm:px-10">
         <RevealOnScroll intensity={animIntensity}>
         <div className="mb-8 flex flex-col gap-3 pb-5 md:flex-row md:items-end md:justify-between">
           <div>
@@ -219,11 +256,11 @@ export default async function HomePage() {
         <ShopBentoClient products={products} />
         </RevealOnScroll>
       </section>
-      )}
+          );
+        }
 
-      {/* 4. BLOQUE EDITORIAL ORO PLENO: PORTAFOLIO */}
-      {portafolio.visibleWeb && (() => {
-        const galleryItems =
+        if (b.id === 'portafolio') {
+          const galleryItems =
           Array.isArray(portafolio.gallery) && portafolio.gallery.length > 0
             ? portafolio.gallery
             : [
@@ -253,7 +290,7 @@ export default async function HomePage() {
                 },
               ];
         return (
-          <section className="gca-cut-diagonal-top gca-portfolio-band px-5 pb-24 pt-28 sm:px-10">
+          <section key="portafolio" data-block-id="portafolio" style={orderStyle} className="gca-cut-diagonal-top gca-portfolio-band px-5 pb-24 pt-28 sm:px-10">
             <div className="mx-auto max-w-7xl space-y-10">
               <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
                 <div className="max-w-2xl">
@@ -322,8 +359,10 @@ export default async function HomePage() {
               </div>
             </div>
           </section>
-        );
-      })()}
+          );
+        }
+        return null;
+      })}
     </div>
   );
 }

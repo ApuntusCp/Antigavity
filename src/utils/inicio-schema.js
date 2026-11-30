@@ -355,8 +355,8 @@ export function migrateLegacyHomeToInicioConfig(legacyHome = {}, legacyGlobal = 
   const h = legacyHome && typeof legacyHome === 'object' ? legacyHome : {};
   const g = legacyGlobal && typeof legacyGlobal === 'object' ? legacyGlobal : {};
 
-  // Si ya viene en formato v1 completo, validamos y normalizamos sin lanzar en borradores parciales
-  if (h.schemaVersion === INICIO_SCHEMA_VERSION && h.blocks) {
+  // Si viene con estructura blocks (v1 completo o parcial), fusionamos con defaults sin perder campos
+  if (h.blocks && typeof h.blocks === 'object') {
     const merged = {
       ...base,
       ...h,

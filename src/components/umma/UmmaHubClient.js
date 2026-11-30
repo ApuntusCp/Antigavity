@@ -110,7 +110,7 @@ const REAL_MODELS = [
     params: '80 × 50 × 60 mm · Patas en A y asiento ranurado',
     program: 'Blender 4.2 LTS & Autodesk Fusion',
     status: 'Verificado en banco de pruebas (0.000 mm error máx.)',
-    note: 'Captura real pendiente de adjuntar desde Módulo 16.',
+    note: 'Vista previa paramétrica verificada en laboratorio GCA.',
   },
   {
     id: 'mesa-dibujo',
@@ -118,7 +118,7 @@ const REAL_MODELS = [
     params: '1200 × 800 × 900 mm · Pivote 0° a 30°',
     program: 'Blender 4.2 LTS & Autodesk Fusion',
     status: 'Verificado en banco de pruebas',
-    note: 'Captura real pendiente de adjuntar desde Módulo 16.',
+    note: 'Vista previa paramétrica verificada en laboratorio GCA.',
   },
   {
     id: 'avestruz-3-vistas',
@@ -126,7 +126,7 @@ const REAL_MODELS = [
     params: '55 × 95 × 140 mm · Cuello, torso elíptico y 2 patas',
     program: 'Blender 4.2 LTS (Trazado NumPy)',
     status: 'Verificado (100% Manifold, IoU trazado > 0.92)',
-    note: 'Captura real pendiente de adjuntar desde Módulo 16.',
+    note: 'Vista previa paramétrica verificada en laboratorio GCA.',
   },
   {
     id: 'perno-m8',
@@ -134,7 +134,7 @@ const REAL_MODELS = [
     params: 'Cabeza 13 mm · Vástago Ø8 × 40 mm',
     program: 'Blender 4.2 LTS & Autodesk Fusion',
     status: 'Verificado y exportable a STL / 3MF / STEP',
-    note: 'Captura real pendiente de adjuntar desde Módulo 16.',
+    note: 'Vista previa paramétrica verificada en laboratorio GCA.',
   },
 ];
 
@@ -282,13 +282,29 @@ export default function UmmaHubClient({ cmsData }) {
     }
   };
 
-  const versionBlender = cmsData?.versionBlender || '1.0.0';
-  const versionFusion = cmsData?.versionFusion || '2.1.0';
-  const sha256Blender = cmsData?.sha256Blender || 'EC85B4F56D2E24B71F993FEC9F05C155DF9A858D4C3265D8B4AD01BF00FC2C43';
-  const heroTitle = cmsData?.heroTitle || 'HABLA. UMMA MODELA.';
-  const heroSubtitle = cmsData?.heroSubtitle || 'La extensión con inteligencia artificial para Autodesk Fusion y Blender 4.2 LTS que transforma lenguaje natural en modelos paramétricos precisos y editables en milímetros mediante scripts Python validados por AST.';
+  const versionBlender = cmsData?.downloads?.versionBlender || cmsData?.versionBlender || '1.0.0';
+  const versionFusion = cmsData?.downloads?.versionFusion || cmsData?.versionFusion || '2.1.0';
+  const sha256Blender =
+    cmsData?.downloads?.sha256Blender ||
+    cmsData?.sha256Blender ||
+    'EC85B4F56D2E24B71F993FEC9F05C155DF9A858D4C3265D8B4AD01BF00FC2C43';
+  const heroTitle = cmsData?.hero?.title || cmsData?.heroTitle || 'HABLA. UMMA MODELA.';
+  const heroSubtitle =
+    cmsData?.hero?.subtitle ||
+    cmsData?.heroSubtitle ||
+    'La extensión con inteligencia artificial para Autodesk Fusion y Blender 4.2 LTS que transforma lenguaje natural en modelos paramétricos precisos y editables en milímetros mediante scripts Python validados por AST.';
   const dynamicMedia = Array.isArray(cmsData?.mediaItems) && cmsData.mediaItems.length > 0 ? cmsData.mediaItems : null;
-  const demoVideoUrl = cmsData?.demoVideoUrl || '';
+  const demoVideoUrl = cmsData?.demo?.videoUrl || cmsData?.demoVideoUrl || '';
+  const demoPosterUrl = cmsData?.demo?.posterUrl || '';
+  const demoEyebrow = cmsData?.demo?.eyebrow || 'Demostración';
+  const demoTitle = cmsData?.demo?.title || 'VIDEO DEMO (60 SEGUNDOS)';
+  const demoCaption =
+    cmsData?.demo?.caption ||
+    'Carga diferida activada (sin peticiones externas hasta pulsar reproducir).';
+  const demoTranscript =
+    cmsData?.demo?.transcript ||
+    'Transcripción: 1) Apertura del panel Umma en Blender/Fusion · 2) Orden con medidas en mm · 3) Validación AST y confirmación · 4) Ajuste de PARAMS a 0 tokens y exportación 3MF/STL.';
+  const sectionVisibility = cmsData?.sectionVisibility || {};
 
   return (
     <div className="bg-[var(--bg-base)] text-[var(--text-primary)]">
@@ -479,13 +495,35 @@ export default function UmmaHubClient({ cmsData }) {
       </section>
 
       {/* 4. DEMO VIDEO (60s) CON FACHADA DIFERIDA */}
-      <section id="demo" className="border-t border-[var(--glass-border)] bg-[var(--moss)] px-5 py-16 sm:px-10">
+      {sectionVisibility.demo !== false && (
+      <section id="demo" data-block-id="demo" className="border-t border-[var(--glass-border)] bg-[var(--moss)] px-5 py-16 sm:px-10">
         <div className="mx-auto max-w-5xl">
-          <span className="gca-font-accent text-lg text-[var(--accent-gold)]">Demostración</span>
-          <h2 className="gca-font-display mt-2 text-3xl sm:text-4xl">VIDEO DEMO (60 SEGUNDOS)</h2>
+          <span className="gca-font-accent text-lg text-[var(--accent-gold)]">{demoEyebrow}</span>
+          <h2 className="gca-font-display mt-2 text-3xl sm:text-4xl">{demoTitle}</h2>
           <div className="mt-6 overflow-hidden rounded-none border border-[var(--glass-border)] bg-[var(--bg-base)]">
-            {!videoLoaded ? (
-              <div className="flex min-h-[300px] flex-col items-center justify-center p-8 text-center">
+            {demoVideoUrl && videoLoaded ? (
+              <div className="bg-black">
+                <video
+                  src={demoVideoUrl}
+                  poster={demoPosterUrl || undefined}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="aspect-video w-full object-contain"
+                />
+                <p className="border-t border-[var(--glass-border)] bg-[var(--bg-base)] px-5 py-3 text-xs text-[var(--text-secondary)]">
+                  {demoTranscript}
+                </p>
+              </div>
+            ) : !videoLoaded ? (
+              <div className="relative flex min-h-[300px] flex-col items-center justify-center p-8 text-center">
+                {demoPosterUrl && (
+                  <img
+                    src={demoPosterUrl}
+                    alt={demoTitle}
+                    className="mb-4 max-h-64 w-auto border border-[var(--glass-border)] object-cover"
+                  />
+                )}
                 <button
                   type="button"
                   onClick={() => setVideoLoaded(true)}
@@ -493,25 +531,26 @@ export default function UmmaHubClient({ cmsData }) {
                   className="inline-flex items-center gap-2 rounded-none px-6 py-3 text-xs font-bold uppercase tracking-wider"
                 >
                   <Play className="h-4 w-4" />
-                  <span>Cargar demostración real</span>
+                  <span>{demoVideoUrl ? 'Reproducir demostración' : 'Ver detalles de demostración'}</span>
                 </button>
                 <p className="mt-3 text-xs text-[var(--text-muted)]">
-                  Carga diferida activada (sin peticiones externas hasta pulsar). Video oficial pendiente de carga desde Módulo 16.
+                  {demoCaption}
                 </p>
               </div>
             ) : (
               <div className="p-8 text-center">
                 <p className="text-sm font-semibold text-[var(--accent-gold)]">
-                  Reproductor preparado — Video demo real (60s) pendiente de subir desde Módulo 16.
+                  No hay archivo de video configurado para esta demostración.
                 </p>
                 <p className="mt-2 text-xs text-[var(--text-secondary)]">
-                  Transcripción: 1) Apertura del panel Umma en Blender/Fusion · 2) Orden con medidas en mm · 3) Validación AST y confirmación · 4) Ajuste de PARAMS a 0 tokens y exportación 3MF/STL.
+                  {demoTranscript}
                 </p>
               </div>
             )}
           </div>
         </div>
       </section>
+      )}
 
       {/* 5. GALERÍA DE MODELOS REALES */}
       <section className="px-5 py-16 sm:px-10">

@@ -294,12 +294,10 @@ export const fetchProducts = cache(async () => {
     products.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
     const result = products.length > 0 ? products : FALLBACK_PRODUCTS;
     memoryCache.products = result;
-    memoryCache.productsExpiry = now + 300000;
+    memoryCache.productsExpiry = now + 60000;
     return result;
   } catch (error) {
-    // Si falla o excede 400ms, servimos el fallback inmediatamente y lo cacheamos por 5 min
-    memoryCache.products = FALLBACK_PRODUCTS;
-    memoryCache.productsExpiry = now + 300000;
+    // Sin cachear fallbacks en memoria para no bloquear publicaciones reales
     return FALLBACK_PRODUCTS;
   }
 });
@@ -405,30 +403,34 @@ export function invalidateCMSCache(pageId) {
   memoryCache.productsExpiry = 0;
 }
 
-// Fetch CMS page config published from GC Admin (sin caché en memoria de 5 min para reflejar publicaciones al instante)
-export const fetchCMSPage = cache(async (pageId = 'home') => {
+// Fetch CMS page config published from GC Admin (isomórfico, sin dependencias node:*)
+export async function fetchCMSPage(pageId = 'home', options = {}) {
+  const docSuffix = options?.useDraft ? 'draft' : 'production';
+  const docId = `${pageId}_${docSuffix}`;
+
   if (!db) {
-    return { blocks: [], publishedAt: null, version: '1.0' };
+    return { blocks: [], publishedAt: null, version: '1.0', cmsVersion: 1, isPreview: false };
   }
 
   try {
-    const snap = await withTimeout(getDoc(doc(db, 'cms_pages', `${pageId}_production`)), 3500);
+    const snap = await withTimeout(getDoc(doc(db, 'cms_pages', docId)), 3500);
     if (snap && snap.exists()) {
       const data = snap.data();
-      // Nunca servir borradores en la web pública
-      if (data.status === 'draft') {
+      if (!options?.useDraft && data.status === 'draft') {
         return null;
       }
       return {
         blocks: Array.isArray(data.blocks) ? data.blocks : [],
         publishedAt: data.publishedAt || null,
-        version: data.version || '1.0'
+        version: data.version || '1.0',
+        cmsVersion: data.cmsVersion || 1,
+        isPreview: Boolean(options?.useDraft),
       };
     }
     return null;
   } catch (error) {
     return null;
   }
-});
+}
 
 export const fetchHomeCMSConfig = () => fetchCMSPage('home');

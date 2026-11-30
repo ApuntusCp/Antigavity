@@ -7,7 +7,7 @@ import CartDrawer from "../components/CartDrawer";
 import Analytics from "../components/Analytics";
 import CookieBanner from "../components/gca/CookieBanner";
 import MaintenancePage from "../components/MaintenancePage";
-import { fetchCMSPage } from "../utils/firebase";
+import { fetchCMSPage } from "../utils/cms-server-reader";
 import { cache } from "react";
 
 const getCachedGlobalCMS = cache(() => fetchCMSPage('global'));
@@ -125,6 +125,35 @@ export default async function RootLayout({ children }) {
 
   const headerBlock = { ...(blocks.find(b => b.type === 'header_config')?.content || {}), ...homeHeader };
   const footerBlock = blocks.find(b => b.type === 'footer_config')?.content || {};
+  const designTokens = blocks.find(b => b.type === 'design_tokens')?.content || null;
+
+  const customTokensCss = designTokens
+    ? (() => {
+        const d = designTokens.dark || {};
+        const l = designTokens.light || {};
+        const radius = Number.isFinite(Number(designTokens.radiusPx)) ? `${Number(designTokens.radiusPx)}px` : null;
+        const darkVars = [
+          d.bgBase ? `--bg-base:${d.bgBase};` : '',
+          d.surface ? `--moss:${d.surface};--glass-surface:${d.surface};` : '',
+          d.surfaceAlt ? `--canopy:${d.surfaceAlt};` : '',
+          d.textPrimary ? `--text-primary:${d.textPrimary};` : '',
+          d.textSecondary ? `--text-secondary:${d.textSecondary};` : '',
+          d.accentPrimary ? `--accent-gold:${d.accentPrimary};` : '',
+          d.accentSecondary ? `--lima:${d.accentSecondary};` : '',
+          radius !== null ? `--radius-card:${radius};` : '',
+        ].join('');
+        const lightVars = [
+          l.bgBase ? `--bg-base:${l.bgBase};` : '',
+          l.surface ? `--moss:${l.surface};--glass-surface:${l.surface};` : '',
+          l.surfaceAlt ? `--canopy:${l.surfaceAlt};` : '',
+          l.textPrimary ? `--text-primary:${l.textPrimary};` : '',
+          l.textSecondary ? `--text-secondary:${l.textSecondary};` : '',
+          l.accentPrimary ? `--accent-gold:${l.accentPrimary};` : '',
+          l.accentSecondary ? `--lima:${l.accentSecondary};` : '',
+        ].join('');
+        return `:root{${darkVars}}[data-theme="light"]{${lightVars}}`;
+      })()
+    : '';
 
   return (
     <html
@@ -143,6 +172,9 @@ export default async function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
+        {customTokensCss && (
+          <style id="gca-cms-design-tokens" dangerouslySetInnerHTML={{ __html: customTokensCss }} />
+        )}
       </head>
       <body className="min-h-full flex flex-col bg-[var(--bg-base)] text-[var(--text-primary)] antialiased">
         <Analytics />

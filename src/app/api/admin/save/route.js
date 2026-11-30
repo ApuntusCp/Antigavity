@@ -2,8 +2,6 @@ import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { adminDb } from '@/utils/firebase-admin';
 import { invalidateCMSCache } from '@/utils/firebase';
-import { authenticateRequest } from '@/utils/auth-server';
-import { checkRateLimit, getClientIp } from '@/utils/rate-limit';
 import {
   NegociosConfigSchema,
   migrateNegociosConfig,
@@ -13,38 +11,38 @@ import {
   InicioConfigSchema,
   migrateLegacyHomeToInicioConfig,
 } from '@/utils/inicio-schema';
+import {
+  GlobalPageSchema,
+  UmmaConfigSchema,
+  hasDangerousContent,
+  sanitizeCmsPayload,
+  validateDesignContrast,
+} from '@/utils/cms-unified-schema';
+import { signPreviewToken } from '@/utils/cms-preview-token';
+import {
+  requireAdmin,
+  getCmsDocument,
+  setCmsDocument,
+  savePageVersion,
+} from '@/utils/cms-admin-helpers';
+import { getLocalStoreDir } from '@/utils/cms-store';
 
-async function requireAdmin(request) {
-  const ip = getClientIp(request);
-  const rl = checkRateLimit(`admin_save:${ip}`, { limit: 30, windowMs: 60_000 });
-  if (!rl.allowed) {
-    return {
-      error: NextResponse.json(
-        { ok: false, error: `Demasiadas solicitudes. Intenta de nuevo en ${rl.retryAfterSeconds}s.` },
-        { status: 429 }
-      ),
-    };
+function revalidateStorePaths() {
+  try {
+    invalidateCMSCache();
+    revalidatePath('/', 'layout');
+    revalidatePath('/');
+    revalidatePath('/negocios');
+    revalidatePath('/Umma_Arquitecta');
+    revalidatePath('/shop');
+    revalidatePath('/proyectos');
+    revalidatePath('/catalogos');
+    revalidatePath('/blog');
+    revalidatePath('/nosotros');
+    revalidatePath('/contacto');
+  } catch {
+    // Ignorar si se ejecuta fuera de request Next.js
   }
-
-  const auth = await authenticateRequest(request);
-  if (!auth) {
-    return {
-      error: NextResponse.json(
-        { ok: false, error: 'No autorizado. Inicia sesión como administrador.' },
-        { status: 401 }
-      ),
-    };
-  }
-  if (!auth.isAdmin) {
-    return {
-      error: NextResponse.json(
-        { ok: false, error: 'Acceso denegado: se requiere rol de administrador.' },
-        { status: 403 }
-      ),
-    };
-  }
-
-  return { auth };
 }
 
 async function applyPublishPayload({
@@ -57,77 +55,106 @@ async function applyPublishPayload({
   products,
   deleteSku,
   publishMode = 'published',
+  savedBy = 'admin',
   nowIso,
 }) {
   const targets = [];
+  const previewTokens = {};
+  const createdVersions = [];
   const docSuffix = publishMode === 'draft' ? 'draft' : 'production';
   const status = publishMode === 'draft' ? 'draft' : 'published';
 
+  const persistPage = async (pageId, blocks, versionLabel) => {
+    const docId = `${pageId}_${docSuffix}`;
+    const existing = publishMode === 'published' ? await getCmsDocument(docId) : null;
+    const nextCmsVersion = (Number(existing?.cmsVersion) || 0) + (publishMode === 'published' ? 1 : 0);
+
+    if (publishMode === 'published' && existing) {
+      const snap = await savePageVersion(pageId, {
+        data: existing,
+        savedBy,
+        nowIso,
+        summary: `Respaldo automático antes de v${nextCmsVersion}`,
+      });
+      createdVersions.push({ pageId, versionId: snap.versionId });
+    }
+
+    const payload = {
+      blocks,
+      status,
+      publishedAt: nowIso,
+      version: versionLabel,
+      cmsVersion: nextCmsVersion || 1,
+    };
+    await setCmsDocument(docId, payload);
+    targets.push(docId);
+
+    if (publishMode === 'published' && !existing) {
+      const snap = await savePageVersion(pageId, {
+        data: payload,
+        savedBy,
+        nowIso,
+        summary: `Publicación inicial v${payload.cmsVersion}`,
+      });
+      createdVersions.push({ pageId, versionId: snap.versionId });
+    }
+
+    if (publishMode === 'draft') {
+      previewTokens[pageId] = signPreviewToken(pageId);
+    }
+  };
+
   if (homeConfig && typeof homeConfig === 'object') {
-    const normalizedHome = migrateLegacyHomeToInicioConfig(homeConfig);
+    const cleanHome = sanitizeCmsPayload(homeConfig);
+    const normalizedHome = migrateLegacyHomeToInicioConfig(cleanHome);
     const parsedHome = InicioConfigSchema.safeParse(normalizedHome);
     const homePayload = parsedHome.success ? parsedHome.data : normalizedHome;
-    await adminDb.collection('cms_pages').doc(`home_${docSuffix}`).set(
-      {
-        blocks: [{ type: 'home_hero', content: homePayload }],
-        status,
-        publishedAt: nowIso,
-        version: '1.0',
-      },
-      { merge: true }
-    );
-    targets.push(`home_${docSuffix}`);
+    await persistPage('home', [{ type: 'home_hero', content: homePayload }], '1.0');
   }
 
   if (negociosConfig && typeof negociosConfig === 'object') {
-    const normalizedNegocios = migrateNegociosConfig(negociosConfig);
+    const cleanNeg = sanitizeCmsPayload(negociosConfig);
+    const normalizedNegocios = migrateNegociosConfig(cleanNeg);
     const parsedNeg = NegociosConfigSchema.safeParse(normalizedNegocios);
     if (!parsedNeg.success) {
       throw new Error('Esquema de negociosConfig inválido.');
     }
-    await adminDb.collection('cms_pages').doc(`negocios_${docSuffix}`).set(
-      {
-        blocks: [{ type: 'negocios_landing', content: { ...parsedNeg.data, status, publishedAt: nowIso } }],
-        status,
-        publishedAt: nowIso,
-        version: String(parsedNeg.data.schemaVersion || 1),
-      },
-      { merge: true }
+    await persistPage(
+      'negocios',
+      [{ type: 'negocios_landing', content: { ...parsedNeg.data, status, publishedAt: nowIso } }],
+      String(parsedNeg.data.schemaVersion || 1)
     );
-    targets.push(`negocios_${docSuffix}`);
   }
 
   if (ummaExtension && typeof ummaExtension === 'object') {
-    await adminDb.collection('cms_pages').doc(`umma_arquitecta_${docSuffix}`).set(
-      {
-        blocks: [{ type: 'umma_hub', content: ummaExtension }],
-        status,
-        publishedAt: nowIso,
-        version: ummaExtension.versionBlender || '1.0.0',
-      },
-      { merge: true }
+    const cleanUmma = sanitizeCmsPayload(ummaExtension);
+    const parsedUmma = UmmaConfigSchema.safeParse(cleanUmma);
+    const ummaPayload = parsedUmma.success ? parsedUmma.data : cleanUmma;
+    await persistPage(
+      'umma_arquitecta',
+      [{ type: 'umma_hub', content: ummaPayload }],
+      ummaPayload?.downloads?.versionBlender || ummaPayload?.versionBlender || '2.0'
     );
-    targets.push(`umma_arquitecta_${docSuffix}`);
   }
 
   if (globalConfig && typeof globalConfig === 'object') {
-    await adminDb.collection('cms_pages').doc(`global_${docSuffix}`).set(
-      {
-        blocks: [
-          { type: 'header_config', content: globalConfig.header || {} },
-          { type: 'footer_config', content: globalConfig.footer || {} },
-          { type: 'theme_config', content: globalConfig.theme || {} },
-        ],
-        status,
-        publishedAt: nowIso,
-        version: '2.0',
-      },
-      { merge: true }
+    const cleanGlobal = sanitizeCmsPayload(globalConfig);
+    const parsedGlobal = GlobalPageSchema.safeParse(cleanGlobal);
+    const globalData = parsedGlobal.success ? parsedGlobal.data : cleanGlobal;
+    await persistPage(
+      'global',
+      [
+        { type: 'header_config', content: globalData.header || {} },
+        { type: 'footer_config', content: globalData.footer || {} },
+        { type: 'marquee_config', content: globalData.marquee || {} },
+        { type: 'design_tokens', content: globalData.designTokens || {} },
+        { type: 'theme_config', content: globalData.theme || globalData.designTokens || {} },
+      ],
+      '2.0'
     );
-    targets.push(`global_${docSuffix}`);
   }
 
-  if (publishMode !== 'draft') {
+  if (publishMode !== 'draft' && !getLocalStoreDir()) {
     if (contactInfo && typeof contactInfo === 'object') {
       await adminDb.collection('settings').doc('contact_info').set(
         {
@@ -166,7 +193,7 @@ async function applyPublishPayload({
     }
   }
 
-  return targets;
+  return { targets, previewTokens, createdVersions };
 }
 
 export async function GET(request) {
@@ -177,6 +204,34 @@ export async function GET(request) {
   const full = searchParams.get('full') === '1';
 
   try {
+    if (getLocalStoreDir()) {
+      const [homeDoc, negociosDoc, ummaDoc, globalDoc] = await Promise.all([
+        getCmsDocument('home_production'),
+        getCmsDocument('negocios_production'),
+        getCmsDocument('umma_arquitecta_production'),
+        getCmsDocument('global_production'),
+      ]);
+      const extract = (docData, type) => docData?.blocks?.find((b) => b.type === type)?.content || null;
+      return NextResponse.json({
+        ok: true,
+        backups: [],
+        state: {
+          homeConfig: extract(homeDoc, 'home_hero'),
+          negociosConfig: extract(negociosDoc, 'negocios_landing'),
+          ummaExtension: extract(ummaDoc, 'umma_hub'),
+          globalConfig: globalDoc
+            ? {
+                header: extract(globalDoc, 'header_config') || {},
+                footer: extract(globalDoc, 'footer_config') || {},
+                marquee: extract(globalDoc, 'marquee_config') || {},
+                designTokens: extract(globalDoc, 'design_tokens') || {},
+              }
+            : null,
+          products: [],
+        },
+      });
+    }
+
     const backupsSnap = await adminDb
       .collection('cms_backups')
       .orderBy('savedAt', 'desc')
@@ -197,10 +252,11 @@ export async function GET(request) {
       return NextResponse.json({ ok: true, backups });
     }
 
-    const [homeSnap, negociosSnap, ummaSnap, contactSnap, maintSnap, productsSnap] = await Promise.all([
+    const [homeSnap, negociosSnap, ummaSnap, globalSnap, contactSnap, maintSnap, productsSnap] = await Promise.all([
       adminDb.collection('cms_pages').doc('home_production').get(),
       adminDb.collection('cms_pages').doc('negocios_production').get(),
       adminDb.collection('cms_pages').doc('umma_arquitecta_production').get(),
+      adminDb.collection('cms_pages').doc('global_production').get(),
       adminDb.collection('settings').doc('contact_info').get(),
       adminDb.collection('settings').doc('maintenance_config').get(),
       adminDb.collection('products').get(),
@@ -221,6 +277,14 @@ export async function GET(request) {
         homeConfig: extractBlock(homeSnap, 'home_hero'),
         negociosConfig: extractBlock(negociosSnap, 'negocios_landing'),
         ummaExtension: extractBlock(ummaSnap, 'umma_hub'),
+        globalConfig: globalSnap.exists
+          ? {
+              header: extractBlock(globalSnap, 'header_config') || {},
+              footer: extractBlock(globalSnap, 'footer_config') || {},
+              marquee: extractBlock(globalSnap, 'marquee_config') || {},
+              designTokens: extractBlock(globalSnap, 'design_tokens') || {},
+            }
+          : null,
         contactInfo: contactSnap.exists ? contactSnap.data() : null,
         maintenanceConfig: maintSnap.exists ? maintSnap.data() : null,
         products,
@@ -243,7 +307,7 @@ export async function POST(request) {
     const rawText = await request.text();
     if (Buffer.byteLength(rawText, 'utf8') > 2 * 1024 * 1024) {
       return NextResponse.json(
-        { ok: false, error: 'El paquete excede el límite de 2 MB. Sube multimedia vía Firebase Storage.' },
+        { ok: false, error: 'El paquete excede el límite de 2 MB. Sube multimedia vía /api/admin/media.' },
         { status: 413 }
       );
     }
@@ -252,17 +316,25 @@ export async function POST(request) {
     return NextResponse.json({ ok: false, error: 'JSON inválido.' }, { status: 400 });
   }
 
+  if (hasDangerousContent(body)) {
+    return NextResponse.json(
+      { ok: false, error: 'Contenido rechazado por política de seguridad (HTML/JS no permitido).' },
+      { status: 400 }
+    );
+  }
+
   const nowIso = new Date().toISOString();
   const savedBy = gate.auth.email || gate.auth.uid || 'admin';
 
   try {
-    if (body?.action === 'restore' && body?.backupId) {
+    if (body?.action === 'restore' && body?.backupId && !getLocalStoreDir()) {
       const backupSnap = await adminDb.collection('cms_backups').doc(String(body.backupId)).get();
       if (!backupSnap.exists) {
         return NextResponse.json({ ok: false, error: 'Respaldo no encontrado.' }, { status: 404 });
       }
       const snapshot = backupSnap.data()?.snapshot || {};
-      const targets = await applyPublishPayload({ ...snapshot, publishMode: 'published', nowIso });
+      const { targets } = await applyPublishPayload({ ...snapshot, publishMode: 'published', savedBy, nowIso });
+      revalidateStorePaths();
 
       return NextResponse.json({
         ok: true,
@@ -285,6 +357,22 @@ export async function POST(request) {
       publishMode = 'published',
     } = body || {};
 
+    // Bloqueo duro WCAG AA al publicar si texto de cuerpo queda bajo 4.5:1
+    if (publishMode !== 'draft' && globalConfig?.designTokens) {
+      const contrastCheck = validateDesignContrast(globalConfig.designTokens);
+      if (!contrastCheck.ok) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error: contrastCheck.errors[0],
+            contrastErrors: contrastCheck.errors,
+            contrastWarnings: contrastCheck.warnings,
+          },
+          { status: 400 }
+        );
+      }
+    }
+
     if (negociosConfig && typeof negociosConfig === 'object' && publishMode !== 'draft') {
       const normalized = migrateNegociosConfig(negociosConfig);
       const pubCheck = validateNegociosPublish(normalized);
@@ -300,7 +388,7 @@ export async function POST(request) {
       }
     }
 
-    const targets = await applyPublishPayload({
+    const { targets, previewTokens, createdVersions } = await applyPublishPayload({
       homeConfig,
       negociosConfig,
       ummaExtension,
@@ -310,51 +398,47 @@ export async function POST(request) {
       products,
       deleteSku,
       publishMode,
+      savedBy,
       nowIso,
     });
 
     if (targets.length > 0 && publishMode !== 'draft') {
-      try {
-        invalidateCMSCache();
-        revalidatePath('/', 'layout');
-        revalidatePath('/');
-        revalidatePath('/negocios');
-        revalidatePath('/Umma_Arquitecta');
-        revalidatePath('/shop');
-      } catch {
-        // Ignorar si se ejecuta fuera de request Next.js
+      revalidateStorePaths();
+      if (!getLocalStoreDir()) {
+        await adminDb.collection('cms_backups').add({
+          savedAt: nowIso,
+          savedBy,
+          targets,
+          snapshot: {
+            homeConfig: homeConfig || null,
+            negociosConfig: negociosConfig || null,
+            ummaExtension: ummaExtension || null,
+            globalConfig: globalConfig || null,
+            contactInfo: contactInfo || null,
+            maintenanceConfig: maintenanceConfig || null,
+            products: Array.isArray(products) ? products.slice(0, 50) : null,
+          },
+        });
       }
-      await adminDb.collection('cms_backups').add({
-        savedAt: nowIso,
-        savedBy,
-        targets,
-        snapshot: {
-          homeConfig: homeConfig || null,
-          negociosConfig: negociosConfig || null,
-          ummaExtension: ummaExtension || null,
-          globalConfig: globalConfig || null,
-          contactInfo: contactInfo || null,
-          maintenanceConfig: maintenanceConfig || null,
-          products: Array.isArray(products) ? products.slice(0, 50) : null,
-        },
-      });
     }
 
     return NextResponse.json({
       ok: true,
       syncedAt: nowIso,
       targets,
+      previewTokens,
+      createdVersions,
       message:
         publishMode === 'draft'
           ? 'Borrador guardado en la nube (no visible al público).'
-          : 'Cambios publicados en Firestore con respaldo versionado.',
+          : 'Cambios publicados con respaldo versionado y caché invalidada.',
     });
   } catch (err) {
     return NextResponse.json(
       {
         ok: false,
-        error: 'Error escribiendo en Firestore desde el servidor.',
-        detail: err?.message || 'Firebase Admin no inicializado',
+        error: 'Error escribiendo configuración CMS desde el servidor.',
+        detail: err?.message || 'Error interno',
       },
       { status: 500 }
     );
