@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { fetchProducts, fetchCMSPage } from '../utils/firebase';
+import { migrateLegacyHomeToInicioConfig } from '../utils/inicio-schema';
 import ShopBentoClient from '../components/gca/ShopBentoClient';
 import HeroProduct3DLoader from '../components/gca/HeroProduct3DLoader';
 import {
@@ -52,20 +53,19 @@ export default async function HomePage() {
     console.error('[Home] Error cargando datos:', error);
   }
 
-  const heroBadge = homeCms.badge || 'La Gran Colina Arquitectos · Soluciones para Negocios';
-  const heroTitleTop = homeCms.titleTop || 'TU NEGOCIO';
-  const heroTitleGold = homeCms.titleGold || 'EN EL CELULAR';
-  const heroSubtitle =
-    homeCms.subtitle ||
-    'Tarjetas QR y NFC para tu mostrador o mesas, menús y catálogos digitales, más clientes desde Google y sistema de pago con facturación electrónica (Soluciones Colina).';
-  const heroSku = homeCms.heroSku || products[0]?.sku || 'placa-nfc-teca';
-  const marqueeText =
-    homeCms.marqueeText ||
-    '● TARJETAS QR Y NFC PARA TU NEGOCIO ● MENÚS Y CATÁLOGOS DIGITALES ● VISIBILIDAD EN GOOGLE ● COBRA Y FACTURA CON SOLUCIONES COLINA ● ENVÍOS EN COLOMBIA';
+  const inicioConfig = migrateLegacyHomeToInicioConfig(homeCms);
+  const { hero, marquee, laminaNegocios, catalogoVivo, portafolio } = inicioConfig.blocks;
+  const heroBadge = hero.badge;
+  const heroTitleTop = hero.titleTop;
+  const heroTitleGold = hero.titleGold;
+  const heroSubtitle = hero.subtitle;
+  const heroSku = hero.heroSku || products[0]?.sku || 'placa-nfc-teca';
+  const marqueeText = marquee.text;
 
   return (
     <div className="gca-arch-grid bg-[var(--bg)] text-[var(--blanco)]">
       {/* 1. PORTADA HÉROE A PANTALLA COMPLETA CON CAPAS PARALLAX Y RETÍCULA TÉCNICA */}
+      {hero.visibleWeb && (
       <section className="relative flex min-h-[82svh] flex-col justify-center overflow-hidden border-b-2 border-[#E8B931]/40 px-5 pb-12 pt-24 sm:px-10">
         <div
           aria-hidden="true"
@@ -97,11 +97,11 @@ export default async function HomePage() {
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[#CBD3C6]">
             <span className="inline-flex items-center gap-2 text-[#C8FF2E]">
               <ArchNorthIcon className="h-4 w-4" />
-              <span>N 4°36&apos;35&quot; · W 74°04&apos;54&quot; · BOGOTÁ D.C.</span>
+              <span>{hero.coordinatesLabel}</span>
             </span>
             <span className="hidden sm:inline-flex items-center gap-2 text-[#E8B931]">
               <ArchAxisCross className="h-3 w-3" />
-              <ArchScaleBar label="LÁMINA 00 // ESC. 1:100" />
+              <ArchScaleBar label={hero.scaleLabel} />
             </span>
           </div>
 
@@ -123,18 +123,18 @@ export default async function HomePage() {
 
               <div className="mt-7 flex flex-wrap gap-3.5">
                 <Link
-                  href="/negocios"
+                  href={hero.primaryCtaHref}
                   className="gca-magnetic-btn inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#C8FF2E] px-6 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#070907] shadow-[0_8px_24px_rgba(200,255,46,0.28)] hover:bg-[#E8B931]"
                 >
                   <ArchCompassIcon className="h-4 w-4" />
-                  <span>Soluciones para tu negocio</span>
+                  <span>{hero.primaryCtaText}</span>
                 </Link>
                 <Link
-                  href="/shop"
+                  href={hero.secondaryCtaHref}
                   className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#F6F4EA] hover:border-[#E8B931] hover:text-[#E8B931]"
                 >
                   <ArchPlanIcon className="h-4 w-4" />
-                  <span>Ver tienda</span>
+                  <span>{hero.secondaryCtaText}</span>
                 </Link>
               </div>
             </div>
@@ -145,91 +145,99 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* 2. CINTA DE NOVEDADES (LIMA PLENO CON TEXTO OSCURO NÍTIDO) */}
+      {marquee.visibleWeb && (
       <div className="gca-marquee-wrapper overflow-hidden border-b-2 border-[#070907] bg-[#C8FF2E] py-4 text-[#070907]">
         <div className="gca-marquee-track gca-font-display text-2xl sm:text-3xl tracking-wide">
           <span className="mx-6">{marqueeText}</span>
           <span className="mx-6">{marqueeText}</span>
         </div>
       </div>
+      )}
 
       {/* 2B. BLOQUE DESTACADO PARA NEGOCIOS DE BARRIO Y EMPRESARIOS */}
+      {laminaNegocios.visibleWeb && (
       <section className="mx-auto max-w-7xl px-5 pt-14 sm:px-10">
         <div className="gca-arch-cota flex flex-col justify-between gap-6 rounded-3xl border-2 border-[var(--glass-border)] bg-[var(--bg-2)] p-7 sm:p-10 lg:flex-row lg:items-center">
           <div className="max-w-2xl space-y-2.5">
             <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.22em] text-[var(--accent-gold)]">
               <ArchSectionCutIcon className="h-4 w-4" />
-              <span>Lámina 01 // Para tiendas, restaurantes y negocios en Bogotá</span>
+              <span>{laminaNegocios.eyebrow}</span>
             </span>
             <h2 className="gca-font-display text-3xl sm:text-5xl text-[var(--text-primary)]">
-              QUE TUS CLIENTES TE ENCUENTREN, VEAN TU CARTA Y TE PAGUEN DESDE EL CELULAR
+              {laminaNegocios.title}
             </h2>
             <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-              Vitrina QR, menú o catálogo digital, perfil en Google y caja con facturación electrónica (Soluciones Colina). Todo claro y sin enredos.
+              {laminaNegocios.subtitle}
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
             <Link
-              href="/negocios"
+              href={laminaNegocios.ctaHref}
               className="gca-magnetic-btn inline-flex min-h-[46px] items-center gap-2 rounded-none border-2 border-[#070907] bg-[#C8FF2E] px-6 py-3.5 font-mono text-xs sm:text-sm font-black uppercase tracking-wider text-[#070907] shadow-[4px_4px_0px_0px_var(--accent-gold)] hover:bg-[#E8B931]"
             >
-              <span>Ver paquetes para negocios</span>
+              <span>{laminaNegocios.ctaText}</span>
               <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
       </section>
+      )}
 
       {/* 3. TIENDA EDITORIAL EN HOME */}
+      {catalogoVivo.visibleWeb && (
       <section className="mx-auto max-w-7xl px-5 py-14 sm:px-10">
         <div className="mb-8 flex flex-col gap-3 border-b-2 border-[var(--glass-border)] pb-5 md:flex-row md:items-end md:justify-between">
           <div>
             <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent-gold)]">
               <ArchSetSquareIcon className="h-4 w-4" />
-              <span>Lámina 02 // Catálogo en Vivo</span>
+              <span>{catalogoVivo.eyebrow}</span>
             </span>
             <h2 className="gca-font-display mt-1.5 text-3xl sm:text-5xl text-[var(--text-primary)]">
-              TIENDA DE ARQUITECTURA & NEGOCIOS
+              {catalogoVivo.title}
             </h2>
           </div>
           <Link
-            href="/catalogos"
+            href={catalogoVivo.secondaryLinkHref}
             className="gca-font-editorial inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-[var(--accent-gold)] hover:underline"
           >
             <ArchPlanIcon className="h-4 w-4" />
-            <span>Explorar catálogos interactivos</span>
+            <span>{catalogoVivo.secondaryLinkText}</span>
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
 
         <ShopBentoClient products={products} />
       </section>
+      )}
 
       {/* 4. BLOQUE EDITORIAL ORO PLENO: PORTAFOLIO */}
+      {portafolio.visibleWeb && (
       <section className="gca-cut-diagonal-top bg-[var(--oro)] px-5 pb-24 pt-28 text-[var(--tinta)] sm:px-10">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
             <span className="gca-font-editorial text-xs font-bold uppercase tracking-[0.3em]">
-              Portafolio de Firma
+              {portafolio.eyebrow}
             </span>
             <h2 className="gca-font-display mt-3 text-5xl sm:text-8xl">
-              ARQUITECTURA DE AUTOR
+              {portafolio.title}
             </h2>
             <p className="mt-4 text-base sm:text-lg font-medium">
-              Reportajes visuales de nuestras obras residenciales, comerciales y espacios phygital
-              en Colombia: planimetría, materialidad y tecnología integrada.
+              {portafolio.subtitle}
             </p>
           </div>
           <Link
-            href="/proyectos"
+            href={portafolio.ctaHref}
             className="gca-font-editorial inline-flex items-center gap-2 rounded-full bg-[var(--tinta)] px-7 py-4 text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--blanco)] hover:bg-[var(--bg-2)]"
           >
-            <span>Abrir portafolio completo</span>
+            <span>{portafolio.ctaText}</span>
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
       </section>
+      )}
     </div>
   );
 }
