@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { adminDb } from '@/utils/firebase-admin';
 import { authenticateRequest } from '@/utils/auth-server';
 import { checkRateLimit, getClientIp } from '@/utils/rate-limit';
@@ -312,6 +313,14 @@ export async function POST(request) {
     });
 
     if (targets.length > 0 && publishMode !== 'draft') {
+      try {
+        revalidatePath('/');
+        revalidatePath('/negocios');
+        revalidatePath('/Umma_Arquitecta');
+        revalidatePath('/shop');
+      } catch {
+        // Ignorar si se ejecuta fuera de request Next.js
+      }
       await adminDb.collection('cms_backups').add({
         savedAt: nowIso,
         savedBy,
