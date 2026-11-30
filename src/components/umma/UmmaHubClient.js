@@ -1,8 +1,9 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { BlueprintLineDraw, RevealOnScroll } from '../gca/MotionPrimitives';
 import {
   Sparkles,
   Play,
@@ -192,6 +193,8 @@ const FAQS = [
 export default function UmmaHubClient({ cmsData }) {
   const [activeNav, setActiveNav] = useState('hero');
   const [scrollPct, setScrollPct] = useState(0);
+  const [subNavHidden, setSubNavHidden] = useState(false);
+  const lastScrollY = useRef(0);
   const [activeTab, setActiveTab] = useState('chat');
   const [installTab, setInstallTab] = useState('blender');
   const [videoLoaded, setVideoLoaded] = useState(false);
@@ -224,9 +227,17 @@ export default function UmmaHubClient({ cmsData }) {
 
   useEffect(() => {
     const onScroll = () => {
+      const y = window.scrollY;
       const doc = document.documentElement;
       const total = doc.scrollHeight - window.innerHeight;
-      setScrollPct(total > 0 ? Math.min(100, Math.round((window.scrollY / total) * 100)) : 0);
+      setScrollPct(total > 0 ? Math.min(100, Math.round((y / total) * 100)) : 0);
+
+      if (y > 180 && y > lastScrollY.current + 6) {
+        setSubNavHidden(true);
+      } else if (y < lastScrollY.current - 6 || y <= 140) {
+        setSubNavHidden(false);
+      }
+      lastScrollY.current = y;
 
       for (let i = NAV_ANCHORS.length - 1; i >= 0; i--) {
         const el = document.getElementById(NAV_ANCHORS[i].id);
@@ -315,16 +326,16 @@ export default function UmmaHubClient({ cmsData }) {
         className="fixed top-0 left-0 z-50 h-1 transition-[width] duration-150"
       />
 
-      {/* Menú interno pegajoso transparente acorde al diseño */}
+      {/* Sub-navegación en UNA sola fila con scroll horizontal, scroll-spy y auto-hide */}
       <nav
         aria-label="Navegación interna de Umma Arquitecta"
-        style={{
-          backgroundColor: 'rgba(7, 9, 8, 0.38)',
-          borderColor: 'rgba(212, 175, 55, 0.14)',
-        }}
-        className="sticky top-[56px] z-30 border-b backdrop-blur-xl"
+        data-testid="umma-subnav"
+        data-hidden={subNavHidden ? 'true' : 'false'}
+        className={`sticky top-[54px] z-30 border-b border-[var(--glass-border)] bg-[var(--bg-base)]/95 backdrop-blur-md transition-all duration-200 ${
+          subNavHidden ? 'pointer-events-none -translate-y-full opacity-0' : 'translate-y-0 opacity-100'
+        }`}
       >
-        <div className="no-scrollbar mx-auto flex max-w-7xl flex-wrap items-center justify-start lg:justify-center gap-1.5 px-4 py-2 sm:px-8">
+        <div className="no-scrollbar mx-auto flex max-w-7xl flex-nowrap items-center justify-start gap-2 overflow-x-auto px-4 py-2 sm:px-8">
           {NAV_ANCHORS.map((item) => {
             const isActive = activeNav === item.id;
             return (
@@ -333,10 +344,10 @@ export default function UmmaHubClient({ cmsData }) {
                 href={`#${item.id}`}
                 style={
                   isActive
-                    ? { backgroundColor: 'var(--web-cta-bg)', color: 'var(--web-cta-text)' }
+                    ? { backgroundColor: '#C8FF2E', color: '#070907', borderColor: '#070907' }
                     : { color: 'var(--text-primary)', backgroundColor: 'var(--moss)' }
                 }
-                className="shrink-0 rounded-none border border-[var(--glass-border)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider transition-all hover:border-[var(--accent-gold)]"
+                className="shrink-0 whitespace-nowrap rounded-none border border-[var(--glass-border)] px-3 py-1 text-xs font-bold uppercase tracking-[0.06em] transition-colors hover:border-[var(--accent-gold)]"
               >
                 {item.label}
               </a>
@@ -391,19 +402,26 @@ export default function UmmaHubClient({ cmsData }) {
               </a>
             </div>
 
-            <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
-              <div className="rounded-none border border-[var(--glass-border)] bg-[var(--glass-surface)] p-3.5">
-                <p className="gca-tabular-nums text-xl font-bold text-[var(--accent-gold)]">57 / 57</p>
-                <p className="text-xs text-[var(--text-secondary)]">Pruebas verificadas en Blender 4.2.16 LTS</p>
-              </div>
-              <div className="rounded-none border border-[var(--glass-border)] bg-[var(--glass-surface)] p-3.5">
-                <p className="gca-tabular-nums text-xl font-bold text-[var(--accent-gold)]">0 tokens</p>
-                <p className="text-xs text-[var(--text-secondary)]">Al editar PARAMS en Editor 3D</p>
-              </div>
-              <div className="col-span-2 sm:col-span-1 rounded-none border border-[var(--glass-border)] bg-[var(--glass-surface)] p-3.5">
-                <p className="gca-tabular-nums text-xl font-bold text-[var(--accent-gold)]">7 días</p>
-                <p className="text-xs text-[var(--text-secondary)]">Gracia offline en licencia comercial</p>
-              </div>
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {(Array.isArray(cmsData?.metrics) && cmsData.metrics.length > 0
+                ? cmsData.metrics
+                : [
+                    { id: 'tests', value: 57, suffix: '/57', label: 'Pruebas verificadas en Blender 4.2.16 LTS', verifiedAt: 'Verificado 2026-11' },
+                    { id: 'tokens', value: 0, suffix: ' tokens', label: 'Al editar PARAMS en Editor 3D', verifiedAt: 'Verificado 2026-11' },
+                    { id: 'grace', value: 7, suffix: ' días', label: 'Gracia offline en licencia comercial', verifiedAt: 'Verificado 2026-11' },
+                  ]
+              ).map((m) => (
+                <div key={m.id} className="rounded-none border border-[var(--glass-border)] bg-[var(--glass-surface)] p-4">
+                  <p className="gca-tabular-nums text-xl font-bold text-[var(--accent-gold)]">
+                    <span className="gca-counter-num" style={{ '--gca-target': Number(m.value) || 0 }} />
+                    {m.suffix}
+                  </p>
+                  <p className="mt-1 text-xs font-medium text-[var(--text-primary)]">{m.label}</p>
+                  {m.verifiedAt && (
+                    <p className="mt-1 font-mono text-xs text-[var(--text-secondary)]">{m.verifiedAt}</p>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
 
@@ -418,13 +436,13 @@ export default function UmmaHubClient({ cmsData }) {
                   <Image src="/brand/umma-logo-gradient.jpg" alt="Umma Arquitecta" width={28} height={28} className="rounded-none" />
                   <span className="text-xs font-bold uppercase tracking-wider">Umma Arquitecta · Panel</span>
                 </div>
-                <span className="rounded-none bg-[var(--canopy)] px-2.5 py-0.5 text-[10px] font-bold uppercase text-[var(--accent-gold)]">
-                  Demostración ilustrativa
+                <span className="rounded-none bg-[var(--canopy)] px-2.5 py-0.5 text-xs font-bold uppercase text-[var(--accent-gold)]">
+                  {cmsData?.hero?.demoBadge || 'Demostración ilustrativa'}
                 </span>
               </div>
 
               <div className="mt-4 space-y-3">
-                <label htmlFor="demo-prompt-input" className="block text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                <label htmlFor="demo-prompt-input" className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
                   Prompt en milímetros (mm)
                 </label>
                 <input
@@ -434,12 +452,24 @@ export default function UmmaHubClient({ cmsData }) {
                   onChange={(e) => setDemoPrompt(e.target.value)}
                   className="w-full rounded-none border border-[var(--glass-border)] bg-[var(--bg-base)] px-3 py-2 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent-gold)]"
                 />
-                <div className="rounded-none border border-[var(--glass-border)] bg-[var(--bg-base)] p-3 font-mono text-[11px] text-[var(--text-secondary)]">
-                  <p className="text-[var(--status-ok)]">✓ Validador AST: APROBADO (allowlist segura)</p>
+                <div className="rounded-none border border-[var(--glass-border)] bg-[var(--bg-base)] p-3 font-mono text-xs text-[var(--text-secondary)]">
+                  <p className="font-semibold text-[var(--status-ok)]">✓ Validador AST: APROBADO (allowlist segura)</p>
                   <p className="mt-1 text-[var(--accent-gold)]">PARAMS = &#123;&quot;w&quot;: 80.0, &quot;d&quot;: 60.0, &quot;h&quot;: 40.0, &quot;t&quot;: 5.0&#125;</p>
                   <p className="mt-1">def build(ctx, P): ...</p>
                 </div>
-                <p className="text-[11px] text-[var(--text-muted)]">
+                <div className="flex items-center justify-between border border-[var(--glass-border)] bg-[var(--bg-base)] p-3">
+                  <svg viewBox="0 0 180 96" className="h-20 w-40 text-[var(--accent-gold)]" aria-hidden="true">
+                    <polygon points="90,10 155,34 90,58 25,34" fill="none" stroke="currentColor" strokeWidth="2" className="gca-iso-draw" />
+                    <polygon points="25,34 90,58 90,88 25,64" fill="none" stroke="currentColor" strokeWidth="2" className="gca-iso-draw" />
+                    <polygon points="155,34 90,58 90,88 155,64" fill="none" stroke="currentColor" strokeWidth="2" className="gca-iso-draw" />
+                  </svg>
+                  <div className="text-right font-mono text-xs text-[var(--text-secondary)]">
+                    <p className="font-bold text-[var(--text-primary)]">80 × 60 × 40 mm</p>
+                    <p>Espesor: 5.0 mm</p>
+                    <p className="text-[var(--accent-gold)]">100% Manifold</p>
+                  </div>
+                </div>
+                <p className="text-xs text-[var(--text-secondary)]">
                   Esta maqueta ilustra el contrato real PARAMS + build(ctx, P) antes de ejecutar en tu escena.
                 </p>
               </div>
@@ -473,22 +503,28 @@ export default function UmmaHubClient({ cmsData }) {
       </section>
 
       {/* 3. CÓMO FUNCIONA EN 4 PASOS */}
-      <section id="como-funciona" className="px-5 py-16 sm:px-10">
+      <section id="como-funciona" className="gca-perf-section px-5 py-16 sm:px-10">
         <div className="mx-auto max-w-7xl">
           <span className="gca-font-accent text-lg text-[var(--accent-gold)]">Flujo Verificado</span>
           <h2 className="gca-font-display mt-2 text-3xl sm:text-4xl">CÓMO FUNCIONA EN 4 PASOS</h2>
+          <BlueprintLineDraw className="mt-4" />
           <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { step: '01', title: 'Describe', text: 'Escribe en el Chat con medidas en mm o adjunta una imagen de referencia.' },
-              { step: '02', title: 'Valida (AST)', text: 'El filtro AST bloquea código peligroso y te muestra el script antes de ejecutar.' },
-              { step: '03', title: 'Refina (0 tokens)', text: 'Ajusta cualquier medida en PARAMS desde el Editor 3D sin gastar tokens.' },
-              { step: '04', title: 'Exporta', text: 'Genera OBJ, STL, 3MF, DXF o F3Z/STEP con verificación automática de archivo.' },
-            ].map((s) => (
-              <div key={s.step} className="rounded-none border border-[var(--glass-border)] bg-[var(--glass-surface)] p-6">
-                <span className="font-mono text-xs font-bold text-[var(--lima)]">{s.step}</span>
-                <h3 className="mt-2 text-lg font-bold">{s.title}</h3>
-                <p className="mt-2 text-sm text-[var(--text-secondary)]">{s.text}</p>
-              </div>
+            {(Array.isArray(cmsData?.howItWorks) && cmsData.howItWorks.length > 0
+              ? cmsData.howItWorks
+              : [
+                  { step: '01', title: 'Describe', text: 'Escribe en el Chat con medidas en mm o adjunta una imagen de referencia.' },
+                  { step: '02', title: 'Valida (AST)', text: 'El filtro AST bloquea código peligroso y te muestra el script antes de ejecutar.' },
+                  { step: '03', title: 'Refina (0 tokens)', text: 'Ajusta cualquier medida en PARAMS desde el Editor 3D sin gastar tokens.' },
+                  { step: '04', title: 'Exporta', text: 'Genera OBJ, STL, 3MF, DXF o F3Z/STEP con verificación automática de archivo.' },
+                ]
+            ).map((s, idx) => (
+              <RevealOnScroll key={s.step} delayMs={idx * 70}>
+                <div className="gca-card-tilt-3d gca-border-sheen h-full rounded-none border border-[var(--glass-border)] bg-[var(--glass-surface)] p-6">
+                  <span className="font-mono text-xs font-bold text-[var(--accent-gold)]">{s.step}</span>
+                  <h3 className="mt-2 text-lg font-bold">{s.title}</h3>
+                  <p className="mt-2 text-sm text-[var(--text-secondary)]">{s.text}</p>
+                </div>
+              </RevealOnScroll>
             ))}
           </div>
         </div>
