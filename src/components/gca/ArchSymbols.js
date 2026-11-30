@@ -68,7 +68,7 @@ export function ArchAxisCross({ className = 'h-3 w-3' }) {
 
 export function ArchScaleBar({ label = 'ESC. 1:100 · BOGOTÁ D.C.' }) {
   return (
-    <div className="inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] opacity-80 select-none">
+    <div className="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.1em] select-none">
       <span className="inline-flex h-2 w-16 border border-current">
         <span className="w-1/4 bg-current" />
         <span className="w-1/4 bg-transparent" />

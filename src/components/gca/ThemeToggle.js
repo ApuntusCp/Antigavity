@@ -23,8 +23,7 @@ export default function ThemeToggle() {
     return () => cancelAnimationFrame(id);
   }, []);
 
-  const toggle = () => {
-    const next = theme === 'dark' ? 'light' : 'dark';
+  const applyTheme = (next) => {
     setTheme(next);
     try {
       localStorage.setItem('gca_theme', next);
@@ -33,6 +32,16 @@ export default function ThemeToggle() {
       document.documentElement.setAttribute('data-theme', 'light');
     } else {
       document.documentElement.removeAttribute('data-theme');
+    }
+  };
+
+  const toggle = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce && typeof document.startViewTransition === 'function') {
+      document.startViewTransition(() => applyTheme(next));
+    } else {
+      applyTheme(next);
     }
   };
 

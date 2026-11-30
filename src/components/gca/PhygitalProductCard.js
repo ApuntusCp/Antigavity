@@ -49,7 +49,7 @@ export default function PhygitalProductCard({ product, featured = false }) {
         borderRadius: 'var(--radius-card)',
         boxShadow: 'var(--glass-shadow)',
       }}
-      className={`gca-card-tilt gca-arch-cota group relative flex flex-col justify-between overflow-hidden border-2 backdrop-blur-xl hover:border-[var(--accent-gold)] ${
+      className={`gca-card-tilt-3d gca-border-sheen gca-arch-cota group relative flex flex-col justify-between overflow-hidden border-2 backdrop-blur-xl hover:border-[var(--accent-gold)] ${
         featured ? 'sm:col-span-2' : ''
       }`}
     >
@@ -88,7 +88,7 @@ export default function PhygitalProductCard({ product, featured = false }) {
                 {universe === 'Digital' && <ArchPlanIcon className="h-6 w-6" />}
                 {universe === 'Pack' && <ArchCompassIcon className="h-6 w-6" />}
               </div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
+              <span className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[var(--text-secondary)]">
                 REF · {String(product.sku || 'GCA').slice(0, 18)}
               </span>
             </div>
@@ -98,7 +98,7 @@ export default function PhygitalProductCard({ product, featured = false }) {
           <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
             <span
               style={{ backgroundColor: 'var(--accent-gold)', color: 'var(--text-on-accent)' }}
-              className="inline-flex items-center gap-1 rounded-none px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider"
+              className="inline-flex items-center gap-1 rounded-none px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-[0.06em]"
             >
               {universe === 'Físico' && <ArchSetSquareIcon className="h-3 w-3" />}
               {universe === 'Digital' && <ArchPlanIcon className="h-3 w-3" />}
@@ -107,7 +107,7 @@ export default function PhygitalProductCard({ product, featured = false }) {
             </span>
             <span
               style={{ backgroundColor: 'var(--bg-base)', color: 'var(--text-secondary)' }}
-              className="rounded-none px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider opacity-90"
+              className="rounded-none px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.06em]"
             >
               {product.category}
             </span>
@@ -132,7 +132,7 @@ export default function PhygitalProductCard({ product, featured = false }) {
       >
         <div>
           {product.discountPrice && (
-            <span className="gca-tabular-nums mr-2 text-[11px] text-[var(--text-muted)] line-through">
+            <span className="gca-tabular-nums mr-2 text-xs text-[var(--text-secondary)] line-through">
               {formatCOP(product.price)}
             </span>
           )}
@@ -153,7 +153,7 @@ export default function PhygitalProductCard({ product, featured = false }) {
           </button>
           <Link
             href={`/product/${encodeURIComponent(product.sku)}`}
-            className="gca-btn-gold inline-flex items-center gap-1 px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider"
+            className="gca-btn-gold inline-flex items-center gap-1 px-3.5 py-2 text-xs font-bold uppercase tracking-wider"
           >
             <span>Ver</span>
             <ArrowUpRight className="h-3.5 w-3.5" />

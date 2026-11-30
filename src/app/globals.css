@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
+@import "../styles/motion-catalog.css";
 
 /* Respaldo métrico para evitar CLS al cargar Science Gothic */
 @font-face {
@@ -100,8 +101,7 @@ html {
 body {
   background-color: var(--bg-base);
   color: var(--text-primary);
-  font-family: var(--font-science-gothic), "Science Gothic Fallback", system-ui, -apple-system, sans-serif;
-  font-variation-settings: "wght" 400, "wdth" 90, "CTRS" 0;
+  font-family: var(--font-main);
   font-size: 16px;
   line-height: 1.6;
   overflow-x: clip;
@@ -110,19 +110,22 @@ body {
 }
 
 .gca-font-display {
-  font-family: var(--font-science-gothic), "Science Gothic Fallback", system-ui, sans-serif;
-  font-variation-settings: "wght" 650, "wdth" 90, "CTRS" 12;
+  font-family: var(--font-display);
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: -0.01em;
-  line-height: 1.02;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
 }
 
 .gca-font-editorial {
-  font-family: var(--font-science-gothic), "Science Gothic Fallback", system-ui, sans-serif;
+  font-family: var(--font-display);
+  font-weight: 600;
 }
 
 .gca-font-accent {
-  font-family: var(--font-federant), Georgia, serif;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 .gca-tabular-nums {

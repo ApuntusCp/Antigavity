@@ -40,9 +40,10 @@
   --cream: #f7f4ec;
   --paper: #ece7dc;
 
-  /* Tipografía */
-  --font-main: var(--font-science-gothic), system-ui, -apple-system, sans-serif;
-  --font-accent: var(--font-federant), Georgia, serif;
+  /* Tipografía (máximo 2 familias principales + monoespaciada) */
+  --font-main: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-accent: var(--font-space-grotesk), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), Consolas, monospace;
 
   /* Geometría & Curvas (Brutalista recto) */

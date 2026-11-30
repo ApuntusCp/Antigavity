@@ -1,0 +1,206 @@
+/* ==========================================================================
+   CATÁLOGO DE MOVIMIENTO CSS OPTIMIZADO — GCA PHYGITAL
+   Solo anima transform / opacity / @property puntuales; respeta reduced-motion
+   y pausa animaciones fuera de pantalla mediante [data-in-view="false"].
+   ========================================================================== */
+
+@property --gca-mesh-shift {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 15%;
+}
+
+@property --gca-border-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --gca-count {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 0;
+}
+
+/* 1. Contención de secciones largas para CLS/LCP */
+.gca-perf-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+
+/* 2. Malla de degradado animada con @property */
+@keyframes gcaMeshDrift {
+  0%, 100% { --gca-mesh-shift: 16%; }
+  50% { --gca-mesh-shift: 74%; }
+}
+
+.gca-mesh-animated {
+  background-image:
+    radial-gradient(circle at var(--gca-mesh-shift) 24%, rgba(200, 255, 46, 0.14), transparent 44%),
+    radial-gradient(circle at 82% 76%, rgba(212, 175, 55, 0.16), transparent 46%);
+  animation: gcaMeshDrift 14s ease-in-out infinite;
+}
+
+/* 3. Partículas / líneas de plano flotando (solo transform + opacity) */
+@keyframes gcaBlueprintFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.35; }
+  50% { transform: translate3d(0, -10px, 0); opacity: 0.72; }
+}
+
+.gca-blueprint-float {
+  animation: gcaBlueprintFloat 6s var(--ease-atelier) infinite;
+}
+
+/* 4. Formas isométricas que se dibujan (stroke-dashoffset) */
+@keyframes gcaIsoDraw {
+  from { stroke-dashoffset: 240; }
+  to { stroke-dashoffset: 0; }
+}
+
+.gca-iso-draw {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  animation: gcaIsoDraw 1.2s var(--ease-atelier) forwards;
+}
+
+/* 5. Revelado al scroll con escalonado (animation-timeline: view() + respaldo) */
+@keyframes gcaRevealUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .gca-scroll-reveal-css {
+    animation: gcaRevealUp 600ms var(--ease-atelier) both;
+    animation-timeline: view();
+    animation-range: entry 8% cover 28%;
+  }
+}
+
+/* 6. Tarjetas con inclinación 3D + brillo que recorre el borde */
+.gca-card-tilt-3d {
+  position: relative;
+  transition: transform 240ms var(--ease-atelier), box-shadow 240ms var(--ease-atelier);
+}
+
+.gca-card-tilt-3d:hover {
+  transform: translate3d(0, -4px, 0) perspective(900px) rotateX(1.5deg) rotateY(-1deg);
+}
+
+.gca-border-sheen::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  border: 1px solid transparent;
+  background: conic-gradient(from var(--gca-border-angle), transparent 0deg 300deg, var(--accent-gold) 330deg, var(--lima) 360deg) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.gca-border-sheen:hover::after {
+  opacity: 1;
+  animation: gcaBorderSpin 2.4s linear infinite;
+}
+
+@keyframes gcaBorderSpin {
+  to { --gca-border-angle: 360deg; }
+}
+
+/* 7. Botones con pulso / imán suave */
+@keyframes gcaBtnPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.018); }
+}
+
+.gca-magnetic-btn {
+  transition: transform 180ms var(--ease-atelier), box-shadow 180ms var(--ease-atelier), background-color 180ms ease;
+}
+
+.gca-magnetic-btn:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+.gca-magnetic-btn:active {
+  transform: translate3d(0, 1px, 0);
+}
+
+/* 8. Marquesina con pausa en hover */
+.gca-marquee-wrapper:hover .gca-marquee-track {
+  animation-play-state: paused;
+}
+
+/* 9. Contadores animados con @property */
+@keyframes gcaCounterGrow {
+  from { --gca-count: 0; }
+  to { --gca-count: var(--gca-target, 0); }
+}
+
+.gca-counter-num {
+  counter-reset: gca-num var(--gca-count);
+  animation: gcaCounterGrow 950ms var(--ease-atelier) forwards;
+}
+
+.gca-counter-num::after {
+  content: counter(gca-num);
+}
+
+/* 10. Divisores diagonales con movimiento sutil */
+@keyframes gcaDiagonalShift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-12px, 0, 0); }
+}
+
+.gca-diagonal-motion {
+  animation: gcaDiagonalShift 8s ease-in-out infinite;
+}
+
+/* Pausa automática fuera de pantalla */
+[data-in-view="false"],
+[data-in-view="false"] * {
+  animation-play-state: paused !important;
+}
+
+/* Intensidad / Save-Data / Reduced-Motion */
+[data-motion-preset="off"] *,
+[data-save-data="true"] .gca-mesh-animated,
+[data-save-data="true"] .gca-blueprint-float,
+[data-save-data="true"] .gca-diagonal-motion {
+  animation: none !important;
+  transition-duration: 0ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gca-mesh-animated,
+  .gca-blueprint-float,
+  .gca-iso-draw,
+  .gca-scroll-reveal-css,
+  .gca-border-sheen::after,
+  .gca-counter-num,
+  .gca-diagonal-motion {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .gca-card-tilt-3d,
+  .gca-magnetic-btn {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* View Transitions API para cambio de tema */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 280ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}

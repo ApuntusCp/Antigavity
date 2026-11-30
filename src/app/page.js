@@ -111,7 +111,7 @@ export default async function HomePage({ searchParams }) {
       <section key="hero" data-block-id="hero" style={orderStyle} className="gca-hero-surface relative flex min-h-[82svh] flex-col justify-center overflow-hidden border-b-2 border-[#E8B931]/40 px-5 pb-12 pt-24 sm:px-10">
         <div
           aria-hidden="true"
-          className="gca-parallax-bg pointer-events-none absolute inset-0"
+          className="gca-parallax-bg gca-mesh-animated pointer-events-none absolute inset-0"
         />
 
         <svg
@@ -342,7 +342,7 @@ export default async function HomePage({ searchParams }) {
                           }}
                         >
                           <ArchPlanIcon className="h-7 w-7 text-[#E8B931]" />
-                          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C8FF2E]">
+                          <span className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#141712] dark:text-[#C8FF2E]">
                             LÁMINA 0{pIdx + 1} · PLANIMETRÍA
                           </span>
                         </div>
@@ -350,7 +350,7 @@ export default async function HomePage({ searchParams }) {
                     </div>
                     <div className="flex items-end justify-between gap-2">
                       <div>
-                        <p className="font-mono text-[10px] uppercase tracking-widest text-[#E8B931]">
+                        <p className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#7A5C12]">
                           {proj.category}
                         </p>
                         <h3 className="mt-1 text-lg font-bold uppercase tracking-wide text-white group-hover:text-[#C8FF2E]">

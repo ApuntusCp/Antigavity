@@ -104,7 +104,7 @@ export default function Header({ headerConfig = {} }) {
                 <motion.span
                   whileHover={{ y: -2 }}
                   whileTap={{ y: 1 }}
-                  className={`inline-flex items-center border-2 px-2 xl:px-2.5 py-1.5 font-mono text-[10.5px] xl:text-[11px] font-bold uppercase tracking-wider transition-colors ${
+                  className={`inline-flex items-center border-2 px-2 xl:px-2.5 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.06em] transition-colors ${
                     active
                       ? 'border-[#070907] bg-[var(--lima)] text-[#070907] shadow-[3px_3px_0px_0px_var(--accent-gold)]'
                       : 'border-[var(--glass-border)] bg-[var(--moss)] text-[var(--text-primary)] hover:border-[var(--accent-gold)] hover:shadow-[3px_3px_0px_0px_var(--accent-gold)]'
@@ -137,7 +137,7 @@ export default function Header({ headerConfig = {} }) {
               key={cartItemCount}
               initial={{ scale: 0.75 }}
               animate={{ scale: 1 }}
-              className="inline-flex h-5 min-w-5 items-center justify-center border border-[var(--accent-gold)] bg-[#070907] px-1.5 text-[11px] font-bold text-[var(--lima)]"
+              className="inline-flex h-5 min-w-5 items-center justify-center border border-[var(--accent-gold)] bg-[#070907] px-1.5 text-xs font-bold text-[var(--lima)]"
             >
               {cartItemCount}
             </motion.span>

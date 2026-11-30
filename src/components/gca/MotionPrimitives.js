@@ -2,16 +2,29 @@
 
 import { useEffect, useRef, useState } from 'react';
 
+function shouldReduceMotion(intensity) {
+  if (intensity === 'off') return true;
+  if (typeof window === 'undefined') return false;
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return true;
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (conn?.saveData) return true;
+  if (typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4) {
+    return intensity === 'subtle' ? false : false;
+  }
+  return false;
+}
+
 export function RevealOnScroll({ children, className = '', delayMs = 0, intensity = 'soft' }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(intensity === 'off');
+  const [inView, setInView] = useState(true);
 
   useEffect(() => {
-    if (intensity === 'off') {
-      setVisible(true);
-      return;
+    const conn = navigator.connection;
+    if (conn?.saveData) {
+      document.documentElement.setAttribute('data-save-data', 'true');
     }
-    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    if (shouldReduceMotion(intensity)) {
       setVisible(true);
       return;
     }
@@ -22,12 +35,12 @@ export function RevealOnScroll({ children, className = '', delayMs = 0, intensit
     }
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setVisible(true);
-          observer.disconnect();
+        for (const e of entries) {
+          setInView(e.isIntersecting);
+          if (e.isIntersecting) setVisible(true);
         }
       },
-      { threshold: 0.12 }
+      { threshold: 0.08 }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -36,6 +49,7 @@ export function RevealOnScroll({ children, className = '', delayMs = 0, intensit
   return (
     <div
       ref={ref}
+      data-in-view={inView ? 'true' : 'false'}
       className={className}
       style={{
         opacity: visible ? 1 : 0,
@@ -43,8 +57,7 @@ export function RevealOnScroll({ children, className = '', delayMs = 0, intensit
         transition:
           intensity === 'off'
             ? 'none'
-            : `opacity 480ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms, transform 520ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms`,
-        willChange: visible ? 'auto' : 'transform, opacity',
+            : `opacity 460ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms, transform 500ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms`,
       }}
     >
       {children}
@@ -57,11 +70,7 @@ export function BlueprintLineDraw({ className = '', intensity = 'soft' }) {
   const [drawn, setDrawn] = useState(intensity === 'off');
 
   useEffect(() => {
-    if (intensity === 'off') {
-      setDrawn(true);
-      return;
-    }
-    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    if (shouldReduceMotion(intensity)) {
       setDrawn(true);
       return;
     }
@@ -89,7 +98,7 @@ export function BlueprintLineDraw({ className = '', intensity = 'soft' }) {
         className="h-full w-full origin-left bg-[var(--accent-gold)]"
         style={{
           transform: drawn ? 'scaleX(1)' : 'scaleX(0)',
-          transition: intensity === 'off' ? 'none' : 'transform 750ms cubic-bezier(0.22, 1, 0.36, 1)',
+          transition: intensity === 'off' ? 'none' : 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
       />
     </div>

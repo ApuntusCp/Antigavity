@@ -1,6 +1,10 @@
 # Registro de Decisiones de Arquitectura (DECISIONS)
 
 ## 1. Esquema único para la página Inicio (`InicioConfigSchema`)
-- **Decisión**: Usar Zod `4.6.5` (ya instalado en ambos repos) para definir `InicioConfigSchema` (`schemaVersion: 1`) con los 7 bloques reales de `/`: `header`, `hero`, `marquee`, `laminaNegocios`, `catalogoVivo`, `portafolio`, `footer`.
-- **Por qué**: Evita mantener dos listas separadas de campos entre la tienda (`src/app/page.js`) y el panel (`M16`), y permite validar tanto en el cliente como en `/api/admin/save`.
-- **Reversibilidad**: `migrateLegacyHomeToInicioConfig` guarda los campos originales y `revertInicioConfigToLegacy` reconstruye el formato `home_hero` anterior sin pérdida.
+- **Decisión**: Usar Zod `4.6.5` para definir `InicioConfigSchema` (`schemaVersion: 1`) y `CMS_PAGE_REGISTRY` (`schemaVersion: 2`) en `src/utils/cms-unified-schema.js`.
+- **Por qué**: Evita mantener dos listas separadas de campos entre la tienda y el panel M16.
+- **Reversibilidad**: `migrateLegacyHomeToInicioConfig` conserva el snapshot legacy.
+
+## 2. Dirección visual oficial del Modo Claro (Fase 2)
+- **Decisión**: Adoptar **Dirección 1 ("Plano vivo")** como diseño oficial del modo claro, manteniendo **Dirección 2 ("Taller dorado")** como preset seleccionable en el sistema de tokens.
+- **Por qué**: Papel cálido de plano (`#FAF7EE`), cuadrícula de dos escalas (`16px` + `64px`), sombras duras desplazadas coherentes con los botones y alternancia crema/arena/ocre/verde-tinta ofrecen contraste `>= 12.1:1` sin beige sobre beige.

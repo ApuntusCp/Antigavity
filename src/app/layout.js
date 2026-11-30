@@ -1,4 +1,4 @@
-import { Science_Gothic, Federant, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Providers from "../components/Providers";
 import Header from "../components/Header";
@@ -13,18 +13,17 @@ import { cache } from "react";
 const getCachedGlobalCMS = cache(() => fetchCMSPage('global'));
 const getCachedHomeCMS = cache(() => fetchCMSPage('home'));
 
-const scienceGothic = Science_Gothic({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin", "latin-ext"],
-  weight: "variable",
-  axes: ["wdth", "slnt", "CTRS"],
-  variable: "--font-science-gothic",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-plus-jakarta",
   display: "swap",
 });
 
-const federant = Federant({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-federant",
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin", "latin-ext"],
+  weight: ["500", "600", "700"],
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
@@ -158,7 +157,7 @@ export default async function RootLayout({ children }) {
   return (
     <html
       lang="es-CO"
-      className={`${scienceGothic.variable} ${federant.variable} ${jetbrainsMono.variable} h-full scroll-smooth`}
+      className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full scroll-smooth`}
       suppressHydrationWarning
     >
       <head>

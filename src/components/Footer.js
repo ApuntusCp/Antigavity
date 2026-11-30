@@ -115,7 +115,7 @@ export default function Footer() {
 
         <div
           style={{ borderColor: 'var(--glass-border)' }}
-          className="flex flex-col gap-3 border-t-2 pt-6 font-mono text-[11px] text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-3 border-t-2 pt-6 font-mono text-xs text-[var(--text-secondary)] sm:flex-row sm:items-center sm:justify-between"
         >
           <p className="inline-flex items-center gap-2">
             <ArchNorthIcon className="h-4 w-4 text-[var(--accent-gold)]" />
