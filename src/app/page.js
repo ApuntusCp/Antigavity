@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { unstable_noStore as noStore } from 'next/cache';
 import { fetchProducts } from '../utils/firebase';
-import { fetchCMSPage } from '../utils/cms-server-reader';
+import { getPublishedContent } from '../utils/cms-server-reader';
 import { migrateLegacyHomeToInicioConfig } from '../utils/inicio-schema';
 import ShopBentoClient from '../components/gca/ShopBentoClient';
 import HeroProduct3DLoader from '../components/gca/HeroProduct3DLoader';
@@ -56,7 +56,7 @@ export default async function HomePage({ searchParams }) {
   try {
     const [prods, cmsRes] = await Promise.all([
       fetchProducts(),
-      fetchCMSPage('home', { previewToken }),
+      getPublishedContent('home', { previewToken }),
     ]);
     products = prods || [];
     isPreview = Boolean(cmsRes?.isPreview);

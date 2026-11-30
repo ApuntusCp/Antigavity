@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import { revalidatePath } from 'next/cache';
+import crypto from 'node:crypto';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { invalidateCMSCache } from '@/utils/firebase';
 import {
   requireAdmin,
@@ -50,11 +51,20 @@ export async function POST(request) {
       });
     }
 
+    const nextVersion = (Number(current?.cmsVersion) || 1) + 1;
+    const blocks = Array.isArray(snapshot.data?.blocks) ? snapshot.data.blocks : [];
+    const contentHash = crypto
+      .createHash('sha256')
+      .update(JSON.stringify({ blocks, cmsVersion: nextVersion, publishedAt: nowIso }))
+      .digest('hex')
+      .slice(0, 12);
+
     const restoredData = {
       ...snapshot.data,
       status: 'published',
       publishedAt: nowIso,
-      cmsVersion: (Number(current?.cmsVersion) || 1) + 1,
+      cmsVersion: nextVersion,
+      contentHash,
       restoredFromVersion: versionId,
     };
 
@@ -62,6 +72,8 @@ export async function POST(request) {
 
     try {
       invalidateCMSCache();
+      revalidateTag('cms-all');
+      revalidateTag(`cms-${pageId}`);
       revalidatePath('/', 'layout');
       revalidatePath('/');
       revalidatePath('/Umma_Arquitecta');

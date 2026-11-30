@@ -1,7 +1,9 @@
 import { NextResponse } from 'next/server';
-import { revalidatePath } from 'next/cache';
+import crypto from 'node:crypto';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { adminDb } from '@/utils/firebase-admin';
 import { invalidateCMSCache } from '@/utils/firebase';
+import { buildBaseStoreImport } from '@/utils/cms-importer';
 import {
   NegociosConfigSchema,
   migrateNegociosConfig,
@@ -27,9 +29,13 @@ import {
 } from '@/utils/cms-admin-helpers';
 import { getLocalStoreDir } from '@/utils/cms-store';
 
-function revalidateStorePaths() {
+function revalidateStorePaths(pageIds = ['home', 'global', 'umma_arquitecta', 'negocios']) {
   try {
     invalidateCMSCache();
+    revalidateTag('cms-all');
+    for (const pid of pageIds) {
+      revalidateTag(`cms-${pid}`);
+    }
     revalidatePath('/', 'layout');
     revalidatePath('/');
     revalidatePath('/negocios');
@@ -79,15 +85,22 @@ async function applyPublishPayload({
       createdVersions.push({ pageId, versionId: snap.versionId });
     }
 
+    const contentHash = crypto
+      .createHash('sha256')
+      .update(JSON.stringify({ blocks: blocks || [], cmsVersion: nextCmsVersion || 1, publishedAt: nowIso }))
+      .digest('hex')
+      .slice(0, 12);
+
     const payload = {
       blocks,
       status,
       publishedAt: nowIso,
       version: versionLabel,
       cmsVersion: nextCmsVersion || 1,
+      contentHash,
     };
     await setCmsDocument(docId, payload);
-    targets.push(docId);
+    targets.push({ docId, pageId, cmsVersion: payload.cmsVersion, contentHash });
 
     if (publishMode === 'published' && !existing) {
       const snap = await savePageVersion(pageId, {
@@ -327,6 +340,12 @@ export async function POST(request) {
   const savedBy = gate.auth.email || gate.auth.uid || 'admin';
 
   try {
+    if (body?.action === 'import_base') {
+      const homeDoc = await getCmsDocument('home_production');
+      const imported = buildBaseStoreImport(homeDoc, body?.currentPanelHome || null);
+      return NextResponse.json({ ok: true, ...imported });
+    }
+
     if (body?.action === 'restore' && body?.backupId && !getLocalStoreDir()) {
       const backupSnap = await adminDb.collection('cms_backups').doc(String(body.backupId)).get();
       if (!backupSnap.exists) {
@@ -402,13 +421,22 @@ export async function POST(request) {
       nowIso,
     });
 
+    const targetDocIds = targets.map((t) => (typeof t === 'string' ? t : t.docId));
+    const targetPageIds = targets.map((t) => t?.pageId).filter(Boolean);
+
+    let verifiedInStore = publishMode === 'draft';
+    let verifyCause = null;
+    let storeVersion = null;
+    let expectedVersion = null;
+    let verifiedLatencyMs = 0;
+
     if (targets.length > 0 && publishMode !== 'draft') {
-      revalidateStorePaths();
+      revalidateStorePaths(targetPageIds);
       if (!getLocalStoreDir()) {
         await adminDb.collection('cms_backups').add({
           savedAt: nowIso,
           savedBy,
-          targets,
+          targets: targetDocIds,
           snapshot: {
             homeConfig: homeConfig || null,
             negociosConfig: negociosConfig || null,
@@ -420,18 +448,58 @@ export async function POST(request) {
           },
         });
       }
+
+      // Verificación post-publicación contra la URL pública con anti-caché
+      const primaryTarget = targets.find((t) => typeof t === 'object' && t.pageId) || null;
+      if (primaryTarget) {
+        expectedVersion = `v${primaryTarget.cmsVersion}|${nowIso}|${primaryTarget.contentHash}`;
+        const tStart = Date.now();
+        if (request.headers.get('x-cms-simulate-verify-fail') === '1') {
+          verifiedInStore = false;
+          verifyCause = 'La URL pública devolvió una versión anterior (caché no invalidado).';
+          storeVersion = 'v0|stale|mismatch';
+        } else {
+          try {
+            const reqUrl = new URL(request.url);
+            const verifyOrigin = process.env.CMS_VERIFY_ORIGIN || `${reqUrl.protocol}//${reqUrl.host}`;
+            const verifyRes = await fetch(
+              `${verifyOrigin}/api/content-version?page=${encodeURIComponent(primaryTarget.pageId)}&fresh=1&_t=${Date.now()}`,
+              { cache: 'no-store' }
+            );
+            const verifyJson = await verifyRes.json().catch(() => ({}));
+            storeVersion = verifyJson?.versionString || null;
+            verifiedInStore = Boolean(verifyRes.ok && verifyJson?.contentHash === primaryTarget.contentHash);
+            if (!verifiedInStore) {
+              verifyCause = `Versión pública (${storeVersion || 'sin respuesta'}) no coincide con la publicada (${expectedVersion}).`;
+            }
+          } catch (vErr) {
+            verifiedInStore = false;
+            verifyCause = vErr?.message || 'No se pudo consultar la URL pública para verificar.';
+          }
+        }
+        verifiedLatencyMs = Date.now() - tStart;
+      } else {
+        verifiedInStore = true;
+      }
     }
 
     return NextResponse.json({
       ok: true,
       syncedAt: nowIso,
-      targets,
+      targets: targetDocIds,
       previewTokens,
       createdVersions,
+      verifiedInStore,
+      verifyCause,
+      storeVersion,
+      expectedVersion,
+      verifiedLatencyMs,
       message:
         publishMode === 'draft'
           ? 'Borrador guardado en la nube (no visible al público).'
-          : 'Cambios publicados con respaldo versionado y caché invalidada.',
+          : verifiedInStore
+          ? `Verificado en la tienda · ${expectedVersion}`
+          : `No se refleja: ${verifyCause}`,
     });
   } catch (err) {
     return NextResponse.json(

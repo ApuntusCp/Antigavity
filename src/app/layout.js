@@ -7,11 +7,11 @@ import CartDrawer from "../components/CartDrawer";
 import Analytics from "../components/Analytics";
 import CookieBanner from "../components/gca/CookieBanner";
 import MaintenancePage from "../components/MaintenancePage";
-import { fetchCMSPage } from "../utils/cms-server-reader";
+import { getPublishedContent } from "../utils/cms-server-reader";
 import { cache } from "react";
 
-const getCachedGlobalCMS = cache(() => fetchCMSPage('global'));
-const getCachedHomeCMS = cache(() => fetchCMSPage('home'));
+const getCachedGlobalCMS = cache(() => getPublishedContent('global'));
+const getCachedHomeCMS = cache(() => getPublishedContent('home'));
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin", "latin-ext"],
@@ -125,6 +125,9 @@ export default async function RootLayout({ children }) {
   const headerBlock = { ...(blocks.find(b => b.type === 'header_config')?.content || {}), ...homeHeader };
   const footerBlock = blocks.find(b => b.type === 'footer_config')?.content || {};
   const designTokens = blocks.find(b => b.type === 'design_tokens')?.content || null;
+  const contentVersionMeta = homeConfig
+    ? `v${homeConfig.cmsVersion || 1}|${homeConfig.publishedAt || 'default'}|${homeConfig.contentHash || 'init'}`
+    : 'v0|default|fallback';
 
   const customTokensCss = designTokens
     ? (() => {
@@ -162,6 +165,7 @@ export default async function RootLayout({ children }) {
     >
       <head>
         <meta charSet="utf-8" />
+        <meta name="gca-content-version" content={contentVersionMeta} />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var s=localStorage.getItem('gca_theme');var l=window.matchMedia('(prefers-color-scheme: light)').matches;if((s==='light')||(!s&&l)){document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();`,
