@@ -54,7 +54,7 @@ export default function Header({ headerConfig = {} }) {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-40 border-b-[3px] border-[var(--accent-gold)] bg-[var(--bg-base)] text-[var(--text-primary)] transition-all duration-200 ${
-        compact ? 'py-2 shadow-[0_4px_0_0_var(--accent-gold)]' : 'py-2.5'
+        compact ? 'h-[54px] py-1 shadow-[0_4px_0_0_var(--accent-gold)]' : 'py-2'
       }`}
     >
       <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-2 sm:gap-3 px-3 sm:px-5 lg:px-6">
@@ -104,9 +104,9 @@ export default function Header({ headerConfig = {} }) {
                 <motion.span
                   whileHover={{ y: -2 }}
                   whileTap={{ y: 1 }}
-                  className={`inline-flex items-center border-2 px-2 xl:px-2.5 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.06em] transition-colors ${
+                  className={`inline-flex items-center border-2 px-2 xl:px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-[0.06em] transition-colors ${
                     active
-                      ? 'border-[#070907] bg-[var(--lima)] text-[#070907] shadow-[3px_3px_0px_0px_var(--accent-gold)]'
+                      ? 'border-[#070907] bg-[#C8FF2E] text-[#070907] shadow-[3px_3px_0px_0px_var(--accent-gold)]'
                       : 'border-[var(--glass-border)] bg-[var(--moss)] text-[var(--text-primary)] hover:border-[var(--accent-gold)] hover:shadow-[3px_3px_0px_0px_var(--accent-gold)]'
                   }`}
                 >
@@ -127,7 +127,7 @@ export default function Header({ headerConfig = {} }) {
             whileTap={{ x: 2, y: 2 }}
             onClick={() => setIsCartOpen(true)}
             aria-label={`Abrir carrito (${cartItemCount} productos)`}
-            className={`relative inline-flex min-h-[42px] items-center gap-2 border-2 border-[#070907] bg-[var(--lima)] px-3 sm:px-3.5 py-1.5 font-mono text-xs font-black uppercase tracking-wider text-[#070907] shadow-[4px_4px_0px_0px_var(--accent-gold)] transition-shadow hover:shadow-[5px_5px_0px_0px_var(--accent-gold)] ${
+            className={`relative inline-flex min-h-[38px] items-center gap-2 border-2 border-[#070907] bg-[#C8FF2E] px-3 sm:px-3.5 py-1 font-mono text-xs font-black uppercase tracking-wider text-[#070907] shadow-[3px_3px_0px_0px_var(--accent-gold)] transition-shadow hover:shadow-[5px_5px_0px_0px_var(--accent-gold)] ${
               cartItemCount > 0 ? 'gca-pulse' : ''
             }`}
           >
@@ -137,7 +137,7 @@ export default function Header({ headerConfig = {} }) {
               key={cartItemCount}
               initial={{ scale: 0.75 }}
               animate={{ scale: 1 }}
-              className="inline-flex h-5 min-w-5 items-center justify-center border border-[var(--accent-gold)] bg-[#070907] px-1.5 text-xs font-bold text-[var(--lima)]"
+              className="inline-flex h-5 min-w-5 items-center justify-center border border-[var(--accent-gold)] bg-[#070907] px-1.5 text-xs font-bold text-[#C8FF2E]"
             >
               {cartItemCount}
             </motion.span>

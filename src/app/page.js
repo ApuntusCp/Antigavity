@@ -295,7 +295,7 @@ export default async function HomePage({ searchParams }) {
                 },
               ];
         return (
-          <section key="portafolio" data-block-id="portafolio" style={orderStyle} className="gca-cut-diagonal-top gca-portfolio-band px-5 pb-24 pt-28 sm:px-10">
+          <section key="portafolio" data-block-id="portafolio" style={orderStyle} className="gca-perf-section gca-cut-diagonal-top gca-portfolio-band px-5 pb-24 pt-28 sm:px-10">
             <div className="mx-auto max-w-7xl space-y-10">
               <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
                 <div className="max-w-2xl">
@@ -323,7 +323,7 @@ export default async function HomePage({ searchParams }) {
                   <Link
                     key={proj.id || pIdx}
                     href={proj.href || '/proyectos'}
-                    className="gca-card-tilt gca-portfolio-card group flex flex-col justify-between border-2 p-5 transition hover:border-[#070907]"
+                    className="gca-card-tilt-3d gca-border-sheen gca-portfolio-card group flex flex-col justify-between border-2 p-5 transition hover:border-[#070907]"
                   >
                     <div className="mb-4 aspect-[16/10] w-full overflow-hidden border border-[#E8B931]/30 bg-[#141a10]">
                       {proj.imageUrl ? (
