@@ -11,6 +11,7 @@ import { fetchCMSPage } from "../utils/firebase";
 import { cache } from "react";
 
 const getCachedGlobalCMS = cache(() => fetchCMSPage('global'));
+const getCachedHomeCMS = cache(() => fetchCMSPage('home'));
 
 const scienceGothic = Science_Gothic({
   subsets: ["latin", "latin-ext"],
@@ -111,13 +112,18 @@ const organizationSchema = {
 };
 
 export default async function RootLayout({ children }) {
-  const globalConfig = await getCachedGlobalCMS();
+  const [globalConfig, homeConfig] = await Promise.all([
+    getCachedGlobalCMS().catch(() => null),
+    getCachedHomeCMS().catch(() => null),
+  ]);
   const blocks = globalConfig?.blocks || [];
+  const homeBlocks = Array.isArray(homeConfig?.blocks) ? homeConfig.blocks : [];
+  const homeHeader = homeBlocks.find((b) => b.type === 'home_hero')?.content?.blocks?.header || {};
 
   const maintenanceBlock = blocks.find(b => b.type === 'maintenance')?.content || {};
   const inMaintenance = maintenanceBlock.active || false;
 
-  const headerBlock = blocks.find(b => b.type === 'header_config')?.content || {};
+  const headerBlock = { ...(blocks.find(b => b.type === 'header_config')?.content || {}), ...homeHeader };
   const footerBlock = blocks.find(b => b.type === 'footer_config')?.content || {};
 
   return (

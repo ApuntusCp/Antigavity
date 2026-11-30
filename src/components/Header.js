@@ -22,11 +22,27 @@ const NAV_LINKS = [
   { href: '/contacto', label: 'Contacto' },
 ];
 
-export default function Header() {
+export default function Header({ headerConfig = {} }) {
   const pathname = usePathname();
   const { cartItemCount, setIsCartOpen } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [compact, setCompact] = useState(false);
+
+  const logoUrl = headerConfig.logoUrl || '/brand/gca-logo-horizontal.png';
+  const logoAlt = headerConfig.logoAlt || 'Logo GCA — La Gran Colina Arquitectos';
+  const logoMode = headerConfig.logoMode || 'imagen';
+  const logoLabel = headerConfig.logoLabel || 'GCA';
+  const logoHeightPx = Math.min(64, Math.max(20, Number(headerConfig.logoHeightPx) || 28));
+  const logoFrameStyle = headerConfig.logoFrameStyle || 'brutalista';
+  const logoShowNorthIcon = headerConfig.logoShowNorthIcon !== false;
+  const logoBgColor = headerConfig.logoBgColor || '#0E140B';
+
+  const frameClass =
+    logoFrameStyle === 'sin_marco'
+      ? 'flex items-center gap-1.5 px-1 py-0.5'
+      : logoFrameStyle === 'limpio'
+      ? 'flex items-center gap-1.5 border border-[var(--accent-gold)] px-2.5 py-1'
+      : 'flex items-center gap-1.5 border-2 border-[var(--accent-gold)] px-2.5 py-1 shadow-[4px_4px_0px_0px_var(--accent-gold)] transition-shadow group-hover:shadow-[5px_5px_0px_0px_var(--lima)] group-hover:border-[var(--lima)]';
 
   useEffect(() => {
     const onScroll = () => setCompact(window.scrollY > 36);
@@ -42,23 +58,29 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-2 sm:gap-3 px-3 sm:px-5 lg:px-6">
-        {/* Solo Logo GCA — Bloque Brutalista */}
+        {/* Logo GCA Configurable */}
         <Link href="/" aria-label="Inicio — GCA" className="relative z-20 shrink-0 group">
           <motion.div
             whileHover={{ x: -2, y: -2 }}
             whileTap={{ x: 2, y: 2 }}
             transition={{ type: 'spring', stiffness: 500, damping: 25 }}
-            className="flex items-center gap-1.5 border-2 border-[var(--accent-gold)] bg-[#0E140B] px-2.5 py-1 shadow-[4px_4px_0px_0px_var(--accent-gold)] transition-shadow group-hover:shadow-[5px_5px_0px_0px_var(--lima)] group-hover:border-[var(--lima)]"
+            className={frameClass}
+            style={logoFrameStyle === 'sin_marco' ? undefined : { backgroundColor: logoBgColor }}
           >
-            <ArchNorthIcon className="h-4 w-4 text-[var(--lima)] shrink-0" />
-            <Image
-              src="/brand/gca-logo-horizontal.png"
-              alt="Logo GCA"
-              width={96}
-              height={30}
-              priority
-              className="h-7 w-auto object-contain"
-            />
+            {logoShowNorthIcon && <ArchNorthIcon className="h-4 w-4 text-[var(--lima)] shrink-0" />}
+            {logoMode !== 'texto' && (
+              <img
+                src={logoUrl}
+                alt={logoAlt}
+                style={{ height: `${logoHeightPx}px`, width: 'auto' }}
+                className="object-contain"
+              />
+            )}
+            {(logoMode === 'texto' || logoMode === 'imagen_y_texto') && (
+              <span className="font-mono text-sm font-black tracking-[0.2em] text-[#F6F4EA]">
+                {logoLabel}
+              </span>
+            )}
           </motion.div>
         </Link>
 
