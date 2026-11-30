@@ -7,6 +7,10 @@ import {
   migrateNegociosConfig,
   validateNegociosPublish,
 } from '@/utils/negocios-schema';
+import {
+  InicioConfigSchema,
+  migrateLegacyHomeToInicioConfig,
+} from '@/utils/inicio-schema';
 
 async function requireAdmin(request) {
   const ip = getClientIp(request);
@@ -58,9 +62,12 @@ async function applyPublishPayload({
   const status = publishMode === 'draft' ? 'draft' : 'published';
 
   if (homeConfig && typeof homeConfig === 'object') {
+    const normalizedHome = migrateLegacyHomeToInicioConfig(homeConfig);
+    const parsedHome = InicioConfigSchema.safeParse(normalizedHome);
+    const homePayload = parsedHome.success ? parsedHome.data : normalizedHome;
     await adminDb.collection('cms_pages').doc(`home_${docSuffix}`).set(
       {
-        blocks: [{ type: 'home_hero', content: homeConfig }],
+        blocks: [{ type: 'home_hero', content: homePayload }],
         status,
         publishedAt: nowIso,
         version: '1.0',
