@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { adminDb } from '@/utils/firebase-admin';
+import { invalidateCMSCache } from '@/utils/firebase';
 import { authenticateRequest } from '@/utils/auth-server';
 import { checkRateLimit, getClientIp } from '@/utils/rate-limit';
 import {
@@ -314,6 +315,8 @@ export async function POST(request) {
 
     if (targets.length > 0 && publishMode !== 'draft') {
       try {
+        invalidateCMSCache();
+        revalidatePath('/', 'layout');
         revalidatePath('/');
         revalidatePath('/negocios');
         revalidatePath('/Umma_Arquitecta');

@@ -393,40 +393,40 @@ export const fetchClientTestimonials = cache(async () => {
   }
 });
 
-// Fetch CMS page config published from GC Admin con timeout rápido y caché
-export const fetchCMSPage = cache(async (pageId = 'home') => {
-  const now = Date.now();
-  if (memoryCache.cmsPages[pageId] && (memoryCache.cmsPagesExpiry[pageId] || 0) > now) {
-    return memoryCache.cmsPages[pageId];
+export function invalidateCMSCache(pageId) {
+  if (pageId) {
+    delete memoryCache.cmsPages[pageId];
+    delete memoryCache.cmsPagesExpiry[pageId];
+  } else {
+    memoryCache.cmsPages = {};
+    memoryCache.cmsPagesExpiry = {};
   }
+  memoryCache.products = null;
+  memoryCache.productsExpiry = 0;
+}
 
+// Fetch CMS page config published from GC Admin (sin caché en memoria de 5 min para reflejar publicaciones al instante)
+export const fetchCMSPage = cache(async (pageId = 'home') => {
   if (!db) {
     return { blocks: [], publishedAt: null, version: '1.0' };
   }
 
   try {
-    const snap = await withTimeout(getDoc(doc(db, 'cms_pages', `${pageId}_production`)), 400);
+    const snap = await withTimeout(getDoc(doc(db, 'cms_pages', `${pageId}_production`)), 3500);
     if (snap && snap.exists()) {
       const data = snap.data();
       // Nunca servir borradores en la web pública
       if (data.status === 'draft') {
         return null;
       }
-      const result = {
+      return {
         blocks: Array.isArray(data.blocks) ? data.blocks : [],
         publishedAt: data.publishedAt || null,
         version: data.version || '1.0'
       };
-      memoryCache.cmsPages[pageId] = result;
-      memoryCache.cmsPagesExpiry[pageId] = now + 300000;
-      return result;
     }
-    memoryCache.cmsPages[pageId] = null;
-    memoryCache.cmsPagesExpiry[pageId] = now + 300000;
     return null;
   } catch (error) {
-    memoryCache.cmsPages[pageId] = null;
-    memoryCache.cmsPagesExpiry[pageId] = now + 300000;
     return null;
   }
 });
