@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import fs from 'node:fs';
 
 function parseServiceAccountKey(raw) {
   if (!raw || typeof raw !== 'string') return null;
@@ -26,22 +27,66 @@ function parseServiceAccountKey(raw) {
   }
 }
 
-const SERVICE_ACCOUNT = parseServiceAccountKey(process.env.FIREBASE_SERVICE_ACCOUNT_KEY);
-const PROJECT_ID =
-  SERVICE_ACCOUNT?.project_id ||
-  process.env.FIREBASE_PROJECT_ID ||
-  process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ||
-  '';
+function loadServiceAccountFromEnv() {
+  if (process.env.FIREBASE_SERVICE_ACCOUNT_KEY) {
+    return parseServiceAccountKey(process.env.FIREBASE_SERVICE_ACCOUNT_KEY);
+  }
+  const credPath = process.env.GOOGLE_APPLICATION_CREDENTIALS;
+  if (credPath && fs.existsSync(credPath)) {
+    return parseServiceAccountKey(fs.readFileSync(credPath, 'utf8'));
+  }
+  return null;
+}
+
+function getServiceAccount() {
+  return loadServiceAccountFromEnv();
+}
+
+function getProjectId() {
+  return (
+    getServiceAccount()?.project_id ||
+    process.env.FIREBASE_PROJECT_ID ||
+    process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ||
+    process.env.GCLOUD_PROJECT ||
+    'la-gran-colina-arquitectos'
+  );
+}
+
+function getFirestoreBaseUrl() {
+  const emu = process.env.FIRESTORE_EMULATOR_HOST;
+  const projectId = getProjectId();
+  if (emu) {
+    return `http://${emu}/v1/projects/${projectId}/databases/(default)/documents`;
+  }
+  return `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents`;
+}
+
+function getAuthAdminBaseUrl() {
+  const emu = process.env.FIREBASE_AUTH_EMULATOR_HOST;
+  const projectId = getProjectId();
+  if (emu) {
+    return `http://${emu}/identitytoolkit.googleapis.com/v1/projects/${projectId}`;
+  }
+  return `https://identitytoolkit.googleapis.com/v1/projects/${projectId}`;
+}
 
 export function isFirebaseAdminReady() {
-  return Boolean(SERVICE_ACCOUNT?.client_email && SERVICE_ACCOUNT?.private_key && PROJECT_ID);
+  if (process.env.FIRESTORE_EMULATOR_HOST || process.env.FIREBASE_AUTH_EMULATOR_HOST) {
+    return true;
+  }
+  const sa = getServiceAccount();
+  return Boolean(sa?.client_email && sa?.private_key && getProjectId());
 }
 
 let cachedToken = null;
 let cachedTokenExp = 0;
 
 async function getGoogleAccessToken() {
-  if (!isFirebaseAdminReady()) {
+  if (process.env.FIRESTORE_EMULATOR_HOST || process.env.FIREBASE_AUTH_EMULATOR_HOST) {
+    return 'owner';
+  }
+  const sa = getServiceAccount();
+  if (!sa?.client_email || !sa?.private_key) {
     throw new Error('FIREBASE_SERVICE_ACCOUNT_KEY no configurada.');
   }
   const nowSec = Math.floor(Date.now() / 1000);
@@ -52,7 +97,7 @@ async function getGoogleAccessToken() {
   const header = Buffer.from(JSON.stringify({ alg: 'RS256', typ: 'JWT' })).toString('base64url');
   const claimSet = Buffer.from(
     JSON.stringify({
-      iss: SERVICE_ACCOUNT.client_email,
+      iss: sa.client_email,
       scope: [
         'https://www.googleapis.com/auth/datastore',
         'https://www.googleapis.com/auth/devstorage.read_write',
@@ -67,7 +112,7 @@ async function getGoogleAccessToken() {
   const unsigned = `${header}.${claimSet}`;
   const signer = crypto.createSign('RSA-SHA256');
   signer.update(unsigned);
-  const signature = signer.sign(SERVICE_ACCOUNT.private_key, 'base64url');
+  const signature = signer.sign(sa.private_key, 'base64url');
   const assertion = `${unsigned}.${signature}`;
 
   const res = await fetch('https://oauth2.googleapis.com/token', {
@@ -156,7 +201,6 @@ function encodeDocPath(segments) {
 }
 
 function createDocRef(segments) {
-  const baseUrl = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
   const docPath = encodeDocPath(segments);
   const id = segments[segments.length - 1];
 
@@ -164,6 +208,7 @@ function createDocRef(segments) {
     id,
     collection: (subCol) => createCollectionRef([...segments, subCol]),
     get: async () => {
+      const baseUrl = getFirestoreBaseUrl();
       const token = await getGoogleAccessToken();
       const res = await fetch(`${baseUrl}/${docPath}`, {
         headers: { Authorization: `Bearer ${token}` },
@@ -180,6 +225,7 @@ function createDocRef(segments) {
       return fromFirestoreDoc(json);
     },
     set: async (data, opts = {}) => {
+      const baseUrl = getFirestoreBaseUrl();
       const token = await getGoogleAccessToken();
       const fields = {};
       const maskParams = [];
@@ -207,6 +253,7 @@ function createDocRef(segments) {
       return { ok: true };
     },
     delete: async () => {
+      const baseUrl = getFirestoreBaseUrl();
       const token = await getGoogleAccessToken();
       const res = await fetch(`${baseUrl}/${docPath}`, {
         method: 'DELETE',
@@ -222,7 +269,6 @@ function createDocRef(segments) {
 }
 
 function createCollectionRef(segments, queryOpts = {}) {
-  const baseUrl = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
   const colPath = encodeDocPath(segments);
   const collectionId = segments[segments.length - 1];
   const parentPath = segments.length > 1 ? `/${encodeDocPath(segments.slice(0, -1))}` : '';
@@ -236,6 +282,7 @@ function createCollectionRef(segments, queryOpts = {}) {
       }),
     limit: (n) => createCollectionRef(segments, { ...queryOpts, limit: Number(n) }),
     add: async (data) => {
+      const baseUrl = getFirestoreBaseUrl();
       const token = await getGoogleAccessToken();
       const fields = {};
       for (const [k, v] of Object.entries(data || {})) {
@@ -257,8 +304,9 @@ function createCollectionRef(segments, queryOpts = {}) {
       return fromFirestoreDoc(json);
     },
     get: async () => {
+      const baseUrl = getFirestoreBaseUrl();
       const token = await getGoogleAccessToken();
-      const runQueryUrl = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents${parentPath}:runQuery`;
+      const runQueryUrl = `${baseUrl}${parentPath}:runQuery`;
       const structuredQuery = {
         from: [{ collectionId }],
         ...(queryOpts.orderBy ? { orderBy: queryOpts.orderBy } : {}),
@@ -290,66 +338,193 @@ export const adminDb = {
   collection: (colName) => createCollectionRef([colName]),
 };
 
+function decodeJwtPayload(jwt) {
+  try {
+    const parts = String(jwt || '').split('.');
+    if (parts.length < 2) return null;
+    return JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8'));
+  } catch {
+    return null;
+  }
+}
+
+async function authAdminFetch(pathSuffix, body) {
+  const baseUrl = getAuthAdminBaseUrl();
+  const token = await getGoogleAccessToken();
+  const res = await fetch(`${baseUrl}${pathSuffix}`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(body),
+    cache: 'no-store',
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(json?.error?.message || `Auth Admin ${pathSuffix} -> HTTP ${res.status}`);
+  }
+  return json;
+}
+
 export const adminAuth = {
-  verifyIdToken: async (idToken) => {
-    const apiKey = process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
-    if (!apiKey) {
-      throw new Error('NEXT_PUBLIC_FIREBASE_API_KEY no configurada.');
+  verifyIdToken: async (idToken, checkRevoked = false) => {
+    const jwtPayload = decodeJwtPayload(idToken);
+    if (!jwtPayload) {
+      throw new Error('Token JWT malformado.');
     }
-    const res = await fetch(
-      `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(apiKey)}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ idToken }),
+
+    let user;
+    if (process.env.FIREBASE_AUTH_EMULATOR_HOST) {
+      const uid = jwtPayload.user_id || jwtPayload.sub;
+      if (!uid) throw new Error('Token sin UID en emulador.');
+      const json = await authAdminFetch('/accounts:lookup', { localId: [uid] });
+      user = json?.users?.[0];
+    } else {
+      const apiKey = process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
+      if (!apiKey) throw new Error('NEXT_PUBLIC_FIREBASE_API_KEY no configurada.');
+      const res = await fetch(
+        `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ idToken }),
+        }
+      );
+      const json = await res.json();
+      if (!res.ok) throw new Error(json?.error?.message || 'Token de Firebase inválido.');
+      user = json?.users?.[0];
+    }
+
+    if (!user?.localId) {
+      throw new Error('Usuario de Firebase no encontrado.');
+    }
+    if (user.disabled) {
+      throw new Error('Usuario deshabilitado.');
+    }
+    if (checkRevoked && user.validSince) {
+      let validSinceSec = Number(user.validSince);
+      if (validSinceSec > 1e12) validSinceSec = Math.floor(validSinceSec / 1000);
+      const authTimeSec = Number(jwtPayload.auth_time || jwtPayload.iat || 0);
+      if (Number.isFinite(validSinceSec) && validSinceSec > 0 && authTimeSec < validSinceSec) {
+        throw new Error('La sesión fue revocada. Inicia sesión nuevamente.');
       }
-    );
-    const json = await res.json();
-    const user = json?.users?.[0];
-    if (!res.ok || !user?.localId) {
-      throw new Error(json?.error?.message || 'Token de Firebase inválido.');
     }
+
     let customClaims = {};
     try {
       if (user.customAttributes) customClaims = JSON.parse(user.customAttributes);
     } catch {}
+
+    const role = customClaims.role || null;
     return {
       uid: user.localId,
       email: user.email || null,
-      admin: Boolean(customClaims.admin || customClaims.role === 'ceo' || customClaims.role === 'admin_raiz'),
+      email_verified: Boolean(user.emailVerified),
+      displayName: user.displayName || null,
+      role,
+      modules: Array.isArray(customClaims.modules) ? customClaims.modules : [],
+      admin: Boolean(customClaims.admin || role === 'root' || role === 'ceo'),
       ...customClaims,
     };
+  },
+
+  getUser: async (uid) => {
+    const json = await authAdminFetch('/accounts:lookup', { localId: [uid] });
+    const user = json?.users?.[0];
+    if (!user) throw new Error('USER_NOT_FOUND');
+    return user;
+  },
+
+  getUserByEmail: async (email) => {
+    const json = await authAdminFetch('/accounts:lookup', { email: [String(email).trim().toLowerCase()] });
+    const user = json?.users?.[0];
+    if (!user) throw new Error('USER_NOT_FOUND');
+    return user;
+  },
+
+  createUser: async ({ email, password, displayName, disabled = false }) => {
+    return await authAdminFetch('/accounts', {
+      email: String(email).trim().toLowerCase(),
+      ...(password ? { password } : {}),
+      ...(displayName ? { displayName } : {}),
+      disabled,
+      emailVerified: true,
+    });
+  },
+
+  updateUser: async (uid, { disabled, displayName }) => {
+    return await authAdminFetch('/accounts:update', {
+      localId: uid,
+      ...(typeof disabled === 'boolean' ? { disableUser: disabled } : {}),
+      ...(typeof displayName === 'string' ? { displayName } : {}),
+    });
+  },
+
+  setCustomUserClaims: async (uid, claims) => {
+    return await authAdminFetch('/accounts:update', {
+      localId: uid,
+      customAttributes: JSON.stringify(claims || {}),
+    });
+  },
+
+  revokeRefreshTokens: async (uid) => {
+    const validSince = String(Math.floor(Date.now() / 1000) + 1);
+    return await authAdminFetch('/accounts:update', {
+      localId: uid,
+      validSince,
+    });
+  },
+
+  deleteUser: async (uid) => {
+    return await authAdminFetch('/accounts:delete', { localId: uid });
   },
 };
 
 export function getAdminStorage() {
-  const defaultBucket =
-    process.env.FIREBASE_STORAGE_BUCKET || process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || '';
   return {
-    bucket: (name) => {
-      const bucketName = name || defaultBucket;
+    bucket: (bucketName) => {
+      const targetBucket =
+        bucketName ||
+        process.env.FIREBASE_STORAGE_BUCKET ||
+        process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET;
+      if (!targetBucket) {
+        throw new Error('FIREBASE_STORAGE_BUCKET no configurado.');
+      }
       return {
-        name: bucketName,
-        file: (remotePath) => ({
+        file: (objectPath) => ({
           save: async (buffer, opts = {}) => {
             const token = await getGoogleAccessToken();
             const contentType = opts?.metadata?.contentType || 'application/octet-stream';
-            const dlToken = opts?.metadata?.metadata?.firebaseStorageDownloadTokens || '';
-            const url = `https://storage.googleapis.com/upload/storage/v1/b/${encodeURIComponent(
-              bucketName
-            )}/o?uploadType=media&name=${encodeURIComponent(remotePath)}`;
-            const res = await fetch(url, {
+            const downloadTokens = opts?.metadata?.metadata?.firebaseStorageDownloadTokens;
+            const uploadUrl = `https://storage.googleapis.com/upload/storage/v1/b/${encodeURIComponent(targetBucket)}/o?uploadType=media&name=${encodeURIComponent(objectPath)}`;
+
+            const res = await fetch(uploadUrl, {
               method: 'POST',
               headers: {
                 Authorization: `Bearer ${token}`,
                 'Content-Type': contentType,
-                ...(dlToken ? { 'x-goog-meta-firebaseStorageDownloadTokens': dlToken } : {}),
               },
               body: buffer,
             });
             if (!res.ok) {
               const err = await res.text();
-              throw new Error(`Storage upload ${remotePath} -> ${res.status}: ${err}`);
+              throw new Error(`Storage upload -> ${res.status}: ${err}`);
+            }
+            if (downloadTokens) {
+              await fetch(
+                `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(targetBucket)}/o/${encodeURIComponent(objectPath)}`,
+                {
+                  method: 'PATCH',
+                  headers: {
+                    Authorization: `Bearer ${token}`,
+                    'Content-Type': 'application/json',
+                  },
+                  body: JSON.stringify({
+                    metadata: { firebaseStorageDownloadTokens: downloadTokens },
+                  }),
+                }
+              );
             }
             return { ok: true };
           },

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
-import { adminDb } from './firebase-admin';
+import { adminDb, isFirebaseAdminReady } from './firebase-admin';
 import { authenticateRequest } from './auth-server';
+import { canManageUsers, canPublishStore, canSaveDraft } from './rbac-roles';
 import { checkRateLimit, getClientIp } from './rate-limit';
 import {
   getLocalStoreDir,
@@ -11,7 +12,34 @@ import {
   getLocalVersionSnapshot,
 } from './cms-store';
 
-export async function requireAdmin(request) {
+export async function recordServerAuditEvent({
+  event,
+  actorUid = null,
+  actorEmail = null,
+  actorRole = null,
+  targetUid = null,
+  targetEmail = null,
+  details = {},
+}) {
+  if (getLocalStoreDir() || !isFirebaseAdminReady()) return;
+  try {
+    await adminDb.collection('audit_logs').add({
+      event: String(event || 'unknown'),
+      actorUid: actorUid || null,
+      actorEmail: actorEmail || null,
+      actorRole: actorRole || null,
+      targetUid: targetUid || null,
+      targetEmail: targetEmail || null,
+      details: details && typeof details === 'object' ? details : {},
+      createdAt: new Date().toISOString(),
+    });
+  } catch (err) {
+    console.warn('[audit_logs] Error registrando evento:', err?.message);
+  }
+}
+
+export async function requireAdmin(request, options = {}) {
+  const permission = options?.permission || 'publish';
   const ip = getClientIp(request);
   const rl = checkRateLimit(`admin_save:${ip}`, { limit: 60, windowMs: 60_000 });
   if (!rl.allowed) {
@@ -28,7 +56,7 @@ export async function requireAdmin(request) {
   if (testSecret && getLocalStoreDir()) {
     const headerSecret = request.headers.get('x-cms-test-secret');
     if (headerSecret && headerSecret === testSecret) {
-      return { auth: { uid: 'test-admin', email: 'test-admin@local', isAdmin: true } };
+      return { auth: { uid: 'test-admin', email: 'test-admin@local', role: 'root', modules: ['*'], isRoot: true, isAdmin: true } };
     }
   }
 
@@ -36,15 +64,31 @@ export async function requireAdmin(request) {
   if (!auth) {
     return {
       error: NextResponse.json(
-        { ok: false, error: 'No autorizado. Inicia sesión como administrador.' },
+        { ok: false, error: 'No autorizado. Inicia sesión en GCA OS.' },
         { status: 401 }
       ),
     };
   }
-  if (!auth.isAdmin) {
+
+  let allowed = false;
+  if (permission === 'manage_users' || permission === 'publish' || permission === 'restore' || permission === 'purge') {
+    allowed = permission === 'manage_users' ? canManageUsers(auth) : canPublishStore(auth);
+  } else if (permission === 'draft' || permission === 'read' || permission === 'import_base') {
+    allowed = canSaveDraft(auth) || canPublishStore(auth);
+  } else {
+    allowed = Boolean(auth.isAdmin || auth.isRoot);
+  }
+
+  if (!allowed) {
     return {
       error: NextResponse.json(
-        { ok: false, error: 'Acceso denegado: se requiere rol de administrador.' },
+        {
+          ok: false,
+          error:
+            permission === 'publish' || permission === 'restore' || permission === 'manage_users'
+              ? 'Acceso denegado: esta acción es exclusiva de la cuenta Root.'
+              : 'Acceso denegado: tu rol no tiene permiso para esta operación.',
+        },
         { status: 403 }
       ),
     };

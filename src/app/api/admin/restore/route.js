@@ -8,10 +8,11 @@ import {
   setCmsDocument,
   getPageVersion,
   savePageVersion,
+  recordServerAuditEvent,
 } from '@/utils/cms-admin-helpers';
 
 export async function POST(request) {
-  const gate = await requireAdmin(request);
+  const gate = await requireAdmin(request, { permission: 'restore' });
   if (gate.error) return gate.error;
 
   let body;
@@ -69,6 +70,13 @@ export async function POST(request) {
     };
 
     await setCmsDocument(docId, restoredData);
+    await recordServerAuditEvent({
+      event: 'restore',
+      actorUid: gate.auth.uid,
+      actorEmail: gate.auth.email,
+      actorRole: gate.auth.role,
+      details: { pageId, restoredVersionId: versionId, cmsVersion: restoredData.cmsVersion },
+    });
 
     try {
       invalidateCMSCache();

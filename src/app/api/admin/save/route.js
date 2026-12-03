@@ -26,6 +26,7 @@ import {
   getCmsDocument,
   setCmsDocument,
   savePageVersion,
+  recordServerAuditEvent,
 } from '@/utils/cms-admin-helpers';
 import { getLocalStoreDir } from '@/utils/cms-store';
 import {
@@ -247,7 +248,7 @@ async function applyPublishPayload({
 }
 
 export async function GET(request) {
-  const gate = await requireAdmin(request);
+  const gate = await requireAdmin(request, { permission: 'read' });
   if (gate.error) return gate.error;
 
   const { searchParams } = new URL(request.url);
@@ -349,9 +350,6 @@ export async function GET(request) {
 }
 
 export async function POST(request) {
-  const gate = await requireAdmin(request);
-  if (gate.error) return gate.error;
-
   let body;
   try {
     const rawText = await request.text();
@@ -365,6 +363,18 @@ export async function POST(request) {
   } catch {
     return NextResponse.json({ ok: false, error: 'JSON inválido.' }, { status: 400 });
   }
+
+  const requestedPermission =
+    body?.action === 'import_base'
+      ? 'import_base'
+      : body?.action === 'restore'
+      ? 'restore'
+      : body?.publishMode === 'draft'
+      ? 'draft'
+      : 'publish';
+
+  const gate = await requireAdmin(request, { permission: requestedPermission });
+  if (gate.error) return gate.error;
 
   if (hasDangerousContent(body)) {
     return NextResponse.json(
@@ -528,6 +538,16 @@ export async function POST(request) {
       } else {
         verifiedInStore = true;
       }
+    }
+
+    if (targets.length > 0 && publishMode !== 'draft') {
+      await recordServerAuditEvent({
+        event: 'publish',
+        actorUid: gate.auth.uid,
+        actorEmail: gate.auth.email,
+        actorRole: gate.auth.role,
+        details: { targets: targetDocIds, verifiedInStore, expectedVersion },
+      });
     }
 
     return NextResponse.json({

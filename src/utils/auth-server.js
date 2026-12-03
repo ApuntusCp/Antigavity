@@ -1,15 +1,11 @@
-﻿import { adminAuth, adminDb } from './firebase-admin';
-
-const ROOT_ADMIN_EMAILS = new Set([
-  'brayan.aponte1502@gmail.com',
-]);
-
-const ADMIN_ROLES = new Set(['admin', 'ceo', 'admin_raiz', 'director']);
+﻿import { adminAuth } from './firebase-admin';
+import { isValidRole } from './rbac-roles';
 
 /**
  * Valida la autorización de una solicitud Next.js.
- * Acepta tokens de Firebase Auth ID Token o ADMIN_SECRET_KEY del servidor.
- * Retorna { uid, email, isAdmin } si es válido, o null si no está autorizado.
+ * - Comprueba revocación de sesión y usuario deshabilitado (checkRevoked = true).
+ * - Lee el rol y módulos exclusivamente desde custom claims verificados por Firebase Auth
+ *   (nunca confía en correos fijos en código ni en datos enviados por el cliente).
  */
 export async function authenticateRequest(request) {
   try {
@@ -21,42 +17,37 @@ export async function authenticateRequest(request) {
     const token = authHeader.replace('Bearer ', '').trim();
     if (!token) return null;
 
-    // 1. Validar si es la clave de administración interna
+    // 1. Clave interna de administración del servidor (si está configurada en env)
     const adminSecret = process.env.ADMIN_SECRET_KEY;
     if (adminSecret && token === adminSecret) {
-      return { uid: 'admin', email: 'brayan.aponte1502@gmail.com', isAdmin: true };
+      return {
+        uid: 'system-admin',
+        email: 'system@internal',
+        role: 'root',
+        modules: ['*'],
+        isRoot: true,
+        isAdmin: true,
+      };
     }
 
-    // 2. Validar como token de usuario de Firebase Auth
+    // 2. Validar como token de Firebase Auth con comprobación de revocación
     try {
-      const decoded = await adminAuth.verifyIdToken(token);
-      const emailLower = String(decoded.email || '').trim().toLowerCase();
-      let isAdmin = Boolean(decoded.admin) || ROOT_ADMIN_EMAILS.has(emailLower);
-
-      if (!isAdmin && adminDb) {
-        try {
-          const [clientSnap, userSnap] = await Promise.all([
-            adminDb.collection('clients').doc(decoded.uid).get(),
-            adminDb.collection('users').doc(decoded.uid).get(),
-          ]);
-          const clientData = clientSnap.exists ? clientSnap.data() : null;
-          const userData = userSnap.exists ? userSnap.data() : null;
-          const clientRole = String(clientData?.role || '').toLowerCase();
-          const userRole = String(userData?.role || '').toLowerCase();
-          isAdmin =
-            ADMIN_ROLES.has(clientRole) ||
-            clientData?.isAdmin === true ||
-            ADMIN_ROLES.has(userRole) ||
-            userData?.isAdmin === true;
-        } catch {}
-      }
+      const decoded = await adminAuth.verifyIdToken(token, true);
+      const role = isValidRole(decoded.role) ? decoded.role : null;
+      const modules = Array.isArray(decoded.modules) ? decoded.modules : [];
+      const isRoot = role === 'root';
+      const isAdmin = isRoot || role === 'ceo' || Boolean(decoded.admin);
 
       return {
         uid: decoded.uid,
         email: decoded.email || null,
+        emailVerified: Boolean(decoded.email_verified),
+        role,
+        modules,
+        isRoot,
         isAdmin,
       };
-    } catch (_) {
+    } catch {
       return null;
     }
   } catch (error) {

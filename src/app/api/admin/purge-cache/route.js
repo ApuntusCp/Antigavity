@@ -4,7 +4,7 @@ import { invalidateCMSCache } from '@/utils/firebase';
 import { requireAdmin } from '@/utils/cms-admin-helpers';
 
 export async function POST(request) {
-  const gate = await requireAdmin(request);
+  const gate = await requireAdmin(request, { permission: 'purge' });
   if (gate.error) return gate.error;
 
   try {
