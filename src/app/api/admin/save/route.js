@@ -28,6 +28,20 @@ import {
   savePageVersion,
 } from '@/utils/cms-admin-helpers';
 import { getLocalStoreDir } from '@/utils/cms-store';
+import {
+  isNonEmptyPlainObject,
+  formatZodFieldErrors,
+  mergeGlobalBlocks,
+} from '@/utils/cms-publish-guard';
+
+class CmsValidationError extends Error {
+  constructor(message, fieldErrors = [], status = 422) {
+    super(message);
+    this.name = 'CmsValidationError';
+    this.fieldErrors = fieldErrors;
+    this.status = status;
+  }
+}
 
 function revalidateStorePaths(pageIds = ['home', 'global', 'umma_arquitecta', 'negocios']) {
   try {
@@ -117,20 +131,32 @@ async function applyPublishPayload({
     }
   };
 
-  if (homeConfig && typeof homeConfig === 'object') {
+  if (isNonEmptyPlainObject(homeConfig)) {
     const cleanHome = sanitizeCmsPayload(homeConfig);
     const normalizedHome = migrateLegacyHomeToInicioConfig(cleanHome);
     const parsedHome = InicioConfigSchema.safeParse(normalizedHome);
-    const homePayload = parsedHome.success ? parsedHome.data : normalizedHome;
-    await persistPage('home', [{ type: 'home_hero', content: homePayload }], '1.0');
+    if (!parsedHome.success) {
+      const fieldErrors = formatZodFieldErrors(parsedHome.error, 'homeConfig');
+      throw new CmsValidationError(
+        `Esquema de homeConfig inválido (${fieldErrors[0]?.path}: ${fieldErrors[0]?.message}).`,
+        fieldErrors,
+        422
+      );
+    }
+    await persistPage('home', [{ type: 'home_hero', content: parsedHome.data }], '1.0');
   }
 
-  if (negociosConfig && typeof negociosConfig === 'object') {
+  if (isNonEmptyPlainObject(negociosConfig)) {
     const cleanNeg = sanitizeCmsPayload(negociosConfig);
     const normalizedNegocios = migrateNegociosConfig(cleanNeg);
     const parsedNeg = NegociosConfigSchema.safeParse(normalizedNegocios);
     if (!parsedNeg.success) {
-      throw new Error('Esquema de negociosConfig inválido.');
+      const fieldErrors = formatZodFieldErrors(parsedNeg.error, 'negociosConfig');
+      throw new CmsValidationError(
+        `Esquema de negociosConfig inválido (${fieldErrors[0]?.path}: ${fieldErrors[0]?.message}).`,
+        fieldErrors,
+        422
+      );
     }
     await persistPage(
       'negocios',
@@ -139,32 +165,43 @@ async function applyPublishPayload({
     );
   }
 
-  if (ummaExtension && typeof ummaExtension === 'object') {
+  if (isNonEmptyPlainObject(ummaExtension)) {
     const cleanUmma = sanitizeCmsPayload(ummaExtension);
     const parsedUmma = UmmaConfigSchema.safeParse(cleanUmma);
-    const ummaPayload = parsedUmma.success ? parsedUmma.data : cleanUmma;
+    if (!parsedUmma.success) {
+      const fieldErrors = formatZodFieldErrors(parsedUmma.error, 'ummaExtension');
+      throw new CmsValidationError(
+        `Esquema de ummaExtension inválido (${fieldErrors[0]?.path}: ${fieldErrors[0]?.message}).`,
+        fieldErrors,
+        422
+      );
+    }
     await persistPage(
       'umma_arquitecta',
-      [{ type: 'umma_hub', content: ummaPayload }],
-      ummaPayload?.downloads?.versionBlender || ummaPayload?.versionBlender || '2.0'
+      [{ type: 'umma_hub', content: parsedUmma.data }],
+      parsedUmma.data?.downloads?.versionBlender || parsedUmma.data?.versionBlender || '2.0'
     );
   }
 
-  if (globalConfig && typeof globalConfig === 'object') {
+  if (isNonEmptyPlainObject(globalConfig)) {
     const cleanGlobal = sanitizeCmsPayload(globalConfig);
     const parsedGlobal = GlobalPageSchema.safeParse(cleanGlobal);
-    const globalData = parsedGlobal.success ? parsedGlobal.data : cleanGlobal;
-    await persistPage(
-      'global',
-      [
-        { type: 'header_config', content: globalData.header || {} },
-        { type: 'footer_config', content: globalData.footer || {} },
-        { type: 'marquee_config', content: globalData.marquee || {} },
-        { type: 'design_tokens', content: globalData.designTokens || {} },
-        { type: 'theme_config', content: globalData.theme || globalData.designTokens || {} },
-      ],
-      '2.0'
-    );
+    if (!parsedGlobal.success) {
+      const fieldErrors = formatZodFieldErrors(parsedGlobal.error, 'globalConfig');
+      throw new CmsValidationError(
+        `Esquema de globalConfig inválido (${fieldErrors[0]?.path}: ${fieldErrors[0]?.message}).`,
+        fieldErrors,
+        422
+      );
+    }
+    const existingGlobalDoc = await getCmsDocument(`global_${docSuffix}`);
+    const mergedGlobalBlocks = mergeGlobalBlocks(existingGlobalDoc, {
+      ...(isNonEmptyPlainObject(cleanGlobal.header) ? { header: parsedGlobal.data.header } : {}),
+      ...(isNonEmptyPlainObject(cleanGlobal.footer) ? { footer: parsedGlobal.data.footer } : {}),
+      ...(isNonEmptyPlainObject(cleanGlobal.marquee) ? { marquee: parsedGlobal.data.marquee } : {}),
+      ...(isNonEmptyPlainObject(cleanGlobal.designTokens) ? { designTokens: parsedGlobal.data.designTokens } : {}),
+    });
+    await persistPage('global', mergedGlobalBlocks, '2.0');
   }
 
   if (publishMode !== 'draft' && !getLocalStoreDir()) {
@@ -421,6 +458,16 @@ export async function POST(request) {
       nowIso,
     });
 
+    if (targets.length === 0) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: 'No se recibieron secciones válidas con contenido para publicar.',
+        },
+        { status: 400 }
+      );
+    }
+
     const targetDocIds = targets.map((t) => (typeof t === 'string' ? t : t.docId));
     const targetPageIds = targets.map((t) => t?.pageId).filter(Boolean);
 
@@ -502,6 +549,16 @@ export async function POST(request) {
           : `No se refleja: ${verifyCause}`,
     });
   } catch (err) {
+    if (err instanceof CmsValidationError) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: err.message,
+          fieldErrors: err.fieldErrors,
+        },
+        { status: err.status || 422 }
+      );
+    }
     return NextResponse.json(
       {
         ok: false,
