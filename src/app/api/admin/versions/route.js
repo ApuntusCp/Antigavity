@@ -8,6 +8,7 @@ export async function GET(request) {
   const { searchParams } = new URL(request.url);
   const pageId = (searchParams.get('pageId') || 'home').replace(/[^a-z0-9_]/gi, '');
   const limit = Math.min(30, Math.max(1, Number(searchParams.get('limit')) || 15));
+  const includeData = searchParams.get('includeData') === '1';
 
   try {
     const versions = await listPageVersions(pageId, limit);
@@ -20,6 +21,14 @@ export async function GET(request) {
         savedBy: v.savedBy,
         summary: v.summary,
         cmsVersion: v.data?.cmsVersion || null,
+        contentHash: v.data?.contentHash || null,
+        ...(includeData
+          ? {
+              content:
+                v.data?.blocks?.find((b) => b.type === 'home_hero' || b.type === 'negocios_landing' || b.type === 'umma_hub')
+                  ?.content || null,
+            }
+          : {}),
       })),
     });
   } catch (err) {
