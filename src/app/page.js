@@ -80,6 +80,16 @@ export default async function HomePage({ searchParams }) {
   const heroSku = hero.heroSku || products[0]?.sku || 'placa-nfc-teca';
   const marqueeText = marquee.text;
 
+  const safeHex = (val, fallback) =>
+    typeof val === 'string' && /^#[0-9A-Fa-f]{3,8}$/.test(val.trim()) ? val.trim() : fallback;
+
+  const heroAccent = safeHex(hero.accentColor, '#E8B931');
+  const marqueeBg = safeHex(marquee.bgColor, '#C8FF2E');
+  const marqueeFg = safeHex(marquee.textColor, '#070907');
+  const laminaAccent = safeHex(laminaNegocios.accentColor, '#C8FF2E');
+  const catalogoAccent = safeHex(catalogoVivo.accentColor, '#E8B931');
+  const portafolioBg = safeHex(portafolio.bgColor, '#E8B931');
+
   const orderedBlocks = [
     { id: 'hero', orden: hero.orden ?? 1, visible: hero.visibleWeb !== false },
     { id: 'marquee', orden: marquee.orden ?? 2, visible: marquee.visibleWeb !== false },
@@ -108,7 +118,7 @@ export default async function HomePage({ searchParams }) {
         const orderStyle = { order: b.orden };
         if (b.id === 'hero') {
           return (
-      <section key="hero" data-block-id="hero" style={orderStyle} className="gca-hero-surface relative flex min-h-[82svh] flex-col justify-center overflow-hidden border-b-2 border-[#E8B931]/40 px-5 pb-12 pt-24 sm:px-10">
+      <section key="hero" data-block-id="hero" style={{ ...orderStyle, '--hero-accent': heroAccent }} className="gca-hero-surface relative flex min-h-[82svh] flex-col justify-center overflow-hidden border-b-2 border-[#E8B931]/40 px-5 pb-12 pt-24 sm:px-10">
         <div
           aria-hidden="true"
           className="gca-parallax-bg gca-mesh-animated pointer-events-none absolute inset-0"
@@ -188,7 +198,18 @@ export default async function HomePage({ searchParams }) {
 
         if (b.id === 'marquee') {
           return (
-      <div key="marquee" data-block-id="marquee" style={orderStyle} className="gca-marquee-wrapper overflow-hidden border-b-2 border-[#070907] bg-[#C8FF2E] py-4 text-[#070907]">
+      <div
+        key="marquee"
+        data-block-id="marquee"
+        style={{
+          ...orderStyle,
+          backgroundColor: marqueeBg,
+          color: marqueeFg,
+          '--marquee-bg': marqueeBg,
+          '--marquee-fg': marqueeFg,
+        }}
+        className="gca-marquee-wrapper overflow-hidden border-b-2 border-[#070907] py-4"
+      >
         <div className="gca-marquee-track gca-font-display text-2xl sm:text-3xl tracking-wide">
           <span className="mx-6">{marqueeText}</span>
           <span className="mx-6">{marqueeText}</span>
@@ -199,7 +220,7 @@ export default async function HomePage({ searchParams }) {
 
         if (b.id === 'laminaNegocios') {
           return (
-      <section key="laminaNegocios" data-block-id="laminaNegocios" style={orderStyle} className="gca-lamina-band w-full px-5 pt-14 pb-10 sm:px-10">
+      <section key="laminaNegocios" data-block-id="laminaNegocios" style={{ ...orderStyle, '--lamina-accent': laminaAccent }} className="gca-lamina-band w-full px-5 pt-14 pb-10 sm:px-10">
         <div className="mx-auto max-w-7xl">
         <RevealOnScroll intensity={animIntensity}>
         <div className="gca-arch-cota gca-card-tilt gca-lamina-card flex flex-col justify-between gap-6 rounded-3xl border-2 border-[var(--glass-border)] bg-[var(--bg-2)] p-7 shadow-[var(--glass-shadow)] sm:p-10 lg:flex-row lg:items-center">
@@ -218,7 +239,8 @@ export default async function HomePage({ searchParams }) {
           <div className="flex flex-wrap gap-3 shrink-0">
             <Link
               href={laminaNegocios.ctaHref}
-              className="gca-magnetic-btn inline-flex min-h-[46px] items-center gap-2 rounded-none border-2 border-[#070907] bg-[#C8FF2E] px-6 py-3.5 font-mono text-xs sm:text-sm font-black uppercase tracking-wider text-[#070907] shadow-[4px_4px_0px_0px_var(--accent-gold)] hover:bg-[#E8B931]"
+              style={{ backgroundColor: laminaAccent }}
+              className="gca-magnetic-btn inline-flex min-h-[46px] items-center gap-2 rounded-none border-2 border-[#070907] px-6 py-3.5 font-mono text-xs sm:text-sm font-black uppercase tracking-wider text-[#070907] shadow-[4px_4px_0px_0px_var(--accent-gold)] hover:bg-[#E8B931]"
             >
               <span>{laminaNegocios.ctaText}</span>
               <ArrowUpRight className="h-4 w-4" />
@@ -233,7 +255,7 @@ export default async function HomePage({ searchParams }) {
 
         if (b.id === 'catalogoVivo') {
           return (
-      <section key="catalogoVivo" data-block-id="catalogoVivo" style={orderStyle} className="gca-catalogo-band w-full px-5 py-14 sm:px-10">
+      <section key="catalogoVivo" data-block-id="catalogoVivo" style={{ ...orderStyle, '--catalogo-accent': catalogoAccent }} className="gca-catalogo-band w-full px-5 py-14 sm:px-10">
         <div className="mx-auto max-w-7xl">
         <RevealOnScroll intensity={animIntensity}>
         <div className="mb-8 flex flex-col gap-3 pb-5 md:flex-row md:items-end md:justify-between">
@@ -295,7 +317,7 @@ export default async function HomePage({ searchParams }) {
                 },
               ];
         return (
-          <section key="portafolio" data-block-id="portafolio" style={orderStyle} className="gca-perf-section gca-cut-diagonal-top gca-portfolio-band px-5 pb-24 pt-28 sm:px-10">
+          <section key="portafolio" data-block-id="portafolio" style={{ ...orderStyle, '--portafolio-bg': portafolioBg }} className="gca-perf-section gca-cut-diagonal-top gca-portfolio-band px-5 pb-24 pt-28 sm:px-10">
             <div className="mx-auto max-w-7xl space-y-10">
               <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
                 <div className="max-w-2xl">

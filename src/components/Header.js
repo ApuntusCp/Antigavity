@@ -36,6 +36,18 @@ export default function Header({ headerConfig = {} }) {
   const logoFrameStyle = headerConfig.logoFrameStyle || 'brutalista';
   const logoShowNorthIcon = headerConfig.logoShowNorthIcon !== false;
   const logoBgColor = headerConfig.logoBgColor || '#0E140B';
+  const showThemeToggle = headerConfig.showThemeToggle !== false;
+  const showCartButton = headerConfig.showCartButton !== false;
+  const accentColor =
+    typeof headerConfig.accentColor === 'string' && /^#[0-9A-Fa-f]{3,8}$/.test(headerConfig.accentColor)
+      ? headerConfig.accentColor
+      : '#C8FF2E';
+  const navLinks =
+    Array.isArray(headerConfig.navLinks) && headerConfig.navLinks.length > 0
+      ? headerConfig.navLinks
+          .filter((item) => item && typeof item.href === 'string' && typeof item.label === 'string' && item.visible !== false)
+          .map((item) => ({ href: item.href, label: item.label }))
+      : NAV_LINKS;
 
   const frameClass =
     logoFrameStyle === 'sin_marco'
@@ -53,6 +65,7 @@ export default function Header({ headerConfig = {} }) {
 
   return (
     <header
+      style={{ '--header-accent': accentColor }}
       className={`fixed top-0 left-0 right-0 z-40 border-b-[3px] border-[var(--accent-gold)] bg-[var(--bg-base)] text-[var(--text-primary)] transition-all duration-200 ${
         compact ? 'h-[54px] py-1 shadow-[0_4px_0_0_var(--accent-gold)]' : 'py-2'
       }`}
@@ -89,7 +102,7 @@ export default function Header({ headerConfig = {} }) {
           aria-label="Navegación principal"
           className="hidden lg:flex flex-1 items-center justify-center gap-1 xl:gap-1.5"
         >
-          {NAV_LINKS.map((item) => {
+          {navLinks.map((item) => {
             const active =
               item.href === '/'
                 ? pathname === '/'
@@ -119,29 +132,33 @@ export default function Header({ headerConfig = {} }) {
 
         {/* Acciones Brutalistas (con margen limpio a la derecha) */}
         <div className="flex shrink-0 items-center gap-2 pr-1">
-          <ThemeToggle />
+          {showThemeToggle && <ThemeToggle />}
 
-          <motion.button
-            type="button"
-            whileHover={{ x: -2, y: -2 }}
-            whileTap={{ x: 2, y: 2 }}
-            onClick={() => setIsCartOpen(true)}
-            aria-label={`Abrir carrito (${cartItemCount} productos)`}
-            className={`relative inline-flex min-h-[38px] items-center gap-2 border-2 border-[#070907] bg-[#C8FF2E] px-3 sm:px-3.5 py-1 font-mono text-xs font-black uppercase tracking-wider text-[#070907] shadow-[3px_3px_0px_0px_var(--accent-gold)] transition-shadow hover:shadow-[5px_5px_0px_0px_var(--accent-gold)] ${
-              cartItemCount > 0 ? 'gca-pulse' : ''
-            }`}
-          >
-            <ShoppingBag className="h-4 w-4" />
-            <span className="hidden sm:inline">Carrito</span>
-            <motion.span
-              key={cartItemCount}
-              initial={{ scale: 0.75 }}
-              animate={{ scale: 1 }}
-              className="inline-flex h-5 min-w-5 items-center justify-center border border-[var(--accent-gold)] bg-[#070907] px-1.5 text-xs font-bold text-[#C8FF2E]"
+          {showCartButton && (
+            <motion.button
+              type="button"
+              whileHover={{ x: -2, y: -2 }}
+              whileTap={{ x: 2, y: 2 }}
+              onClick={() => setIsCartOpen(true)}
+              aria-label={`Abrir carrito (${cartItemCount} productos)`}
+              style={{ backgroundColor: accentColor }}
+              className={`relative inline-flex min-h-[38px] items-center gap-2 border-2 border-[#070907] px-3 sm:px-3.5 py-1 font-mono text-xs font-black uppercase tracking-wider text-[#070907] shadow-[3px_3px_0px_0px_var(--accent-gold)] transition-shadow hover:shadow-[5px_5px_0px_0px_var(--accent-gold)] ${
+                cartItemCount > 0 ? 'gca-pulse' : ''
+              }`}
             >
-              {cartItemCount}
-            </motion.span>
-          </motion.button>
+              <ShoppingBag className="h-4 w-4" />
+              <span className="hidden sm:inline">Carrito</span>
+              <motion.span
+                key={cartItemCount}
+                initial={{ scale: 0.75 }}
+                animate={{ scale: 1 }}
+                style={{ color: accentColor }}
+                className="inline-flex h-5 min-w-5 items-center justify-center border border-[var(--accent-gold)] bg-[#070907] px-1.5 text-xs font-bold"
+              >
+                {cartItemCount}
+              </motion.span>
+            </motion.button>
+          )}
 
           <motion.button
             type="button"
@@ -168,7 +185,7 @@ export default function Header({ headerConfig = {} }) {
             className="overflow-hidden border-t-2 border-[var(--accent-gold)] bg-[var(--bg-base)] px-4 py-4 lg:hidden"
           >
             <ul className="grid grid-cols-2 gap-2">
-              {NAV_LINKS.map((item) => {
+              {navLinks.map((item) => {
                 const active =
                   item.href === '/'
                     ? pathname === '/'

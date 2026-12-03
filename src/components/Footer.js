@@ -3,8 +3,75 @@ import Image from 'next/image';
 import { Lock, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { ArchNorthIcon, ArchCompassIcon, ArchScaleBar } from './gca/ArchSymbols';
 
-export default function Footer() {
+const DEFAULT_EXPLORE_LINKS = [
+  { href: '/negocios', label: 'Para Negocios' },
+  { href: '/Umma_Arquitecta/', label: 'Umma Arquitecta' },
+  { href: '/proyectos', label: 'Proyectos' },
+  { href: '/shop', label: 'Tienda Phygital' },
+  { href: '/catalogos', label: 'Catálogos' },
+  { href: '/blog', label: 'Artículos' },
+];
+
+const DEFAULT_LEGAL_LINKS = [
+  { href: '/nosotros', label: 'Nosotros' },
+  { href: '/contacto', label: 'Contacto & WhatsApp' },
+  { href: '/terminos-de-servicio', label: 'Términos y Envíos' },
+  { href: '/habeas-data', label: 'Habeas Data' },
+];
+
+function safeText(val, fallback) {
+  return typeof val === 'string' && val.trim().length > 0 ? val.trim() : fallback;
+}
+
+function safeHref(val, fallback) {
+  if (typeof val !== 'string') return fallback;
+  const t = val.trim();
+  if (t.startsWith('/') || t.startsWith('#') || t.startsWith('https://') || t.startsWith('http://') || t.startsWith('mailto:') || t.startsWith('tel:')) {
+    return t;
+  }
+  return fallback;
+}
+
+export default function Footer({ footerConfig = {} }) {
+  if (footerConfig?.visibleWeb === false) return null;
   const year = new Date().getFullYear();
+
+  const brandTitle = safeText(footerConfig?.brandTitle, 'LA GRAN COLINA ARQUITECTOS');
+  const brandDescription = safeText(
+    footerConfig?.brandDescription,
+    'Estudio de arquitectura de autor y tienda phygital en Colombia. Hardware inteligente NFC/QR, menús digitales, planos, plantillas y software.'
+  );
+  const paymentBadgeText = safeText(footerConfig?.paymentBadgeText, 'Pagos seguros Bold (COP)');
+  const legalEntity = safeText(
+    footerConfig?.legalEntity || footerConfig?.legalName,
+    'APONTE S.A.S. · NIT 1001204714-1'
+  );
+  const email = safeText(footerConfig?.email, 'GCA@lagrancolinaarquitectos.com');
+  const whatsappDisplay = safeText(
+    footerConfig?.whatsappDisplay || footerConfig?.phone,
+    '+57 302 769 7935'
+  );
+  const whatsappHref = safeHref(footerConfig?.whatsappHref, 'https://wa.me/573027697935');
+  const city = safeText(footerConfig?.city, 'Bogotá D.C., Colombia');
+  const copyrightText = safeText(
+    footerConfig?.copyrightText || footerConfig?.copyright,
+    'La Gran Colina Arquitectos — APONTE S.A.S. · Todos los derechos reservados.'
+  );
+  const scaleBarLabel = safeText(footerConfig?.scaleBarLabel, 'BOGOTÁ D.C. · PRECIOS EN COP');
+
+  const exploreLinks =
+    Array.isArray(footerConfig?.exploreLinks) && footerConfig.exploreLinks.length > 0
+      ? footerConfig.exploreLinks
+          .filter((l) => l && typeof l.label === 'string' && typeof l.href === 'string' && l.visible !== false)
+          .map((l) => ({ href: safeHref(l.href, '/'), label: safeText(l.label, 'Enlace') }))
+      : DEFAULT_EXPLORE_LINKS;
+
+  const legalLinks =
+    Array.isArray(footerConfig?.legalLinks) && footerConfig.legalLinks.length > 0
+      ? footerConfig.legalLinks
+          .filter((l) => l && typeof l.label === 'string' && typeof l.href === 'string' && l.visible !== false)
+          .map((l) => ({ href: safeHref(l.href, '/'), label: safeText(l.label, 'Enlace') }))
+      : DEFAULT_LEGAL_LINKS;
 
   return (
     <footer
@@ -27,12 +94,11 @@ export default function Footer() {
                 className="h-10 w-auto object-contain"
               />
               <span className="gca-font-display text-xl text-[var(--text-primary)]">
-                LA GRAN COLINA ARQUITECTOS
+                {brandTitle}
               </span>
             </div>
             <p className="max-w-md text-sm text-[var(--text-secondary)]">
-              Estudio de arquitectura de autor y tienda phygital en Colombia. Hardware inteligente NFC/QR,
-              menús digitales, planos, plantillas y software.
+              {brandDescription}
             </p>
             <div className="flex flex-wrap gap-3 pt-2 text-xs text-[var(--text-secondary)]">
               <span
@@ -40,14 +106,14 @@ export default function Footer() {
                 className="inline-flex items-center gap-1.5 rounded-none border px-3 py-1.5"
               >
                 <Lock className="h-3.5 w-3.5 text-[var(--status-ok)]" />
-                Pagos seguros Bold (COP)
+                {paymentBadgeText}
               </span>
               <span
                 style={{ backgroundColor: 'var(--bg-base)', borderColor: 'var(--glass-border)' }}
                 className="inline-flex items-center gap-1.5 rounded-none border-2 px-3 py-1.5 font-mono"
               >
                 <ArchCompassIcon className="h-3.5 w-3.5 text-[var(--accent-gold)]" />
-                APONTE S.A.S. · NIT 1001204714-1
+                {legalEntity}
               </span>
             </div>
           </div>
@@ -58,12 +124,13 @@ export default function Footer() {
                 Explorar
               </h3>
               <ul className="space-y-2.5 text-[var(--text-secondary)]">
-                <li><Link href="/negocios" className="hover:text-[var(--text-primary)]">Para Negocios</Link></li>
-                <li><Link href="/Umma_Arquitecta/" className="hover:text-[var(--text-primary)]">Umma Arquitecta</Link></li>
-                <li><Link href="/proyectos" className="hover:text-[var(--text-primary)]">Proyectos</Link></li>
-                <li><Link href="/shop" className="hover:text-[var(--text-primary)]">Tienda Phygital</Link></li>
-                <li><Link href="/catalogos" className="hover:text-[var(--text-primary)]">Catálogos</Link></li>
-                <li><Link href="/blog" className="hover:text-[var(--text-primary)]">Artículos</Link></li>
+                {exploreLinks.map((item) => (
+                  <li key={`${item.href}-${item.label}`}>
+                    <Link href={item.href} className="hover:text-[var(--text-primary)]">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
 
@@ -72,10 +139,13 @@ export default function Footer() {
                 Firma & Legal
               </h3>
               <ul className="space-y-2.5 text-[var(--text-secondary)]">
-                <li><Link href="/nosotros" className="hover:text-[var(--text-primary)]">Nosotros</Link></li>
-                <li><Link href="/contacto" className="hover:text-[var(--text-primary)]">Contacto & WhatsApp</Link></li>
-                <li><Link href="/terminos-de-servicio" className="hover:text-[var(--text-primary)]">Términos y Envíos</Link></li>
-                <li><Link href="/habeas-data" className="hover:text-[var(--text-primary)]">Habeas Data</Link></li>
+                {legalLinks.map((item) => (
+                  <li key={`${item.href}-${item.label}`}>
+                    <Link href={item.href} className="hover:text-[var(--text-primary)]">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
 
@@ -86,27 +156,27 @@ export default function Footer() {
               <ul className="space-y-2.5 text-[var(--text-secondary)]">
                 <li>
                   <a
-                    href="https://wa.me/573027697935"
+                    href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 hover:text-[var(--text-primary)]"
                   >
                     <MessageCircle className="h-4 w-4 text-[var(--lima)] shrink-0" />
-                    <span>+57 302 769 7935</span>
+                    <span>{whatsappDisplay}</span>
                   </a>
                 </li>
                 <li className="flex items-start gap-2">
                   <Mail className="mt-0.5 h-4 w-4 text-[var(--accent-gold)] shrink-0" />
                   <a
-                    href="mailto:GCA@lagrancolinaarquitectos.com"
+                    href={`mailto:${email}`}
                     className="break-all sm:break-normal hover:text-[var(--text-primary)]"
                   >
-                    GCA@lagrancolinaarquitectos.com
+                    {email}
                   </a>
                 </li>
                 <li className="flex items-center gap-2">
                   <MapPin className="h-4 w-4 text-[var(--accent-gold)] shrink-0" />
-                  <span>Bogotá D.C., Colombia</span>
+                  <span>{city}</span>
                 </li>
               </ul>
             </div>
@@ -119,9 +189,9 @@ export default function Footer() {
         >
           <p className="inline-flex items-center gap-2">
             <ArchNorthIcon className="h-4 w-4 text-[var(--accent-gold)]" />
-            <span>© {year} La Gran Colina Arquitectos — APONTE S.A.S. · Todos los derechos reservados.</span>
+            <span>© {year} {copyrightText}</span>
           </p>
-          <ArchScaleBar label="BOGOTÁ D.C. · PRECIOS EN COP" />
+          <ArchScaleBar label={scaleBarLabel} />
         </div>
       </div>
     </footer>

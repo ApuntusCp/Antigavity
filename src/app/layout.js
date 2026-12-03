@@ -118,12 +118,13 @@ export default async function RootLayout({ children }) {
   const blocks = globalConfig?.blocks || [];
   const homeBlocks = Array.isArray(homeConfig?.blocks) ? homeConfig.blocks : [];
   const homeHeader = homeBlocks.find((b) => b.type === 'home_hero')?.content?.blocks?.header || {};
+  const homeFooter = homeBlocks.find((b) => b.type === 'home_hero')?.content?.blocks?.footer || {};
 
   const maintenanceBlock = blocks.find(b => b.type === 'maintenance')?.content || {};
   const inMaintenance = maintenanceBlock.active || false;
 
   const headerBlock = { ...(blocks.find(b => b.type === 'header_config')?.content || {}), ...homeHeader };
-  const footerBlock = blocks.find(b => b.type === 'footer_config')?.content || {};
+  const footerBlock = { ...(blocks.find(b => b.type === 'footer_config')?.content || {}), ...homeFooter };
   const designTokens = blocks.find(b => b.type === 'design_tokens')?.content || null;
   const contentVersionMeta = homeConfig
     ? `v${homeConfig.cmsVersion || 1}|${homeConfig.publishedAt || 'default'}|${homeConfig.contentHash || 'init'}`
