@@ -5,9 +5,26 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    function isAdmin() {
-      return isSignedIn() && request.auth.token.admin == true;
+    function isRootAdmin() {
+      return isSignedIn() && request.auth.token.get('email', '') == 'brayan.aponte1502@gmail.com';
     }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        isRootAdmin() ||
+        request.auth.token.get('admin', false) == true ||
+        request.auth.token.get('role', '') in ['admin', 'ceo', 'admin_raiz', 'director'] ||
+        (
+          exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('active', false) == true &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', '') in ['admin', 'ceo', 'admin_raiz', 'director']
+        )
+      );
+    }
+
+    // -------------------------------------------------------------------------
+    // TIENDA PÚBLICA & CMS (Antigavity / M16)
+    // -------------------------------------------------------------------------
 
     // Catálogo público de productos
     match /products/{sku} {
@@ -15,10 +32,14 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    // Páginas CMS: solo lectura pública de documentos publicados (*_production)
+    // Páginas CMS: lectura pública solo de documentos publicados (*_production); admin lee todo
     match /cms_pages/{docId} {
-      allow read: if docId.matches('.*_production$') && resource.data.status != 'draft';
+      allow read: if (docId.matches('.*_production$') && resource.data.status != 'draft') || isAdmin();
       allow write: if isAdmin();
+
+      match /versions/{versionId} {
+        allow read, write: if isAdmin();
+      }
     }
 
     // Respaldos versionados: solo administradores
@@ -38,7 +59,7 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    // Órdenes: prohibido listar todas; lectura puntual por ID o dueño/admin
+    // Órdenes (Checkout Bold / COP): prohibido listar todas; lectura puntual por ID o admin
     match /orders/{orderId} {
       allow get: if true;
       allow list: if isAdmin();
@@ -57,6 +78,125 @@ service cloud.firestore {
 
     match /pqrs/{docId} {
       allow read, write: if isAdmin();
+    }
+
+    // -------------------------------------------------------------------------
+    // GCA OS & M13 GESTIÓN DE CUENTAS
+    // -------------------------------------------------------------------------
+
+    // Sincronización maestra de GCA OS (requiere sesión autenticada)
+    match /gca_user_sync/{docId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // Datos operativos en tiempo real por módulo (ScanGCArq, etc.)
+    match /operational_data/{docId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // Perfiles de usuario (M13 Gestión de Cuentas): dueño o administrador autorizado
+    match /users/{userId} {
+      allow read, write: if isSignedIn() && (
+        request.auth.uid == userId ||
+        isRootAdmin() ||
+        request.auth.token.get('admin', false) == true ||
+        request.auth.token.get('role', '') in ['ceo', 'admin_raiz', 'director', 'admin']
+      );
+    }
+
+    // -------------------------------------------------------------------------
+    // MÓDULO 18: CATÁLOGO & MENÚ GCA — REGLAS MULTI-TENANT
+    // -------------------------------------------------------------------------
+    match /restaurantes/{tenantId} {
+      allow read: if true;
+      allow write: if isSignedIn() && (
+        isRootAdmin() ||
+        request.auth.token.get('role', '') in ['ceo', 'director'] ||
+        (request.auth.token.get('tenantId', '') == tenantId && request.auth.token.get('role', '') == 'dueno')
+      );
+
+      match /sedes/{locationId} {
+        allow read: if true;
+        allow write: if isSignedIn() && (
+          isRootAdmin() ||
+          request.auth.token.get('tenantId', '') == tenantId ||
+          request.auth.token.get('role', '') == 'ceo'
+        );
+      }
+
+      match /categorias/{categoryId} {
+        allow read: if true;
+        allow write: if isSignedIn() && (isRootAdmin() || request.auth.token.get('tenantId', '') == tenantId);
+      }
+
+      match /productos/{productId} {
+        allow read: if true;
+        allow write: if isSignedIn() && (isRootAdmin() || request.auth.token.get('tenantId', '') == tenantId);
+      }
+
+      match /mesas/{tableId} {
+        allow read: if true;
+        allow write: if isSignedIn() && (
+          isRootAdmin() ||
+          request.auth.token.get('tenantId', '') == tenantId ||
+          request.auth.token.get('role', '') == 'ceo'
+        );
+      }
+
+      match /zonas/{zoneId} {
+        allow read: if true;
+        allow write: if isSignedIn() && (isRootAdmin() || request.auth.token.get('tenantId', '') == tenantId);
+      }
+
+      match /muros/{wallId} {
+        allow read: if true;
+        allow write: if isSignedIn() && (isRootAdmin() || request.auth.token.get('tenantId', '') == tenantId);
+      }
+
+      match /sesiones/{sessionId} {
+        allow read: if true;
+        allow create, update: if true;
+        allow delete: if isSignedIn() && (isRootAdmin() || request.auth.token.get('tenantId', '') == tenantId);
+      }
+
+      match /pedidos/{orderId} {
+        allow read: if true;
+        allow create: if request.resource.data.tenantId == tenantId;
+        allow update: if true;
+        allow delete: if isSignedIn() && (isRootAdmin() || request.auth.token.get('tenantId', '') == tenantId);
+      }
+
+      match /pagos/{paymentId} {
+        allow read: if true;
+        allow create: if request.resource.data.tenantId == tenantId;
+        allow update: if isSignedIn() && (isRootAdmin() || request.auth.token.get('tenantId', '') == tenantId);
+        allow delete: if false;
+      }
+
+      match /auditoria/{auditId} {
+        allow read: if isSignedIn() && (isRootAdmin() || request.auth.token.get('tenantId', '') == tenantId);
+        allow create: if request.resource.data.tenantId == tenantId;
+        allow update, delete: if false;
+      }
+
+      match /staff/{staffUid} {
+        allow read, write: if isSignedIn() && (
+          isRootAdmin() ||
+          request.auth.token.get('tenantId', '') == tenantId ||
+          request.auth.token.get('role', '') == 'ceo'
+        );
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // MÓDULO 10: UMMA IA — PERFILES DE AGENTES
+    // -------------------------------------------------------------------------
+    match /system_config/umma_agents/profiles/{agentId} {
+      allow read: if true;
+      allow write: if isSignedIn() && (
+        isRootAdmin() ||
+        request.auth.token.get('role', '') in ['admin_raiz', 'ceo']
+      );
     }
 
     // Denegar todo lo demás por defecto
