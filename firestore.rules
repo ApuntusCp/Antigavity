@@ -5,61 +5,100 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    function isRootAdmin() {
-      return isSignedIn() && request.auth.token.get('email', '') == 'brayan.aponte1502@gmail.com';
+    function userRole() {
+      return isSignedIn() ? request.auth.token.get('role', '') : '';
+    }
+
+    function isRoot() {
+      return isSignedIn() && userRole() == 'root';
+    }
+
+    function hasRole(rolesList) {
+      return isSignedIn() && userRole() in rolesList;
+    }
+
+    function isAllowlisted() {
+      return isSignedIn() &&
+        request.auth.token.get('email', '') != '' &&
+        exists(/databases/$(database)/documents/access_allowlist/$(request.auth.token.get('email', '').lower())) &&
+        get(/databases/$(database)/documents/access_allowlist/$(request.auth.token.get('email', '').lower())).data.get('status', '') == 'active';
     }
 
     function isAdmin() {
-      return isSignedIn() && (
-        isRootAdmin() ||
-        request.auth.token.get('admin', false) == true ||
-        request.auth.token.get('role', '') in ['admin', 'ceo', 'admin_raiz', 'director'] ||
-        (
-          exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
-          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('active', false) == true &&
-          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', '') in ['admin', 'ceo', 'admin_raiz', 'director']
-        )
-      );
+      return isRoot() || hasRole(['ceo']) || (isSignedIn() && request.auth.token.get('admin', false) == true);
+    }
+
+    function isCmsDraftEditor() {
+      return isRoot() || hasRole(['ceo', 'design_lead', 'creative', 'sales']);
+    }
+
+    // -------------------------------------------------------------------------
+    // SEGURIDAD, ALLOWLIST, ROLES Y AUDITORÍA (Solo Admin SDK escribe roles/allowlist)
+    // -------------------------------------------------------------------------
+
+    match /access_allowlist/{email} {
+      allow read: if isRoot() || (isSignedIn() && request.auth.token.get('email', '').lower() == email);
+      allow write: if false;
+    }
+
+    match /roles/{roleId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    match /audit_logs/{logId} {
+      allow read: if isRoot();
+      allow create: if isSignedIn();
+      allow update, delete: if false;
+    }
+
+    // Perfiles de usuario (M13): dueño lee/actualiza datos de perfil sin tocar role/claims/status/active/isRootAdmin
+    match /users/{userId} {
+      allow read: if isRoot() || (isSignedIn() && request.auth.uid == userId);
+      allow create: if isSignedIn() &&
+        request.auth.uid == userId &&
+        !request.resource.data.keys().hasAny(['role', 'claims', 'status', 'active', 'isRootAdmin']);
+      allow update: if isSignedIn() &&
+        request.auth.uid == userId &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'claims', 'status', 'active', 'isRootAdmin']);
+      allow delete: if false;
     }
 
     // -------------------------------------------------------------------------
     // TIENDA PÚBLICA & CMS (Antigavity / M16)
     // -------------------------------------------------------------------------
 
-    // Catálogo público de productos
     match /products/{sku} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow write: if isRoot();
     }
 
-    // Páginas CMS: lectura pública solo de documentos publicados (*_production); admin lee todo
+    // Páginas CMS: público solo lee *_production publicados; solo root escribe *_production; editores escriben *_draft
     match /cms_pages/{docId} {
-      allow read: if (docId.matches('.*_production$') && resource.data.status != 'draft') || isAdmin();
-      allow write: if isAdmin();
+      allow read: if (docId.matches('.*_production$') && resource.data.status != 'draft') || isCmsDraftEditor();
+      allow write: if isRoot() || (docId.matches('.*_draft$') && isCmsDraftEditor());
 
       match /versions/{versionId} {
-        allow read, write: if isAdmin();
+        allow read: if isCmsDraftEditor();
+        allow write: if isRoot();
       }
     }
 
-    // Respaldos versionados: solo administradores
     match /cms_backups/{backupId} {
-      allow read, write: if isAdmin();
+      allow read, write: if isRoot();
     }
 
-    // Blog público
     match /blog_posts/{postId} {
       allow read: if true;
       allow write: if isAdmin();
     }
 
-    // Configuración pública mínima (mantenimiento y contacto)
     match /settings/{docId} {
       allow read: if docId in ['maintenance_config', 'contact_info'];
-      allow write: if isAdmin();
+      allow write: if isRoot();
     }
 
-    // Órdenes (Checkout Bold / COP): prohibido listar todas; lectura puntual por ID o admin
+    // Órdenes (Checkout Bold / COP)
     match /orders/{orderId} {
       allow get: if true;
       allow list: if isAdmin();
@@ -67,7 +106,6 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
 
-    // Datos personales de clientes, licencias y PQRs: nunca públicos
     match /clients/{uid} {
       allow read, write: if isAdmin() || (isSignedIn() && request.auth.uid == uid);
     }
@@ -81,27 +119,15 @@ service cloud.firestore {
     }
 
     // -------------------------------------------------------------------------
-    // GCA OS & M13 GESTIÓN DE CUENTAS
+    // GCA OS (Requiere sesión en lista blanca activa)
     // -------------------------------------------------------------------------
 
-    // Sincronización maestra de GCA OS (requiere sesión autenticada)
     match /gca_user_sync/{docId} {
-      allow read, write: if isSignedIn();
+      allow read, write: if isRoot() || isAllowlisted();
     }
 
-    // Datos operativos en tiempo real por módulo (ScanGCArq, etc.)
     match /operational_data/{docId} {
-      allow read, write: if isSignedIn();
-    }
-
-    // Perfiles de usuario (M13 Gestión de Cuentas): dueño o administrador autorizado
-    match /users/{userId} {
-      allow read, write: if isSignedIn() && (
-        request.auth.uid == userId ||
-        isRootAdmin() ||
-        request.auth.token.get('admin', false) == true ||
-        request.auth.token.get('role', '') in ['ceo', 'admin_raiz', 'director', 'admin']
-      );
+      allow read, write: if isRoot() || isAllowlisted();
     }
 
     // -------------------------------------------------------------------------
@@ -110,80 +136,80 @@ service cloud.firestore {
     match /restaurantes/{tenantId} {
       allow read: if true;
       allow write: if isSignedIn() && (
-        isRootAdmin() ||
-        request.auth.token.get('role', '') in ['ceo', 'director'] ||
+        isRoot() ||
+        hasRole(['ceo']) ||
         (request.auth.token.get('tenantId', '') == tenantId && request.auth.token.get('role', '') == 'dueno')
       );
 
       match /sedes/{locationId} {
         allow read: if true;
         allow write: if isSignedIn() && (
-          isRootAdmin() ||
+          isRoot() ||
           request.auth.token.get('tenantId', '') == tenantId ||
-          request.auth.token.get('role', '') == 'ceo'
+          hasRole(['ceo'])
         );
       }
 
       match /categorias/{categoryId} {
         allow read: if true;
-        allow write: if isSignedIn() && (isRootAdmin() || request.auth.token.get('tenantId', '') == tenantId);
+        allow write: if isSignedIn() && (isRoot() || request.auth.token.get('tenantId', '') == tenantId);
       }
 
       match /productos/{productId} {
         allow read: if true;
-        allow write: if isSignedIn() && (isRootAdmin() || request.auth.token.get('tenantId', '') == tenantId);
+        allow write: if isSignedIn() && (isRoot() || request.auth.token.get('tenantId', '') == tenantId);
       }
 
       match /mesas/{tableId} {
         allow read: if true;
         allow write: if isSignedIn() && (
-          isRootAdmin() ||
+          isRoot() ||
           request.auth.token.get('tenantId', '') == tenantId ||
-          request.auth.token.get('role', '') == 'ceo'
+          hasRole(['ceo'])
         );
       }
 
       match /zonas/{zoneId} {
         allow read: if true;
-        allow write: if isSignedIn() && (isRootAdmin() || request.auth.token.get('tenantId', '') == tenantId);
+        allow write: if isSignedIn() && (isRoot() || request.auth.token.get('tenantId', '') == tenantId);
       }
 
       match /muros/{wallId} {
         allow read: if true;
-        allow write: if isSignedIn() && (isRootAdmin() || request.auth.token.get('tenantId', '') == tenantId);
+        allow write: if isSignedIn() && (isRoot() || request.auth.token.get('tenantId', '') == tenantId);
       }
 
       match /sesiones/{sessionId} {
         allow read: if true;
         allow create, update: if true;
-        allow delete: if isSignedIn() && (isRootAdmin() || request.auth.token.get('tenantId', '') == tenantId);
+        allow delete: if isSignedIn() && (isRoot() || request.auth.token.get('tenantId', '') == tenantId);
       }
 
       match /pedidos/{orderId} {
         allow read: if true;
         allow create: if request.resource.data.tenantId == tenantId;
         allow update: if true;
-        allow delete: if isSignedIn() && (isRootAdmin() || request.auth.token.get('tenantId', '') == tenantId);
+        allow delete: if isSignedIn() && (isRoot() || request.auth.token.get('tenantId', '') == tenantId);
       }
 
       match /pagos/{paymentId} {
         allow read: if true;
         allow create: if request.resource.data.tenantId == tenantId;
-        allow update: if isSignedIn() && (isRootAdmin() || request.auth.token.get('tenantId', '') == tenantId);
+        allow update: if isSignedIn() && (isRoot() || request.auth.token.get('tenantId', '') == tenantId);
         allow delete: if false;
       }
 
       match /auditoria/{auditId} {
-        allow read: if isSignedIn() && (isRootAdmin() || request.auth.token.get('tenantId', '') == tenantId);
+        allow read: if isSignedIn() && (isRoot() || request.auth.token.get('tenantId', '') == tenantId);
         allow create: if request.resource.data.tenantId == tenantId;
         allow update, delete: if false;
       }
 
       match /staff/{staffUid} {
         allow read, write: if isSignedIn() && (
-          isRootAdmin() ||
+          isRoot() ||
           request.auth.token.get('tenantId', '') == tenantId ||
-          request.auth.token.get('role', '') == 'ceo'
+          hasRole(['ceo'])
         );
       }
     }
@@ -193,10 +219,7 @@ service cloud.firestore {
     // -------------------------------------------------------------------------
     match /system_config/umma_agents/profiles/{agentId} {
       allow read: if true;
-      allow write: if isSignedIn() && (
-        isRootAdmin() ||
-        request.auth.token.get('role', '') in ['admin_raiz', 'ceo']
-      );
+      allow write: if isRoot() || hasRole(['ceo']);
     }
 
     // Denegar todo lo demás por defecto

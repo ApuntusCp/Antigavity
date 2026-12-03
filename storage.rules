@@ -5,12 +5,9 @@ service firebase.storage {
       return request.auth != null;
     }
 
-    function isAdmin() {
-      return isSignedIn() && (
-        request.auth.token.get('email', '') == 'brayan.aponte1502@gmail.com' ||
-        request.auth.token.get('admin', false) == true ||
-        request.auth.token.get('role', '') in ['admin', 'ceo', 'admin_raiz', 'director']
-      );
+    function canUploadCmsMedia() {
+      return isSignedIn() &&
+        request.auth.token.get('role', '') in ['root', 'ceo', 'design_lead', 'creative'];
     }
 
     function isAllowedCmsMedia() {
@@ -28,19 +25,16 @@ service firebase.storage {
       );
     }
 
-    // Media pública publicada desde M16 (/api/admin/media)
     match /cms_media/{allPaths=**} {
       allow read: if true;
-      allow write: if isAdmin() && isAllowedCmsMedia();
+      allow write: if canUploadCmsMedia() && isAllowedCmsMedia();
     }
 
-    // Media subida desde M16 (mediaStorageProvider.ts)
     match /negocios_media/{allPaths=**} {
       allow read: if true;
-      allow write: if isAdmin() && isAllowedCmsMedia();
+      allow write: if canUploadCmsMedia() && isAllowedCmsMedia();
     }
 
-    // Todo lo demás cerrado por defecto
     match /{allPaths=**} {
       allow read, write: if false;
     }
