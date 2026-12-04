@@ -6,23 +6,24 @@ const MAINTENANCE_DOC_URL = FIRESTORE_PROJECT
   ? `https://firestore.googleapis.com/v1/projects/${FIRESTORE_PROJECT}/databases/(default)/documents/settings/maintenance_config`
   : '';
 
-// ── Rutas que protege este proxy ──────────────────────────────────────────────
-// Cualquier ruta del menú de grancolinos.com que el admin puede poner en mantenimiento.
-// /en-construccion está EXCLUIDA del matcher para evitar redirect loop.
-const PROTECTED_ROUTES = new Set([
-  '/',
+// ── Rutas legacy retiradas de grancolinos.com ─────────────────────────────────
+const GONE_LEGACY_PREFIXES = [
+  '/blog',
+  '/libros',
+  '/artistas',
   '/movimiento',
   '/noticias',
   '/periodismo-alternativo',
-  '/libros',
-  '/base-de-datos-global',
-  '/artistas',
   '/servicios',
   '/comunidad',
-  '/informacion',
+];
+
+const REDIRECT_TO_HOME_PATHS = new Set(['/gca', '/informacion']);
+
+// ── Rutas activas que este proxy puede proteger bajo demanda ──────────────────
+const PROTECTED_ROUTES = new Set([
+  '/',
   '/shop',
-  '/gca',
-  '/blog',
   '/contacto',
 ]);
 
@@ -124,6 +125,21 @@ export async function proxy(request) {
   const cleanPath = pathname.length > 1 && pathname.endsWith('/')
     ? pathname.slice(0, -1)
     : pathname;
+
+  // 1.1 Rutas legacy de grancolinos.com -> HTTP 410 Gone o 301 a /
+  if (REDIRECT_TO_HOME_PATHS.has(cleanPath)) {
+    return NextResponse.redirect(new URL('/', request.url), 301);
+  }
+  if (GONE_LEGACY_PREFIXES.some((prefix) => cleanPath === prefix || cleanPath.startsWith(`${prefix}/`))) {
+    return new NextResponse('410 Gone — Recurso retirado', {
+      status: 410,
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'X-Robots-Tag': 'noindex, nofollow',
+        'Cache-Control': 'public, max-age=3600',
+      },
+    });
+  }
 
   // 2. Solo actuar sobre rutas protegidas (excluye assets, API, etc.)
   if (!PROTECTED_ROUTES.has(cleanPath)) {

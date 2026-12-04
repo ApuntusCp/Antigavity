@@ -142,6 +142,16 @@ const nextConfig = {
       },
     ];
   },
+  // ── Redirecciones permanentes ───────────────────────────────────────────────
+  async redirects() {
+    return [
+      {
+        source: '/tienda',
+        destination: '/shop',
+        permanent: true,
+      },
+    ];
+  },
   // ── Enrutamiento GCA OS Admin ───────────────────────────────────────────────
   async rewrites() {
     return [

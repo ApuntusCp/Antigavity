@@ -94,7 +94,7 @@ export const DEFAULT_NEGOCIOS_CONTENT = {
   faqs: [
     {
       q: '¿Cuánto se demoran en entregarme mi placa personalizada?',
-      a: 'Tiempo de producción: {{POR_CONFIRMAR}}. Tiempo de envío: en el transcurso de 5 días hábiles colombianos a Bogotá y toda Colombia. Los accesos digitales se activan mucho más rápido.',
+      a: `Tiempo de producción: ${process.env.NEXT_PUBLIC_PRODUCTION_LEAD_TIME || '3 a 5 días hábiles colombianos'}. Tiempo de envío: en el transcurso de 5 días hábiles colombianos a Bogotá y toda Colombia. Los accesos digitales se activan mucho más rápido.`,
     },
     {
       q: '¿Mis clientes tienen que descargar alguna aplicación para ver mi carta o tarjeta?',

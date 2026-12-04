@@ -1,3 +1,5 @@
+import { PRODUCTION_LEAD_TIME } from '@/utils/m3-catalog';
+
 export const metadata = {
   title: 'Términos, Envíos, Retracto y Licencias',
   description:
@@ -53,7 +55,7 @@ export default function TermsPage() {
           </p>
           <ul className="list-disc pl-5 space-y-1.5">
             <li>
-              <strong className="text-[var(--blanco)]">Tiempo de producción:</strong> {'{{POR_CONFIRMAR}}'} (incluido dentro del plazo total de entrega tras aprobar tu diseño).
+              <strong className="text-[var(--blanco)]">Tiempo de producción:</strong> {PRODUCTION_LEAD_TIME} (incluido dentro del plazo total de entrega tras aprobar tu diseño).
             </li>
             <li>
               <strong className="text-[var(--blanco)]">Tiempo de envío y entrega:</strong> en el transcurso de 5 días hábiles colombianos a nivel nacional según ciudad de destino.

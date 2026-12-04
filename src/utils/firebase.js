@@ -1,4 +1,5 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
+import { fetchM3Catalog, PRODUCTION_LEAD_TIME } from './m3-catalog';
 import { getFirestore, collection, getDocs, getDoc, doc, query, orderBy, addDoc, serverTimestamp, where } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 import { getStorage } from 'firebase/storage';
@@ -45,7 +46,7 @@ export const FALLBACK_PRODUCTS = [
     ],
     delivery: {
       mode: 'shipping',
-      productionTime: '{{POR_CONFIRMAR}}',
+      productionTime: PRODUCTION_LEAD_TIME,
       eta: 'En el transcurso de 5 días hábiles colombianos',
       cities: 'Bogotá, Medellín, Cali, Barranquilla y envíos nacionales',
     },
@@ -106,7 +107,7 @@ export const FALLBACK_PRODUCTS = [
     ],
     delivery: {
       mode: 'hybrid',
-      productionTime: '{{POR_CONFIRMAR}}',
+      productionTime: PRODUCTION_LEAD_TIME,
       eta: 'Acceso digital inmediato + envío placas en el transcurso de 5 días hábiles colombianos',
       format: 'Hardware NFC/QR + Licencia Web',
     },
@@ -166,7 +167,7 @@ export const FALLBACK_PRODUCTS = [
     ],
     delivery: {
       mode: 'shipping',
-      productionTime: '{{POR_CONFIRMAR}}',
+      productionTime: PRODUCTION_LEAD_TIME,
       eta: 'En el transcurso de 5 días hábiles colombianos',
       cities: 'Cobertura nacional asegurada',
     },
@@ -227,125 +228,21 @@ const memoryCache = {
   cmsPagesExpiry: {}
 };
 
-// Fetch products from Firebase Firestore con PROYECCIÓN ESTRICTA, Timeout y Fallback Instantáneo
+// Fetch products desde M3 (operational_data/gca_inventory_global_v2) como fuente única de verdad
 export const fetchProducts = cache(async () => {
   const now = Date.now();
   if (memoryCache.products && memoryCache.productsExpiry > now) {
     return memoryCache.products;
   }
 
-  if (!db) {
-    memoryCache.products = FALLBACK_PRODUCTS;
-    memoryCache.productsExpiry = now + 300000;
-    return FALLBACK_PRODUCTS;
-  }
-
   try {
-    const snapshot = await withTimeout(getDocs(collection(db, 'products')), 3000);
-
-    if (!snapshot || snapshot.empty) {
-      try {
-        const m3Snap = await withTimeout(getDoc(doc(db, 'operational_data', 'gca_inventory_global_v2')), 3000);
-        const raw = m3Snap?.exists?.() ? m3Snap.data()?.data : null;
-        const m3Items = typeof raw === 'string' ? JSON.parse(raw) : (Array.isArray(raw) ? raw : []);
-        const mappedM3 = m3Items
-          .filter((item) => item && item.sku && item.status !== 'descontinuado' && item.status !== 'inactivo')
-          .map((item) => {
-            const isDigital =
-              item.productType === 'suscripcion' ||
-              item.groupId === 'grp-suscripciones-digitales' ||
-              String(item.sku || '').toUpperCase().includes('UMMA') ||
-              String(item.sku || '').toUpperCase().includes('SUB');
-            const basePrice = Number(item.salePriceCOP) || 0;
-            const discPrice =
-              Number(item.discountedPriceCOP) > 0 && Number(item.discountedPriceCOP) < basePrice
-                ? Number(item.discountedPriceCOP)
-                : null;
-            return {
-              id: item.sku,
-              sku: item.sku,
-              name: item.name || item.sku,
-              title: item.name || item.sku,
-              price: basePrice,
-              discountPrice: discPrice,
-              productType: isDigital ? 'digital' : 'physical',
-              universe: isDigital ? 'Digital' : 'Físico',
-              category: item.groupName || (isDigital ? 'SOFTWARE & LICENCIAS' : 'HARDWARE PHYGITAL'),
-              categoryGroup: item.groupName || 'COLECCIÓN GCA',
-              stock: Number(item.currentStock) ?? 0,
-              images: [],
-              imageUrl: '',
-              variants: [],
-              delivery: isDigital
-                ? { mode: 'instant_download', format: 'Licencia digital GCA', license: 'Uso comercial' }
-                : { mode: 'shipping', productionTime: '3 a 5 días hábiles', eta: 'Envío nacional Colombia' },
-              nfcDemo: Boolean((item.name || '').toLowerCase().includes('nfc') || (item.name || '').toLowerCase().includes('qr')),
-              catalogRef: null,
-              description: item.notes || `${item.name || item.sku} — ${item.groupName || 'Catálogo oficial GCA'}.`,
-              benefits: null,
-              isAvailable: (Number(item.currentStock) ?? 0) > 0,
-              createdAt: 0,
-            };
-          });
-        if (mappedM3.length > 0) {
-          memoryCache.products = mappedM3;
-          memoryCache.productsExpiry = now + 60000;
-          return mappedM3;
-        }
-      } catch {}
-
-      memoryCache.products = FALLBACK_PRODUCTS;
-      memoryCache.productsExpiry = now + 300000;
-      return FALLBACK_PRODUCTS;
+    const mappedM3 = await withTimeout(fetchM3Catalog(db), 3500);
+    if (Array.isArray(mappedM3) && mappedM3.length > 0) {
+      memoryCache.products = mappedM3;
+      memoryCache.productsExpiry = now + 60000;
+      return mappedM3;
     }
-
-    const products = snapshot.docs.map(doc => {
-      const data = doc.data();
-      const rawType = (data.productType || data.type || '').toLowerCase();
-      const categoryUpper = (data.category || '').toUpperCase();
-      const inferredType =
-        rawType === 'digital' || rawType === 'physical' || rawType === 'pack'
-          ? rawType
-          : categoryUpper.includes('DIGITAL') || categoryUpper.includes('SOFTWARE') || categoryUpper.includes('PLANOS')
-          ? 'digital'
-          : categoryUpper.includes('PACK') || categoryUpper.includes('KIT')
-          ? 'pack'
-          : 'physical';
-      const universe =
-        inferredType === 'digital' ? 'Digital' : inferredType === 'pack' ? 'Pack' : 'Físico';
-
-      return {
-        id: doc.id,
-        sku: data.sku || doc.id,
-        name: data.name || data.title || 'Pieza GCA Phygital',
-        title: data.name || data.title || 'Pieza GCA Phygital',
-        price: typeof data.price === 'number' ? data.price : 0,
-        discountPrice: typeof data.discountPrice === 'number' ? data.discountPrice : null,
-        productType: inferredType,
-        universe,
-        category: data.category || 'PHYGITAL',
-        categoryGroup: data.categoryGroup || 'COLECCIÓN GCA',
-        stock: typeof data.stock === 'number' ? data.stock : 100,
-        images: Array.isArray(data.images) && data.images.length > 0 ? data.images : (data.imageUrl ? [data.imageUrl] : []),
-        imageUrl: Array.isArray(data.images) && data.images.length > 0 ? data.images[0] : (data.imageUrl || ''),
-        variants: Array.isArray(data.variants) ? data.variants : [],
-        delivery: data.delivery || (inferredType === 'digital'
-          ? { mode: 'instant_download', format: 'Descarga digital protegida', license: 'Uso comercial 1 proyecto' }
-          : { mode: 'shipping', productionTime: '{{POR_CONFIRMAR}}', eta: 'En el transcurso de 5 días hábiles colombianos' }),
-        nfcDemo: Boolean(data.nfcDemo || (data.name || '').toLowerCase().includes('nfc') || (data.name || '').toLowerCase().includes('placa')),
-        catalogRef: data.catalogRef || null,
-        description: data.description || 'Pieza diseñada por La Gran Colina Arquitectos — GCA Phygital.',
-        benefits: data.benefits || null,
-        isAvailable: (data.stock ?? 1) > 0,
-        createdAt: data.createdAt?.seconds ? data.createdAt.seconds : 0
-      };
-    });
-
-    products.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-    const result = products.length > 0 ? products : FALLBACK_PRODUCTS;
-    memoryCache.products = result;
-    memoryCache.productsExpiry = now + 60000;
-    return result;
+    return FALLBACK_PRODUCTS;
   } catch (error) {
     // Sin cachear fallbacks en memoria para no bloquear publicaciones reales
     return FALLBACK_PRODUCTS;

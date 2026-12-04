@@ -5,11 +5,10 @@ import { ArchNorthIcon, ArchCompassIcon, ArchScaleBar } from './gca/ArchSymbols'
 
 const DEFAULT_EXPLORE_LINKS = [
   { href: '/negocios', label: 'Para Negocios' },
-  { href: '/umma-studio/', label: 'UMMA STUDIO' },
+  { href: '/umma-studio', label: 'UMMA STUDIO' },
   { href: '/proyectos', label: 'Proyectos' },
   { href: '/shop', label: 'Tienda Phygital' },
   { href: '/catalogos', label: 'Catálogos' },
-  { href: '/blog', label: 'Artículos' },
 ];
 
 const DEFAULT_LEGAL_LINKS = [

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { PRODUCTION_LEAD_TIME } from '@/utils/m3-catalog';
 import Image from 'next/image';
 import Link from 'next/link';
 import { trackViewItem, trackAddToCart } from '@/utils/analytics-events';
@@ -412,7 +413,7 @@ export default function PosterProductClient({ product }) {
                   <Clock className="h-4 w-4 shrink-0 text-[var(--oro)]" />
                   <span>
                     <strong className="text-[var(--blanco)]">Tiempo de producción:</strong>{' '}
-                    {product.delivery?.productionTime || '{{POR_CONFIRMAR}}'}
+                    {product.delivery?.productionTime || PRODUCTION_LEAD_TIME}
                   </span>
                 </p>
               )}
