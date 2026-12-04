@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowLeft, Lock } from 'lucide-react';
 
 export const metadata = {
-  title: 'Descargas para Licenciados — Umma Arquitecta',
+  title: 'Descargas para Licenciados — UMMA STUDIO',
   robots: { index: false, follow: false },
 };
 
@@ -10,8 +10,8 @@ export default function UmmaDescargasPage() {
   return (
     <section className="mx-auto max-w-4xl px-5 py-28 sm:px-10">
       <nav aria-label="Migas de pan" className="mb-6 flex items-center gap-2 text-xs text-[var(--text-muted)]">
-        <Link href="/Umma_Arquitecta/" className="inline-flex items-center gap-1 text-[var(--accent-gold)] hover:underline">
-          <ArrowLeft className="h-3.5 w-3.5" /> Umma Arquitecta
+        <Link href="/umma-studio/" className="inline-flex items-center gap-1 text-[var(--accent-gold)] hover:underline">
+          <ArrowLeft className="h-3.5 w-3.5" /> UMMA STUDIO
         </Link>
         <span>/</span>
         <span>Descargas</span>
@@ -20,7 +20,7 @@ export default function UmmaDescargasPage() {
         <Lock className="mx-auto h-8 w-8 text-[var(--accent-gold)]" />
         <h1 className="gca-font-display mt-3 text-3xl sm:text-4xl">ÁREA PRIVADA DE LICENCIADOS</h1>
         <p className="mt-3 text-sm text-[var(--text-secondary)]">
-          Por seguridad, los instaladores de Umma Arquitecta se entregan mediante enlaces firmados temporales
+          Por seguridad, los instaladores de UMMA STUDIO se entregan mediante enlaces firmados temporales
           únicamente tras iniciar sesión con una licencia activa.
         </p>
         <p className="mt-3 break-all font-mono text-xs text-[var(--accent-gold)]">

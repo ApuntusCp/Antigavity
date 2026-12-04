@@ -54,7 +54,7 @@ function revalidateStorePaths(pageIds = ['home', 'global', 'umma_arquitecta', 'n
     revalidatePath('/', 'layout');
     revalidatePath('/');
     revalidatePath('/negocios');
-    revalidatePath('/Umma_Arquitecta');
+    revalidatePath('/umma-studio');
     revalidatePath('/shop');
     revalidatePath('/proyectos');
     revalidatePath('/catalogos');
@@ -225,6 +225,15 @@ async function applyPublishPayload({
     }
 
     if (Array.isArray(products)) {
+      const nextSkus = new Set(
+        products.slice(0, 50).map((p) => String(p?.sku || '').trim()).filter(Boolean)
+      );
+      const existingSnap = await adminDb.collection('products').get();
+      for (const docSnap of existingSnap.docs) {
+        if (!nextSkus.has(docSnap.id)) {
+          await docSnap.ref.delete();
+        }
+      }
       for (const prod of products.slice(0, 50)) {
         if (!prod?.sku) continue;
         await adminDb.collection('products').doc(String(prod.sku)).set(

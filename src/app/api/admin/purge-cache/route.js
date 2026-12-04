@@ -15,7 +15,7 @@ export async function POST(request) {
     }
     revalidatePath('/', 'layout');
     revalidatePath('/');
-    revalidatePath('/Umma_Arquitecta');
+    revalidatePath('/umma-studio');
     revalidatePath('/negocios');
     revalidatePath('/shop');
 

@@ -84,7 +84,7 @@ export async function POST(request) {
       revalidateTag(`cms-${pageId}`);
       revalidatePath('/', 'layout');
       revalidatePath('/');
-      revalidatePath('/Umma_Arquitecta');
+      revalidatePath('/umma-studio');
       revalidatePath('/negocios');
       revalidatePath('/shop');
     } catch {

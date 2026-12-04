@@ -132,7 +132,6 @@ export default async function HomePage({ searchParams }) {
         >
           <polygon points="0,700 320,340 620,700" fill="#0E140B" stroke="#C8FF2E" strokeOpacity="0.25" strokeWidth="2" />
           <polygon points="480,700 920,210 1440,700" fill="#0A0F06" stroke="#E8B931" strokeOpacity="0.35" strokeWidth="2" />
-          <rect x="780" y="370" width="340" height="220" fill="none" stroke="#C8FF2E" strokeOpacity="0.35" strokeWidth="2" />
         </svg>
 
         <div
@@ -188,7 +187,22 @@ export default async function HomePage({ searchParams }) {
             </div>
 
             <div className="lg:col-span-5">
-              <HeroProduct3DLoader products={products} initialHeroSku={heroSku} />
+              <HeroProduct3DLoader
+                products={products}
+                initialHeroSku={heroSku}
+                plateCaption={hero.plateCaption}
+                heroModelConfig={{
+                  modelUrl: hero.heroModelUrl || '',
+                  fileName: hero.heroModelFileName || '',
+                  chassisColor: hero.heroCmfBaseColor || '#131714',
+                  accentColor: hero.heroCmfLogoColor || '#dfbe7d',
+                  rotationX: Number(hero.heroRotationX ?? 0),
+                  rotationY: Number(hero.heroRotationY ?? 0),
+                  rotationZ: Number(hero.heroRotationZ ?? 0),
+                  scale: Number(hero.heroScale ?? 1),
+                  offsetY: Number(hero.heroOffsetY ?? 0),
+                }}
+              />
             </div>
           </div>
         </div>

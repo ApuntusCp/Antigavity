@@ -180,7 +180,7 @@ export default function DemoSistemaPage() {
             </div>
           </section>
 
-          {/* 2. MUESTRA EXTENSIÓN UMMA ARQUITECTA (PANEL FUSION) */}
+          {/* 2. MUESTRA EXTENSIÓN UMMA STUDIO (PANEL FUSION) */}
           <aside
             style={{
               backgroundColor: 'var(--glass-elevated)',
@@ -194,13 +194,13 @@ export default function DemoSistemaPage() {
               <div className="flex items-center gap-2.5">
                 <Image
                   src="/brand/umma-logo-transparent.png"
-                  alt="Logo Umma Arquitecta"
+                  alt="Logo UMMA STUDIO"
                   width={42}
                   height={42}
                   className="h-10 w-10 object-contain"
                 />
                 <div>
-                  <span className="block text-sm font-bold uppercase tracking-wider">UMMA ARQUITECTA</span>
+                  <span className="block text-sm font-bold uppercase tracking-wider">UMMA STUDIO</span>
                   <span style={{ color: 'var(--text-muted)' }} className="block text-xs">
                     Autodesk Fusion · Panel Local
                   </span>

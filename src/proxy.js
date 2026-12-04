@@ -105,16 +105,19 @@ const INDEFINITE_MAINTENANCE_ROUTES = {
 export async function proxy(request) {
   const { pathname } = request.nextUrl;
 
-  // 0. Redirecciones 301 case-sensitive hacia /Umma_Arquitecta (sin bucle con trailingSlash: false)
-  if (
-    pathname === '/umma' ||
-    pathname === '/umma/' ||
-    pathname === '/umma-arquitecta' ||
-    pathname === '/umma-arquitecta/' ||
-    pathname === '/umma_arquitecta' ||
-    pathname === '/umma_arquitecta/'
-  ) {
-    return NextResponse.redirect(new URL('/Umma_Arquitecta', request.url), 301);
+  // 0. Redirecciones 301 (case-sensitive) del nombre antiguo hacia /umma-studio
+  //    - /Umma_Arquitecta y variantes (y subrutas) -> /umma-studio[/subruta]
+  //    - /UMMA-STUDIO (app web antigua) -> /umma-studio/app
+  const lower = pathname.toLowerCase();
+  if (pathname === '/UMMA-STUDIO' || pathname === '/UMMA-STUDIO/') {
+    return NextResponse.redirect(new URL('/umma-studio/app', request.url), 301);
+  }
+  const legacy = /^\/(umma_arquitecta|umma-arquitecta|umma)(\/.*)?$/.exec(lower);
+  if (legacy) {
+    const rest = (legacy[2] || '').replace(/\/+$/, '');
+    const target = new URL('/umma-studio' + rest, request.url);
+    target.search = request.nextUrl.search;
+    return NextResponse.redirect(target, 301);
   }
 
   // 1. Normalizar pathname (remover trailing slash si no es raíz)

@@ -4,6 +4,10 @@ import { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { BlueprintLineDraw, RevealOnScroll } from '../gca/MotionPrimitives';
+import UmmaPlansSection from './UmmaPlansSection';
+import dynamic from 'next/dynamic';
+
+const ColinaGTShowcase = dynamic(() => import('./ColinaGTShowcase'), { ssr: false });
 import {
   Sparkles,
   Play,
@@ -141,8 +145,8 @@ const REAL_MODELS = [
 
 const FAQS = [
   {
-    q: '¿Qué necesito para usar Umma Arquitecta?',
-    a: 'Windows 10 u 11 (x64) con Blender 4.2 LTS (mínimo 4.2.0) o Autodesk Fusion vigente. Para modo Remoto necesitas una clave API propia (BYOK) o créditos activos según tu plan.',
+    q: '¿Qué necesito para usar UMMA STUDIO?',
+    a: 'Windows 10 u 11 (x64). Para conectarlo a tus herramientas: Autodesk Fusion con el complemento GCAUmmaFusion o Blender 4.2 LTS con la extensión de UMMA. Para IA remota necesitas tu propia clave API (BYOK); el modo local no consume tokens. Los créditos GCA están en desarrollo (próximamente).',
   },
   {
     q: '¿Qué tan precisos son los modelos generados?',
@@ -190,7 +194,7 @@ const FAQS = [
   },
 ];
 
-export default function UmmaHubClient({ cmsData }) {
+export default function UmmaHubClient({ cmsData, licensePlans }) {
   const [activeNav, setActiveNav] = useState('hero');
   const [scrollPct, setScrollPct] = useState(0);
   const [subNavHidden, setSubNavHidden] = useState(false);
@@ -200,12 +204,6 @@ export default function UmmaHubClient({ cmsData }) {
   const [videoLoaded, setVideoLoaded] = useState(false);
   const [lightboxItem, setLightboxItem] = useState(null);
   const [openFaq, setOpenFaq] = useState(0);
-
-  // Widget "Elige tu plan" (3 preguntas) + comparador mensual/anual
-  const [quizFreq, setQuizFreq] = useState('diario');
-  const [quizTeam, setQuizTeam] = useState('individual');
-  const [quizAi, setQuizAi] = useState('creditos');
-  const [billingCycle, setBillingCycle] = useState('annual');
 
   // Demo ilustrativa interactiva
   const [demoPrompt, setDemoPrompt] = useState('Caja con pared de 80 x 60 x 40 mm y espesor 5 mm');
@@ -218,12 +216,6 @@ export default function UmmaHubClient({ cmsData }) {
   const [supportForm, setSupportForm] = useState({ name: '', email: '', program: 'Blender 4.2 LTS', message: '', website: '' });
   const [supportStatus, setSupportStatus] = useState('');
   const [supportLoading, setSupportLoading] = useState(false);
-
-  const recommendedPlan = useMemo(() => {
-    if (quizFreq === 'ocasional' && quizAi === 'byok') return 'Por consumo (Créditos)';
-    if (quizTeam === 'estudio' || quizFreq === 'diario') return 'Anual (Mayor ahorro)';
-    return 'Mensual';
-  }, [quizFreq, quizTeam, quizAi]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -299,11 +291,11 @@ export default function UmmaHubClient({ cmsData }) {
     cmsData?.downloads?.sha256Blender ||
     cmsData?.sha256Blender ||
     'EC85B4F56D2E24B71F993FEC9F05C155DF9A858D4C3265D8B4AD01BF00FC2C43';
-  const heroTitle = cmsData?.hero?.title || cmsData?.heroTitle || 'HABLA. UMMA MODELA.';
+  const heroTitle = cmsData?.hero?.title || cmsData?.heroTitle || 'DISEÑA CON UMMA STUDIO.';
   const heroSubtitle =
     cmsData?.hero?.subtitle ||
     cmsData?.heroSubtitle ||
-    'La extensión con inteligencia artificial para Autodesk Fusion y Blender 4.2 LTS que transforma lenguaje natural en modelos paramétricos precisos y editables en milímetros mediante scripts Python validados por AST.';
+    'UMMA STUDIO es el software de diseño generativo con asistencia de IA de Gran Colina Arquitectos. Se conecta a tus herramientas de diseño (hoy Autodesk Fusion y Blender 4.2 LTS) para transformar lenguaje natural en modelos paramétricos editables en milímetros, validados antes de ejecutarse.';
   const dynamicMedia = Array.isArray(cmsData?.mediaItems) && cmsData.mediaItems.length > 0 ? cmsData.mediaItems : null;
   const demoVideoUrl = cmsData?.demo?.videoUrl || cmsData?.demoVideoUrl || '';
   const demoPosterUrl = cmsData?.demo?.posterUrl || '';
@@ -328,7 +320,7 @@ export default function UmmaHubClient({ cmsData }) {
 
       {/* Sub-navegación en UNA sola fila con scroll horizontal, scroll-spy y auto-hide */}
       <nav
-        aria-label="Navegación interna de Umma Arquitecta"
+        aria-label="Navegación interna de UMMA STUDIO"
         data-testid="umma-subnav"
         data-hidden={subNavHidden ? 'true' : 'false'}
         className={`sticky top-[54px] z-30 border-b border-[var(--glass-border)] bg-[var(--bg-base)]/95 backdrop-blur-md transition-all duration-200 ${
@@ -406,9 +398,9 @@ export default function UmmaHubClient({ cmsData }) {
               {(Array.isArray(cmsData?.metrics) && cmsData.metrics.length > 0
                 ? cmsData.metrics
                 : [
-                    { id: 'tests', value: 57, suffix: '/57', label: 'Pruebas verificadas en Blender 4.2.16 LTS', verifiedAt: 'Verificado 2026-11' },
+                    { id: 'conectores', value: 3, suffix: ' conectores', label: 'Fusion, Blender 4.2 LTS y VectorCraft disponibles', verifiedAt: 'Verificado en código 2026-12' },
                     { id: 'tokens', value: 0, suffix: ' tokens', label: 'Al editar PARAMS en Editor 3D', verifiedAt: 'Verificado 2026-11' },
-                    { id: 'grace', value: 7, suffix: ' días', label: 'Gracia offline en licencia comercial', verifiedAt: 'Verificado 2026-11' },
+                    { id: 'equipos', value: 2, suffix: ' equipos', label: 'Activaciones por licencia (valor por defecto)', verifiedAt: 'Verificado en código 2026-12' },
                   ]
               ).map((m) => (
                 <div key={m.id} className="rounded-none border border-[var(--glass-border)] bg-[var(--glass-surface)] p-4">
@@ -427,14 +419,15 @@ export default function UmmaHubClient({ cmsData }) {
 
           {/* Maqueta interactiva (Demostración ilustrativa) */}
           <div className="lg:col-span-5">
+            <ColinaGTShowcase />
             <div
               style={{ backgroundColor: 'var(--moss)', borderColor: 'var(--glass-border)' }}
               className="rounded-none border p-5 shadow-2xl"
             >
               <div className="flex items-center justify-between border-b border-[var(--glass-border)] pb-3">
                 <div className="flex items-center gap-2">
-                  <Image src="/brand/umma-logo-gradient.jpg" alt="Umma Arquitecta" width={28} height={28} className="rounded-none" />
-                  <span className="text-xs font-bold uppercase tracking-wider">Umma Arquitecta · Panel</span>
+                  <Image src="/brand/umma-logo-gradient.jpg" alt="UMMA STUDIO" width={28} height={28} className="rounded-none" />
+                  <span className="text-xs font-bold uppercase tracking-wider">UMMA STUDIO · Panel</span>
                 </div>
                 <span className="rounded-none bg-[var(--canopy)] px-2.5 py-0.5 text-xs font-bold uppercase text-[var(--accent-gold)]">
                   {cmsData?.hero?.demoBadge || 'Demostración ilustrativa'}
@@ -786,76 +779,9 @@ export default function UmmaHubClient({ cmsData }) {
           <span className="gca-font-accent text-lg text-[var(--accent-gold)]">Licenciamiento (COP)</span>
           <h2 className="gca-font-display mt-2 text-3xl sm:text-4xl">PLANES Y PRECIOS</h2>
 
-          {/* Mini-selector Elige tu plan */}
-          <div className="mt-6 rounded-none border border-[var(--glass-border)] bg-[var(--moss)] p-6">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[var(--accent-gold)]">
-              Elige tu plan en 3 pasos
-            </h3>
-            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <select value={quizFreq} onChange={(e) => setQuizFreq(e.target.value)} aria-label="Frecuencia de uso" className="rounded-none border border-[var(--glass-border)] bg-[var(--bg-base)] p-2.5 text-sm">
-                <option value="diario">Uso diario / profesional</option>
-                <option value="semanal">Uso semanal</option>
-                <option value="ocasional">Uso ocasional</option>
-              </select>
-              <select value={quizTeam} onChange={(e) => setQuizTeam(e.target.value)} aria-label="Tipo de equipo" className="rounded-none border border-[var(--glass-border)] bg-[var(--bg-base)] p-2.5 text-sm">
-                <option value="individual">1 diseñador / arquitecto</option>
-                <option value="estudio">Estudio / varios equipos</option>
-              </select>
-              <select value={quizAi} onChange={(e) => setQuizAi(e.target.value)} aria-label="Preferencia de IA" className="rounded-none border border-[var(--glass-border)] bg-[var(--bg-base)] p-2.5 text-sm">
-                <option value="creditos">Prefiero créditos incluidos</option>
-                <option value="byok">Tengo mi propia clave API (BYOK)</option>
-              </select>
-            </div>
-            <p className="mt-3 text-sm">
-              Recomendación según tu perfil: <strong className="text-[var(--lima)]">{recommendedPlan}</strong>
-            </p>
-          </div>
-
-          <div className="mt-4 flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setBillingCycle('monthly')}
-              className={`rounded-none px-4 py-1.5 text-xs font-bold uppercase ${billingCycle === 'monthly' ? 'bg-[var(--accent-gold)] text-[var(--text-on-accent)]' : 'border border-[var(--glass-border)]'}`}
-            >
-              Mensual
-            </button>
-            <button
-              type="button"
-              onClick={() => setBillingCycle('annual')}
-              className={`rounded-none px-4 py-1.5 text-xs font-bold uppercase ${billingCycle === 'annual' ? 'bg-[var(--lima)] text-[var(--text-on-accent)]' : 'border border-[var(--glass-border)]'}`}
-            >
-              Anual (Comparador)
-            </button>
-          </div>
-
-          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {[
-              { name: 'Mensual', price: cmsData?.priceMonthly || 'Precio COP por confirmar', desc: 'Licencia mensual Blender + Fusion, actualizaciones y soporte.' },
-              { name: 'Anual (Recomendado)', price: cmsData?.priceAnnual || 'Precio COP por confirmar', desc: 'Facturación anual con descuento frente a 12 meses continuos.', highlight: true },
-              { name: 'Por Consumo (Créditos)', price: cmsData?.priceCredits || 'Precio COP por confirmar', desc: 'Paquetes de créditos sin mensualidad fija.' },
-            ].map((plan) => (
-              <div
-                key={plan.name}
-                style={plan.highlight ? { borderColor: 'var(--lima)' } : { borderColor: 'var(--glass-border)' }}
-                className="flex flex-col justify-between rounded-none border bg-[var(--glass-surface)] p-6"
-              >
-                <div>
-                  <h3 className="text-xl font-bold">{plan.name}</h3>
-                  <p className="gca-tabular-nums mt-3 text-2xl font-bold text-[var(--accent-gold)]">{plan.price}</p>
-                  <p className="mt-2 text-sm text-[var(--text-secondary)]">{plan.desc}</p>
-                </div>
-                <Link
-                  href="/shop"
-                  style={{ backgroundColor: 'var(--web-cta-bg)', color: 'var(--web-cta-text)' }}
-                  className="mt-6 inline-flex items-center justify-center rounded-none px-5 py-3 text-xs font-bold uppercase tracking-wider"
-                >
-                  Consultar / Adquirir
-                </Link>
-              </div>
-            ))}
-          </div>
+          <UmmaPlansSection plans={licensePlans?.plans || []} error={licensePlans?.error || null} />
           <p className="mt-4 text-xs text-[var(--text-muted)]">
-            Aplica derecho de retracto de 5 días hábiles conforme a la Ley 1480 de 2011 (Colombia). Los precios definitivos en COP se publican desde el Módulo 16 tras aprobación comercial.
+            Los precios se leen en vivo del catálogo oficial de GCA. Aplica derecho de retracto de 5 días hábiles conforme a la Ley 1480 de 2011 (Colombia), sujeto a las condiciones de productos digitales. [Texto sujeto a revisión legal]
           </p>
         </div>
       </section>
@@ -875,7 +801,7 @@ export default function UmmaHubClient({ cmsData }) {
             </div>
             {installTab === 'blender' ? (
               <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-[var(--text-secondary)]">
-                <li>Descarga <code className="font-mono">umma_arquitecta-{versionBlender}.zip</code> desde tu panel de licenciado.</li>
+                <li>Descarga <code className="font-mono">umma_arquitecta-{versionBlender}.zip</code> (extensión de Blender de UMMA STUDIO) desde tu panel de licenciado.</li>
                 <li>En Blender 4.2 LTS abre <em>Editar &gt; Preferencias &gt; Extensiones &gt; Install from Disk</em>.</li>
                 <li>Activa la extensión, acepta los términos en el primer uso y configura tu licencia o clave API.</li>
               </ol>
@@ -964,7 +890,7 @@ export default function UmmaHubClient({ cmsData }) {
           <div className="rounded-none border border-[var(--glass-border)] bg-[var(--glass-surface)] p-6 text-xs text-[var(--text-secondary)]">
             <p className="font-bold text-[var(--text-primary)]">Descargos Legales y de No Afiliación</p>
             <p className="mt-2">
-              Umma Arquitecta es un producto independiente de <strong>APONTE S.A.S.</strong> No está afiliado ni respaldado por Autodesk ni por la Blender Foundation. Los modelos y scripts generados por IA pueden contener errores y no sustituyen el criterio profesional ni son aptos para construcción o fabricación sin verificación por un profesional competente.
+              UMMA STUDIO es un producto independiente de <strong>APONTE S.A.S.</strong> No está afiliado ni respaldado por Autodesk ni por la Blender Foundation. Fusion, AutoCAD y Revit son marcas de Autodesk; Blender es marca de la Blender Foundation. [Texto propuesto, sujeto a revisión legal] Los modelos y scripts generados por IA pueden contener errores y no sustituyen el criterio profesional ni son aptos para construcción o fabricación sin verificación por un profesional competente.
             </p>
             <div className="mt-3 flex flex-wrap gap-4 text-[var(--accent-gold)]">
               <Link href="/terminos-de-servicio" className="underline">Términos y EULA</Link>

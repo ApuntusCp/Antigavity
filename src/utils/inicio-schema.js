@@ -76,6 +76,15 @@ export const InicioHeroBlockSchema = z.object({
   heroSku: z.string().default('placa-nfc-teca'),
   plateCaption: z.string().default('Placa Inteligente NFC + QR Madera Teca'),
   accentColor: ColorHexSchema.default('#E8B931'),
+  heroModelUrl: z.string().optional().default(''),
+  heroModelFileName: z.string().optional().default(''),
+  heroCmfBaseColor: z.string().optional().default('#131714'),
+  heroCmfLogoColor: z.string().optional().default('#dfbe7d'),
+  heroRotationX: z.number().optional().default(0),
+  heroRotationY: z.number().optional().default(0),
+  heroRotationZ: z.number().optional().default(0),
+  heroScale: z.number().optional().default(1),
+  heroOffsetY: z.number().optional().default(0),
   chapters: z.array(InicioHeroChapterSchema).default([]),
 });
 

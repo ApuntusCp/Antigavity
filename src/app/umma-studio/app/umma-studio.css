@@ -1,0 +1,128 @@
+.umma-web-root {
+  --bg: #070907;
+  --panel: #0c110c;
+  --card: #121912;
+  --border: #233223;
+  --gold-hi: #e8b931;
+  --lime: #c8ff2e;
+  --text: #eef2ee;
+  --muted: #8fa18f;
+  --danger: #e05a5a;
+  min-height: 100vh;
+  background-color: #060a07;
+  background-image:
+    linear-gradient(180deg, rgba(5, 10, 6, 0.72), rgba(5, 9, 6, 0.84)),
+    url('/images/umma_leather_green.jpg');
+  background-size: auto, 340px auto;
+  background-repeat: no-repeat, repeat;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+}
+
+.umma-web-root[data-theme='marfil'] {
+  --bg: #f6f1e7;
+  --panel: #efe8d8;
+  --card: #f8f4eb;
+  --border: #cfc5b0;
+  --gold-hi: #968229;
+  --lime: #3b4d14;
+  --text: #182018;
+  --muted: #5a6658;
+  background-color: #ebe4d5;
+  background-image:
+    linear-gradient(180deg, rgba(246, 241, 231, 0.9), rgba(235, 228, 213, 0.93)),
+    url('/images/umma_leather_green.jpg');
+  background-blend-mode: normal, luminosity;
+}
+
+.umma-web-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.umma-web-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 280px 1fr 420px;
+  min-height: 0;
+}
+
+@media (max-width: 1080px) {
+  .umma-web-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.umma-web-pane {
+  padding: 12px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.umma-web-chat {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  gap: 10px;
+  background: var(--bg);
+  min-height: 520px;
+}
+
+.umma-web-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px;
+  transition: transform 0.16s ease, border-color 0.18s ease;
+}
+
+.umma-web-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold-hi);
+}
+
+.umma-web-btn {
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.umma-web-btn.primary {
+  background: var(--lime);
+  color: #0b1109;
+  font-weight: 700;
+  border-color: transparent;
+}
+
+.umma-web-btn.danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.umma-bar-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.2);
+  overflow: hidden;
+}
+
+.umma-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #98d831, #d8f56a);
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}

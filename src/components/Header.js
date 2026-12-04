@@ -13,7 +13,7 @@ import { ArchNorthIcon } from './gca/ArchSymbols';
 const NAV_LINKS = [
   { href: '/', label: 'Inicio' },
   { href: '/negocios', label: 'Negocios' },
-  { href: '/Umma_Arquitecta/', label: 'Umma' },
+  { href: '/umma-studio/', label: 'Umma' },
   { href: '/proyectos', label: 'Proyectos' },
   { href: '/shop', label: 'Tienda' },
   { href: '/catalogos', label: 'Catálogos' },

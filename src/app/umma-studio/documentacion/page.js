@@ -2,8 +2,8 @@ import Link from 'next/link';
 import { ArrowLeft, Terminal, MessageSquare, FolderKanban, Sliders, Download } from 'lucide-react';
 
 export const metadata = {
-  title: 'Documentación — Umma Arquitecta',
-  alternates: { canonical: 'https://lagrancolinaarquitectos.com/Umma_Arquitecta/documentacion/' },
+  title: 'Documentación — UMMA STUDIO',
+  alternates: { canonical: 'https://lagrancolinaarquitectos.com/umma-studio/documentacion/' },
 };
 
 export default function UmmaDocumentacionPage() {
@@ -18,15 +18,15 @@ export default function UmmaDocumentacionPage() {
   return (
     <section className="mx-auto max-w-5xl px-5 py-28 sm:px-10">
       <nav aria-label="Migas de pan" className="mb-6 flex items-center gap-2 text-xs text-[var(--text-muted)]">
-        <Link href="/Umma_Arquitecta/" className="inline-flex items-center gap-1 text-[var(--accent-gold)] hover:underline">
-          <ArrowLeft className="h-3.5 w-3.5" /> Umma Arquitecta
+        <Link href="/umma-studio/" className="inline-flex items-center gap-1 text-[var(--accent-gold)] hover:underline">
+          <ArrowLeft className="h-3.5 w-3.5" /> UMMA STUDIO
         </Link>
         <span>/</span>
         <span>Documentación</span>
       </nav>
       <h1 className="gca-font-display text-4xl sm:text-5xl">DOCUMENTACIÓN OFICIAL</h1>
       <p className="mt-3 text-sm sm:text-base text-[var(--text-secondary)]">
-        Guía técnica por pestaña y comandos de Umma Arquitecta (GCA) para Blender 4.2 LTS y Autodesk Fusion.
+        Guía técnica por pestaña y comandos de UMMA STUDIO (GCA) para Blender 4.2 LTS y Autodesk Fusion.
       </p>
       <div className="mt-8 space-y-4">
         {tabs.map((t) => {

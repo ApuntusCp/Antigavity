@@ -19,7 +19,7 @@ export default function NotFound() {
         </h1>
         <p className="mt-4 text-sm sm:text-base text-[var(--text-secondary)]">
           La página que buscas no existe o fue movida. Puedes volver al inicio o explorar
-          nuestro hub de Umma Arquitecta y la tienda phygital.
+          nuestro hub de UMMA STUDIO y la tienda phygital.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
@@ -31,12 +31,12 @@ export default function NotFound() {
             <span>Ir al inicio</span>
           </Link>
           <Link
-            href="/Umma_Arquitecta/"
+            href="/umma-studio/"
             style={{ borderColor: 'var(--glass-border)', color: 'var(--text-primary)' }}
             className="inline-flex items-center gap-2 rounded-full border px-6 py-3 text-xs font-bold uppercase tracking-wider hover:border-[var(--accent-gold)]"
           >
             <Sparkles className="h-4 w-4 text-[var(--accent-gold)]" />
-            <span>Umma Arquitecta</span>
+            <span>UMMA STUDIO</span>
           </Link>
           <Link
             href="/shop"

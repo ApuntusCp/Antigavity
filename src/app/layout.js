@@ -3,6 +3,7 @@ import "./globals.css";
 import Providers from "../components/Providers";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import ArchitecturalCursorClick from "../components/gca/ArchitecturalCursorClick";
 import CartDrawer from "../components/CartDrawer";
 import Analytics from "../components/Analytics";
 import CookieBanner from "../components/gca/CookieBanner";
@@ -45,7 +46,7 @@ export const metadata = {
   keywords: [
     "La Gran Colina Arquitectos",
     "GCA Phygital",
-    "Umma Arquitecta",
+    "UMMA STUDIO",
     "placas NFC QR Colombia",
     "menús digitales",
     "arquitectura tropical Colombia",
@@ -181,6 +182,7 @@ export default async function RootLayout({ children }) {
         )}
       </head>
       <body className="min-h-full flex flex-col bg-[var(--bg-base)] text-[var(--text-primary)] antialiased">
+        <ArchitecturalCursorClick />
         <Analytics />
         {inMaintenance ? (
           <MaintenancePage customMessage={maintenanceBlock.message} />

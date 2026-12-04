@@ -236,7 +236,7 @@ export const GlobalPageSchema = z.object({
 });
 
 // ---------------------------------------------------------------------------
-// Umma Arquitecta Schema (100% Editable desde M16)
+// UMMA STUDIO Schema (100% Editable desde M16)
 // ---------------------------------------------------------------------------
 
 export const UmmaMetricSchema = z.object({
@@ -361,10 +361,10 @@ export const UmmaConfigSchema = z.object({
     sizeFusionMb: z.string().default('3.8 MB'),
     sha256Blender: z.string().default('EC85B4F56D2E24B71F993FEC9F05C155DF9A858D4C3265D8B4AD01BF00FC2C43'),
     sha256Fusion: z.string().default(''),
-    downloadUrl: SafeUrlSchema.default('/Umma_Arquitecta/descargas'),
+    downloadUrl: SafeUrlSchema.default('/umma-studio/descargas'),
   }).prefault({}),
   faq: z.array(UmmaFaqItemSchema).default([
-    { q: '¿Qué necesito para usar Umma Arquitecta?', a: 'Windows 10 u 11 (x64) con Blender 4.2 LTS o Autodesk Fusion vigente.' },
+    { q: '¿Qué necesito para usar UMMA STUDIO?', a: 'Windows 10 u 11 (x64) con Blender 4.2 LTS o Autodesk Fusion vigente.' },
     { q: '¿Puedo trabajar sin gastar tokens?', a: 'Sí. El Editor 3D con parámetros en mm (0 tokens) y la exportación funcionan localmente.' },
   ]),
   support: z.object({
@@ -372,7 +372,7 @@ export const UmmaConfigSchema = z.object({
     responseSla: z.string().default('24 horas hábiles'),
   }).prefault({}),
   seo: z.object({
-    title: z.string().default('Umma Arquitecta — Extensión con IA para Blender y Autodesk Fusion'),
+    title: z.string().default('UMMA STUDIO — Diseño generativo con IA para Fusion y Blender'),
     description: z.string().default('Modelos paramétricos precisos y editables en milímetros con validación AST para Blender 4.2 LTS y Autodesk Fusion.'),
     softwarePriceLowCop: z.string().default('49000'),
   }).prefault({}),
@@ -538,8 +538,8 @@ export const CMS_PAGE_REGISTRY = {
   },
   umma_arquitecta: {
     id: 'umma_arquitecta',
-    label: 'Umma Arquitecta',
-    route: '/Umma_Arquitecta',
+    label: 'UMMA STUDIO',
+    route: '/umma-studio',
     schema: UmmaConfigSchema,
     groups: [
       {

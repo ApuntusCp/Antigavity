@@ -241,9 +241,59 @@ export const fetchProducts = cache(async () => {
   }
 
   try {
-    const snapshot = await withTimeout(getDocs(collection(db, 'products')), 400);
-    
+    const snapshot = await withTimeout(getDocs(collection(db, 'products')), 3000);
+
     if (!snapshot || snapshot.empty) {
+      try {
+        const m3Snap = await withTimeout(getDoc(doc(db, 'operational_data', 'gca_inventory_global_v2')), 3000);
+        const raw = m3Snap?.exists?.() ? m3Snap.data()?.data : null;
+        const m3Items = typeof raw === 'string' ? JSON.parse(raw) : (Array.isArray(raw) ? raw : []);
+        const mappedM3 = m3Items
+          .filter((item) => item && item.sku && item.status !== 'descontinuado' && item.status !== 'inactivo')
+          .map((item) => {
+            const isDigital =
+              item.productType === 'suscripcion' ||
+              item.groupId === 'grp-suscripciones-digitales' ||
+              String(item.sku || '').toUpperCase().includes('UMMA') ||
+              String(item.sku || '').toUpperCase().includes('SUB');
+            const basePrice = Number(item.salePriceCOP) || 0;
+            const discPrice =
+              Number(item.discountedPriceCOP) > 0 && Number(item.discountedPriceCOP) < basePrice
+                ? Number(item.discountedPriceCOP)
+                : null;
+            return {
+              id: item.sku,
+              sku: item.sku,
+              name: item.name || item.sku,
+              title: item.name || item.sku,
+              price: basePrice,
+              discountPrice: discPrice,
+              productType: isDigital ? 'digital' : 'physical',
+              universe: isDigital ? 'Digital' : 'Físico',
+              category: item.groupName || (isDigital ? 'SOFTWARE & LICENCIAS' : 'HARDWARE PHYGITAL'),
+              categoryGroup: item.groupName || 'COLECCIÓN GCA',
+              stock: Number(item.currentStock) ?? 0,
+              images: [],
+              imageUrl: '',
+              variants: [],
+              delivery: isDigital
+                ? { mode: 'instant_download', format: 'Licencia digital GCA', license: 'Uso comercial' }
+                : { mode: 'shipping', productionTime: '3 a 5 días hábiles', eta: 'Envío nacional Colombia' },
+              nfcDemo: Boolean((item.name || '').toLowerCase().includes('nfc') || (item.name || '').toLowerCase().includes('qr')),
+              catalogRef: null,
+              description: item.notes || `${item.name || item.sku} — ${item.groupName || 'Catálogo oficial GCA'}.`,
+              benefits: null,
+              isAvailable: (Number(item.currentStock) ?? 0) > 0,
+              createdAt: 0,
+            };
+          });
+        if (mappedM3.length > 0) {
+          memoryCache.products = mappedM3;
+          memoryCache.productsExpiry = now + 60000;
+          return mappedM3;
+        }
+      } catch {}
+
       memoryCache.products = FALLBACK_PRODUCTS;
       memoryCache.productsExpiry = now + 300000;
       return FALLBACK_PRODUCTS;
