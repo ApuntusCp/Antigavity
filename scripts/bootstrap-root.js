@@ -6,6 +6,7 @@
  *   $env:GOOGLE_APPLICATION_CREDENTIALS="C:\ruta\segura\serviceAccount.json"
  *   node scripts/bootstrap-root.js --emails=root1@ejemplo.com,root2@ejemplo.com
  */
+import { pathToFileURL } from 'node:url';
 import { adminAuth, adminDb, isFirebaseAdminReady } from '../src/utils/firebase-admin.js';
 import {
   ROLE_DEFINITIONS,
@@ -120,7 +121,7 @@ export async function runBootstrapRoot({ emails, createIfMissing = false }) {
   return results;
 }
 
-if (import.meta.url === `file:///${process.argv[1]?.replace(/\\/g, '/')}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const opts = parseArgs();
   runBootstrapRoot(opts)
     .then((res) => {
